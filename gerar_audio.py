@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nihongo v3.2 — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
+Nihongo v4.0 (N5 ao N1) — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
 Fonte única de verdade: lê <script id="course-data"> e <script id="audio-manifest">
 diretamente de index.html, gera apenas os MP3s faltantes com nomes SHA-1
 determinísticos (<sha1[:12]>.mp3), atualiza o manifesto embutido (com backup .bak)
@@ -48,6 +48,12 @@ READING_FORCED_IDS = {
     "vocab:kj6_ashita_kj",  # 明日 -> あした (evita あす)
     "vocab:nihon_kj",       # 日本 -> にほん (evita にっぽん)
     "vocab:vc2_d1",         # 一日 -> ついたち (evita いちにち)
+    "gram:n3_saichuu",      # 最中に -> さいちゅうに (evita もなか)
+    "gram:n1_heiban",       # 平板 -> へいばん
+    "gram:n1_atamadaka",    # 頭高 -> あたまだか
+    "gram:n1_nakadaka",     # 中高 -> なかだか
+    "gram:n1_odaka",        # 尾高 -> おだか
+    "vocab:n1_gouni",       # 郷に入っては郷に従え -> ごうにいってはごうにしたがえ
 }
 
 
@@ -107,7 +113,7 @@ def load_html_data(html_path: Path):
     return html, course, audio_map
 
 
-def collect_missing(course: dict, audio_map: dict, phases_filter=None):
+def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_filter=None):
     """Mapeia cobertura por fase e retorna dict ordenado: key -> {spoken, phase, lesson, filename}."""
     missing = {}
     stats_by_phase = {}
@@ -117,6 +123,8 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None):
     for lic in course["lessons"]:
         ph = lic["phase"]
         if phases_filter and ph not in phases_filter:
+            continue
+        if levels_filter and lic.get("level") not in levels_filter:
             continue
         st = stats_by_phase.setdefault(ph, {"total": 0, "covered": 0, "missing": 0})
 
@@ -292,6 +300,7 @@ def main():
     parser.add_argument("--rate", default="-5%", help="Velocidade da voz neural (padrão: -5% para clareza didática)")
     parser.add_argument("--concurrency", type=int, default=4, help="Downloads simultâneos (padrão: 4)")
     parser.add_argument("--phases", type=int, nargs="+", help="Filtrar fases específicas (ex.: --phases 1 2 3 4 5)")
+    parser.add_argument("--level", nargs="+", choices=["N5", "N4", "N3", "N2", "N1"], help="Filtrar por nível JLPT (ex.: --level N5 N4 ou --level N3 N2 N1)")
     parser.add_argument("--dry-run", action="store_true", help="Mostra cobertura e itens faltantes sem gerar arquivos")
     parser.add_argument("--verify", action="store_true", help="Verifica se os MP3s do manifesto existem no disco")
     parser.add_argument("--serve", action="store_true", help="Inicia servidor HTTP local para testar PWA, SW e MP3s")
@@ -309,7 +318,7 @@ def main():
 
     html, course, audio_map = load_html_data(html_path)
     missing, stats_by_phase, total, covered = collect_missing(
-        course, audio_map, set(args.phases) if args.phases else None
+        course, audio_map, set(args.phases) if args.phases else None, set(args.level) if args.level else None
     )
 
     if args.verify:
