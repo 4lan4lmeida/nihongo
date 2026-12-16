@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Nihongo — Japonês N5 ao N1",
   "short_name": "Nihongo",
-  "description": "Curso estruturado de japonês do N5 ao N1 (100 lições) com furigana inline, IME, KanjiVG, Keigo, Pitch Accent, áudios offline e SRS adaptativo.",
+  "description": "Curso de japonês N5 ao N1 (100 lições + 10 leituras graduadas) com Furigana dinâmico SRS, Voz/Shadowing, Mãos Livres, KanjiVG, Dicionário Fuzzy e Analytics offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

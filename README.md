@@ -1,26 +1,20 @@
-# Nihongo v4.0 — PWA de Japonês (N5 ao N1 · 100 lições)
+# Nihongo v4.1 — PWA de Japonês (N5 ao N1 · 100 lições + 10 leituras graduadas)
 
-App web progressivo (PWA) 100% estático com **100 lições validadas** (**49 N5 · 35 N4 · 6 N3 · 5 N2 · 5 N1**), **116 kanji**, furigana inline `{kanji|leitura}`, IME Romaji→Kana com Soft-Fail, animação vetorial **KanjiVG**, áudio híbrido MP3/TTS, **Keigo de negócios**, **Yojijukugo**, **Pitch Accent** e **SRS adaptativo (SM-2/FSRS-lite)**.
+## Novidades da v4.1
+* **Furigana Dinâmico por SRS (`ON` → `AUTO` → `OFF`):** no modo `AUTO`, o app oculta automaticamente o furigana dos kanji já dominados no SRS (toque no kanji para espiar).
+* **Leitura Graduada (N5–N1):** 10 diálogos/textos interativos com toque em qualquer palavra e botão **+ Enviar para o SRS**.
+* **Prática Oral Ativa:** gravação comparativa offline (`MediaRecorder` + medidor `AnalyserNode`) + validação de pronúncia em japonês (`SpeechRecognition ja-JP`).
+* **Modo Áudio Mãos Livres + Gestos:** fila contínua com pausa para repetição, **MediaSession API** (controle pelos fones/tela bloqueada), **Screen Wake Lock**, **Vibration API**, **View Transitions** e **Swipe** nos cartões SRS (`← Errei · → Bom · ↑ Fácil`).
+* **Rotação de Frases no Cloze:** variação automática de exemplos e lacunas (botão `↻ Variar frase`).
+* **Dados & Analytics Offline:** espelho em **IndexedDB**, sincronização entre abas (`BroadcastChannel`), **Dicionário Fuzzy Global** (Romaji → Kana → Kanji → PT), **Heatmap 12 semanas**, **Streak** e **Previsão SRS de 7 dias**.
 
-## 1. Gerar os áudios MP3 locais (retomável — reaproveita MP3s existentes)
+## Como atualizar `C:\Projetos\nihongo`
 
-```bash
-pip install edge-tts
-python gerar_audio.py --dry-run            # Relatório geral por fase
-python gerar_audio.py --level N5 N4        # Gera apenas N5 + N4
-python gerar_audio.py --level N3 N2 N1     # Gera apenas os novos módulos N3–N1
-python gerar_audio.py                      # Gera 100% dos MP3s faltantes (N5 ao N1)
-python gerar_audio.py --verify             # Valida 100% no disco
-```
-
-## 2. Atualizar o repositório existente no GitHub Pages
-
-Se você já criou `C:\Projetos\nihongo`, basta extrair este pacote por cima da pasta (preservando `assets/audio/`), rodar `python gerar_audio.py` e enviar:
-
-```bash
+```powershell
+Expand-Archive -Path "$env:USERPROFILE\Downloads\nihongo-v4.1-github-pages.zip" -DestinationPath "C:\Projetos\nihongo" -Force
+cd C:\Projetos\nihongo
+python gerar_audio.py
 git add .
-git commit -m "Upgrade Nihongo v4.0 — Trilha completa N5 ao N1 (100 licoes)"
+git commit -m "Upgrade Nihongo v4.1 — Voz, Leitura Graduada, Furigana SRS e Analytics"
 git push
 ```
-
-Ao abrir o app no celular com internet, toque em **Atualizar agora** no banner verde e clique em **Baixar áudios para uso offline** na aba **Progresso** (seu histórico SRS e os MP3s já salvos continuam preservados).

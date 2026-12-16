@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nihongo v4.0 (N5 ao N1) — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
+Nihongo v4.1 (N5 ao N1 + Leituras Graduadas) — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
 Fonte única de verdade: lê <script id="course-data"> e <script id="audio-manifest">
 diretamente de index.html, gera apenas os MP3s faltantes com nomes SHA-1
 determinísticos (<sha1[:12]>.mp3), atualiza o manifesto embutido (com backup .bak)
@@ -37,6 +37,10 @@ COURSE_RE = re.compile(
 )
 AUDIO_RE = re.compile(
     r'(<script id="audio-manifest" type="application/json">)(.*?)(</script>)',
+    re.S,
+)
+READINGS_RE = re.compile(
+    r'(<script id="readings-data" type="application/json">)(.*?)(</script>)',
     re.S,
 )
 RUBY_RE = re.compile(r"\{([^|{}]+)\|([^|{}]+)\}")
@@ -110,6 +114,8 @@ def load_html_data(html_path: Path):
         raise ValueError("HTML não contém blocos #course-data e #audio-manifest válidos.")
     course = json.loads(m_course.group(2))
     audio_map = json.loads(m_audio.group(2))
+    m_read = READINGS_RE.search(html)
+    course['_readings'] = json.loads(m_read.group(2)) if m_read else []
     return html, course, audio_map
 
 
@@ -168,6 +174,31 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_fi
                         "filename": sha1_filename(plain),
                     }
 
+    if not phases_filter:
+        for doc in course.get("_readings", []):
+            if levels_filter and doc.get("level") not in levels_filter:
+                continue
+            st = stats_by_phase.setdefault(99, {"total": 0, "covered": 0, "missing": 0})
+            for s in doc.get("sentences", []):
+                plain = "".join(t[0] for t in s.get("tokens", [])).strip()
+                if not plain:
+                    continue
+                total += 1
+                st["total"] += 1
+                if has_recorded([plain], audio_map):
+                    covered += 1
+                    st["covered"] += 1
+                else:
+                    st["missing"] += 1
+                    if plain not in missing:
+                        missing[plain] = {
+                            "spoken": clean_spoken(plain),
+                            "phase": 99,
+                            "lesson": doc["id"],
+                            "kind": "reading",
+                            "filename": sha1_filename(plain),
+                        }
+
     return missing, stats_by_phase, total, covered
 
 
@@ -176,7 +207,8 @@ def print_report(missing, stats_by_phase, total, covered):
     print(f"Cobertura atual no manifesto: {covered}/{total} ({pct:.1f}%) | MP3s únicos faltantes: {len(missing)}")
     for ph in sorted(stats_by_phase):
         s = stats_by_phase[ph]
-        print(f"  Fase {ph}: {s['covered']:>3}/{s['total']:<3} cobertos | {s['missing']:>3} faltando")
+        lbl = "Leituras" if ph == 99 else f"Fase {ph}"
+        print(f"  {lbl:<8}: {s['covered']:>3}/{s['total']:<3} cobertos | {s['missing']:>3} faltando")
 
 
 def patch_html_and_sw(html_path: Path, sw_path: Path, html: str, audio_map: dict):
