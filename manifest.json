@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Nihongo — Japonês N5 & N4",
+  "short_name": "Nihongo",
+  "description": "Curso estruturado de japonês N5 e N4 com furigana inline, IME, KanjiVG, áudios offline e SRS adaptativo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#191716",
+  "theme_color": "#c1272d",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
