@@ -1,4 +1,4 @@
-# Nihongo v4.1 — PWA de Japonês (N5 ao N1 · 100 lições + 10 leituras graduadas)
+# Nihongo v4.1.1 — PWA de Japonês (N5 ao N1 · 100 lições + 10 leituras graduadas)
 
 ## Novidades da v4.1
 * **Furigana Dinâmico por SRS (`ON` → `AUTO` → `OFF`):** no modo `AUTO`, o app oculta automaticamente o furigana dos kanji já dominados no SRS (toque no kanji para espiar).
@@ -11,10 +11,10 @@
 ## Como atualizar `C:\Projetos\nihongo`
 
 ```powershell
-Expand-Archive -Path "$env:USERPROFILE\Downloads\nihongo-v4.1-github-pages.zip" -DestinationPath "C:\Projetos\nihongo" -Force
+Expand-Archive -Path "$env:USERPROFILE\Downloads\nihongo-v4.1.1-github-pages.zip" -DestinationPath "C:\Projetos\nihongo" -Force
 cd C:\Projetos\nihongo
 python gerar_audio.py
 git add .
-git commit -m "Upgrade Nihongo v4.1 — Voz, Leitura Graduada, Furigana SRS e Analytics"
+git commit -m "Upgrade Nihongo v4.1.1 — Voz, Leitura Graduada, Furigana SRS e Analytics"
 git push
 ```

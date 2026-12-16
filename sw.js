@@ -1,5 +1,5 @@
 'use strict';
-const SHELL_CACHE = 'nihongo-shell-v5';
+const SHELL_CACHE = 'nihongo-shell-v6';
 const MEDIA_CACHE = 'nihongo-media-v1';
 
 const APP_SHELL = [
