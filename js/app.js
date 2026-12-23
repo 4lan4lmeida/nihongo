@@ -1,8 +1,8 @@
-// Nihongo v5.1 Main Entry Point (ES module, zero bundler, offline-first PWA)
+// Nihongo v5.2 Main Entry Point (ES module, zero bundler, offline-first PWA)
 
 import { setAudioManifest, speak, stopAudio } from './audio.js';
 import { getState, getTheme, initState, saveState, setExternalSyncHandler, setTheme } from './state.js';
-import { $, haptic, withTransition } from './utils.js';
+import { $, debounce, haptic, withTransition } from './utils.js';
 import {
   validateConjugationBank,
   validateCourse,
@@ -166,6 +166,19 @@ async function boot() {
     },
   };
 
+  function syncTabIndicator(name) {
+    const ind = $('tab-indicator');
+    const nav = $('tabs');
+    const activeBtn = nav ? nav.querySelector(`button[data-view="${name}"]`) : null;
+    if (!ind || !nav || !activeBtn) return;
+    const navRect = nav.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (!btnRect.width) return;
+    const x = btnRect.left - navRect.left;
+    ind.style.width = `${btnRect.width}px`;
+    ind.style.transform = `translate3d(${x}px, 0, 0)`;
+  }
+
   function showView(name) {
     const apply = () => {
       stopAllPracticeMedia();
@@ -188,10 +201,13 @@ async function boot() {
       else if (name === 'practice') showPracticeHub(ctx);
       else if (name === 'progress') renderProgress(ctx);
 
+      syncTabIndicator(name);
       window.scrollTo(0, 0);
     };
     withTransition(apply);
   }
+
+  window.addEventListener('resize', debounce(() => syncTabIndicator(currentView), 80));
 
   setExternalSyncHandler(() => {
     syncFuriganaBtn();
@@ -202,10 +218,14 @@ async function boot() {
   });
 
   $('btn-theme-toggle').addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     syncThemeBtn();
     refreshTraceTheme();
+    void root.offsetHeight;
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
   });
 
   $('btn-furigana-toggle').addEventListener('click', () => {

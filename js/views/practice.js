@@ -436,6 +436,9 @@ function renderSRS(ctx, opts = {}) {
         if (stageInfo.kind === 'type-ime') {
           const inp = el('input', 'ime-input jp');
           inp.type = 'text';
+          inp.setAttribute('enterkeyhint', 'done');
+          inp.setAttribute('autocomplete', 'off');
+          inp.setAttribute('autocapitalize', 'none');
           inp.setAttribute('aria-label', 'Digite a palavra em romaji ou kana');
           inp.placeholder = targetScript === 'katakana' ? 'Romaji → Katakana' : 'Romaji → Kana';
           attachIME(inp, () => (targetScript === 'katakana' ? 'katakana' : 'hiragana'));
@@ -445,6 +448,12 @@ function renderSRS(ctx, opts = {}) {
           bCheckType.type = 'button';
           bCheckType.addEventListener('click', () => {
             const res = matchReadingAnswer(inp.value, plainJp, expectedRead, targetScript);
+            if (!res.ok) {
+              inp.classList.remove('is-shake');
+              void inp.offsetWidth;
+              inp.classList.add('is-shake');
+              setTimeout(() => inp.classList.remove('is-shake'), 380);
+            }
             typingCheckFb.textContent = '';
             typingCheckFb.appendChild(
               el('div', `feedback ${res.ok ? 'ok' : 'err'}`, res.ok ? `Correto! ${plainJp}` : `Resposta: ${plainJp} (${expectedRead})`)
@@ -784,7 +793,7 @@ function renderConjugation(ctx, opts = {}) {
         bSRS.textContent = 'Enviado ao SRS!';
         bSRS.disabled = true;
       });
-      const bNext = el('button', 'primary', 'Próximo verbo →');
+      const bNext = el('button', 'primary', 'Próximo verbo');
       bNext.type = 'button';
       bNext.addEventListener('click', nextPrompt);
       nextRow.textContent = '';
@@ -824,6 +833,9 @@ function renderConjugation(ctx, opts = {}) {
     } else {
       const inp = el('input', 'ime-input jp');
       inp.type = 'text';
+      inp.setAttribute('enterkeyhint', 'done');
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('autocapitalize', 'none');
       inp.setAttribute('aria-label', 'Digite a forma conjugada em romaji, hiragana ou kanji');
       inp.placeholder = 'Digite em romaji ou kana...';
       attachIME(inp, () => 'hiragana');
@@ -832,6 +844,12 @@ function renderConjugation(ctx, opts = {}) {
       bCheck.addEventListener('click', () => {
         if (answered) return;
         const res = matchReadingAnswer(inp.value, prompt.answer.kanji, prompt.answer.reading, 'hiragana');
+        if (!res.ok) {
+          inp.classList.remove('is-shake');
+          void inp.offsetWidth;
+          inp.classList.add('is-shake');
+          setTimeout(() => inp.classList.remove('is-shake'), 380);
+        }
         inp.disabled = true;
         bCheck.disabled = true;
         finish(res.ok);
@@ -955,7 +973,7 @@ function initListenQuiz(ctx) {
         if (!ok) btns.forEach((bx) => { if (bx.textContent === ansLabel) bx.classList.add('correct'); });
         btns.forEach((bx) => { bx.disabled = true; });
         fb.appendChild(el('div', `feedback ${ok ? 'ok' : 'err'}`, ok ? `Correto! ${toPlain(target.text)}` : `Resposta: ${ansLabel} (${toPlain(target.text)}).`));
-        const bn = el('button', 'primary', 'Próximo →');
+        const bn = el('button', 'primary', 'Próximo');
         bn.type = 'button';
         bn.addEventListener('click', nextQ);
         nRow.appendChild(bn);
@@ -1036,7 +1054,7 @@ function initShadowing(ctx) {
     bPlayMine.disabled = true;
     const bSR = el('button', 'secondary', 'Avaliar fala (ja-JP)');
     bSR.type = 'button';
-    const bNext = el('button', 'secondary', 'Próxima frase →');
+    const bNext = el('button', 'secondary', 'Próxima frase');
     bNext.type = 'button';
     ctrl.appendChild(bRec);
     ctrl.appendChild(bPlayMine);
@@ -1363,6 +1381,9 @@ function initDictation(ctx) {
 
     const inp = el('input', 'ime-input jp');
     inp.type = 'text';
+    inp.setAttribute('enterkeyhint', 'done');
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('autocapitalize', 'none');
     inp.setAttribute('aria-label', 'Digite a palavra ouvida em romaji ou kana');
     inp.placeholder = targetScript === 'katakana' ? 'Romaji → Katakana (ex.: ko-hi-)' : 'Romaji → Kana (ex.: tabemasu)';
     attachIME(inp, () => (targetScript === 'katakana' ? 'katakana' : 'hiragana'));
@@ -1377,9 +1398,19 @@ function initDictation(ctx) {
       if (answered) return;
       const res = matchReadingAnswer(inp.value, expectedPlain, expectedRead, targetScript);
       if (res.wrongScript) {
+        inp.classList.remove('is-shake');
+        void inp.offsetWidth;
+        inp.classList.add('is-shake');
+        setTimeout(() => inp.classList.remove('is-shake'), 380);
         fb.textContent = '';
         fb.appendChild(el('div', 'feedback soft', `Quase! Escreva em ${res.expectedScript === 'katakana' ? 'Katakana' : 'Hiragana'}.`));
         return;
+      }
+      if (!res.ok) {
+        inp.classList.remove('is-shake');
+        void inp.offsetWidth;
+        inp.classList.add('is-shake');
+        setTimeout(() => inp.classList.remove('is-shake'), 380);
       }
       answered = true;
       inp.disabled = true;
@@ -1388,7 +1419,7 @@ function initDictation(ctx) {
       saveState();
       fb.textContent = '';
       fb.appendChild(el('div', `feedback ${res.ok ? 'ok' : 'err'}`, res.ok ? `Correto! ${expectedPlain} (${expectedRead})` : `Resposta: ${expectedPlain} (${expectedRead})`));
-      const bn = el('button', 'primary', 'Próxima →');
+      const bn = el('button', 'primary', 'Próxima');
       bn.type = 'button';
       bn.addEventListener('click', nextQ);
       row.appendChild(bn);
@@ -1658,25 +1689,46 @@ function renderDictTool(ctx, preserveFilters = false) {
   area.textContent = '';
 
   const fRow = el('div', 'tool-filters');
+  const gQ = el('div', 'field-group');
+  gQ.style.flex = '1.5 1 220px';
+  const lQ = el('label', 'field-label', 'Buscar termo');
+  lQ.setAttribute('for', 'dict-search-input');
   const inp = el('input');
+  inp.id = 'dict-search-input';
   inp.type = 'search';
+  inp.setAttribute('enterkeyhint', 'search');
+  inp.setAttribute('autocomplete', 'off');
+  inp.setAttribute('autocapitalize', 'none');
   inp.value = dictFilterState.q;
-  inp.setAttribute('aria-label', 'Buscar palavra em romaji, kana, kanji ou português');
-  inp.placeholder = 'Ex.: tabemasu, ko-hi-, obrigado, 山...';
+  inp.placeholder = 'Ex.: tabemasu, ko-hi-, obrigado, 山';
+  gQ.appendChild(lQ);
+  gQ.appendChild(inp);
 
+  const gLvl = el('div', 'field-group');
+  const lLvl = el('label', 'field-label', 'Nível');
+  lLvl.setAttribute('for', 'dict-level-filter');
   const selLvl = el('select');
-  selLvl.setAttribute('aria-label', 'Filtrar dicionário por nível JLPT');
+  selLvl.id = 'dict-level-filter';
   [['all', 'Todos os níveis'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === dictFilterState.level) o.selected = true; selLvl.appendChild(o);
   });
+  gLvl.appendChild(lLvl);
+  gLvl.appendChild(selLvl);
+
+  const gKind = el('div', 'field-group');
+  const lKind = el('label', 'field-label', 'Tipo');
+  lKind.setAttribute('for', 'dict-kind-filter');
   const selKind = el('select');
-  selKind.setAttribute('aria-label', 'Filtrar dicionário por tipo');
+  selKind.id = 'dict-kind-filter';
   [['all', 'Todos os tipos'], ['vocab', 'Vocabulário'], ['kanji', 'Kanji'], ['grammar', 'Gramática'], ['kana', 'Kana']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === dictFilterState.kind) o.selected = true; selKind.appendChild(o);
   });
-  fRow.appendChild(inp);
-  fRow.appendChild(selLvl);
-  fRow.appendChild(selKind);
+  gKind.appendChild(lKind);
+  gKind.appendChild(selKind);
+
+  fRow.appendChild(gQ);
+  fRow.appendChild(gLvl);
+  fRow.appendChild(gKind);
   area.appendChild(fRow);
 
   const countLbl = el('p', 'small muted');
@@ -1710,6 +1762,23 @@ function renderDictTool(ctx, preserveFilters = false) {
 
     countLbl.textContent = `${matches.length} resultado(s)${matches.length > 60 ? ' (exibindo os primeiros 60)' : ''}.`;
     list.textContent = '';
+
+    if (!matches.length) {
+      const empty = el('div', 'empty-state');
+      empty.appendChild(el('p', 'muted small', 'Nenhum termo encontrado para esta busca e filtros.'));
+      const bClear = el('button', 'secondary', 'Limpar busca e filtros');
+      bClear.type = 'button';
+      bClear.addEventListener('click', () => {
+        inp.value = '';
+        selLvl.value = 'all';
+        selKind.value = 'all';
+        runSearch();
+        inp.focus();
+      });
+      empty.appendChild(bClear);
+      list.appendChild(empty);
+      return;
+    }
 
     matches.slice(0, 60).forEach((it) => {
       const row = el('div', 'dict-row');

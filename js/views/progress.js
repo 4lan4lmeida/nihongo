@@ -89,7 +89,16 @@ function renderForecast(box, state) {
     });
     counts.push({ date: d, label: i === 0 ? 'Hoje' : fmtDate(d), n });
   }
-  const max = Math.max(1, ...counts.map((c) => c.n));
+  const maxVal = Math.max(0, ...counts.map((c) => c.n));
+  const total7 = counts.reduce((acc, c) => acc + c.n, 0);
+  const peakIdx = maxVal > 0 ? counts.findIndex((c) => c.n === maxVal) : -1;
+  const hl = $('forecast-headline');
+  if (hl) {
+    hl.textContent = total7 === 0
+      ? 'Nenhuma revisão agendada para os próximos 7 dias.'
+      : `${total7} revisão(ões) nos próximos 7 dias — pico em ${counts[peakIdx].label} (${counts[peakIdx].n}).`;
+  }
+  const max = Math.max(1, maxVal);
   const NS = 'http://www.w3.org/2000/svg';
   const w = 360;
   const h = 115;
@@ -108,7 +117,7 @@ function renderForecast(box, state) {
     rect.setAttribute('width', '34');
     rect.setAttribute('height', String(Math.max(3, bh)));
     rect.setAttribute('rx', '6');
-    rect.setAttribute('fill', i === 0 ? 'var(--aka-solid)' : 'var(--ai-solid)');
+    rect.setAttribute('fill', i === peakIdx ? 'var(--aka-solid)' : 'var(--color-border-strong)');
     svg.appendChild(rect);
 
     const num = document.createElementNS(NS, 'text');
@@ -178,7 +187,13 @@ export function renderProgress(ctx) {
   btnWeak.onclick = () => ctx.dispatchAction({ actionType: 'srs', payload: { weakOnly: true, limit: 15 } });
 
   if (!weak.length) {
-    weakList.appendChild(el('p', 'muted small', 'Nenhum item crítico registrado ainda. Conforme você pratica, os mais difíceis aparecem aqui.'));
+    const empty = el('div', 'empty-state');
+    empty.appendChild(el('p', 'muted small', 'Nenhum item crítico registrado ainda. Conforme você pratica, os mais difíceis aparecem aqui.'));
+    const bGo = el('button', 'secondary', 'Abrir Prática');
+    bGo.type = 'button';
+    bGo.addEventListener('click', () => ctx.dispatchAction({ actionType: 'srs', payload: {} }));
+    empty.appendChild(bGo);
+    weakList.appendChild(empty);
   } else {
     weak.forEach((r) => {
       const it = ctx.itemIndex[r.id];
@@ -363,11 +378,38 @@ function bindBackupAndPWA() {
     reader.readAsText(file);
   });
 
-  $('btn-reset-all').addEventListener('click', () => {
-    if (!confirm('Zerar todo o progresso local do Nihongo v5? Essa ação não pode ser desfeita (faça backup antes!).')) return;
-    resetAllState(lastCtx.itemIndex);
-    lastCtx.syncFuriganaBtn();
-    renderProgress(lastCtx);
-    $('backup-msg').textContent = 'Progresso local zerado.';
-  });
+  const modal = $('modal-reset');
+  const bCancel = $('btn-reset-cancel');
+  const bConfirm = $('btn-reset-confirm');
+  if (modal && bCancel && bConfirm) {
+    $('btn-reset-all').addEventListener('click', () => {
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else {
+        if (!confirm('Zerar todo o progresso local? Essa ação não pode ser desfeita.')) return;
+        resetAllState(lastCtx.itemIndex);
+        lastCtx.syncFuriganaBtn();
+        renderProgress(lastCtx);
+        $('backup-msg').textContent = 'Progresso local zerado.';
+      }
+    });
+    bCancel.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (ev) => {
+      if (ev.target === modal) modal.close();
+    });
+    bConfirm.addEventListener('click', () => {
+      modal.close();
+      resetAllState(lastCtx.itemIndex);
+      lastCtx.syncFuriganaBtn();
+      renderProgress(lastCtx);
+      $('backup-msg').textContent = 'Progresso local zerado.';
+    });
+  } else {
+    $('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('Zerar todo o progresso local? Essa ação não pode ser desfeita.')) return;
+      resetAllState(lastCtx.itemIndex);
+      lastCtx.syncFuriganaBtn();
+      renderProgress(lastCtx);
+      $('backup-msg').textContent = 'Progresso local zerado.';
+    });
+  }
 }

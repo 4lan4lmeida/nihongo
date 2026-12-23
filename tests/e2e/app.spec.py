@@ -89,6 +89,7 @@ def run_e2e():
             page.wait_for_selector("#btn-coach-primary", timeout=10000)
             page.wait_for_timeout(260)
             assert page.locator("h1").count() >= 1, "Expected <h1> on Home"
+            assert page.locator("#view-home button.primary:visible").count() == 1, "Expected exactly 1 primary button on desktop Home"
             check_no_overflow(page, "desktop home light")
 
             # Timer preset switch (5 min)
@@ -99,7 +100,7 @@ def run_e2e():
             page.wait_for_timeout(220)
             page.evaluate("() => window.scrollTo(0, 0)")
 
-            page.screenshot(path=str(SHOT_DIR / "v5_desktop_home_light.png"), full_page=False)
+            page.screenshot(path=str(SHOT_DIR / "v52_desktop_home_light.png"), full_page=False)
 
             # Switch to Dark Theme and assert WCAG AA contrast on primary button + badges
             page.locator("#btn-theme-toggle").click()
@@ -113,13 +114,20 @@ def run_e2e():
             }""")
             cr_primary = contrast_ratio(parse_rgb(primary_colors["color"]), parse_rgb(primary_colors["bg"]))
             assert cr_primary >= 4.5, f"Dark mode primary button contrast {cr_primary:.2f} < 4.5! {primary_colors}"
-            page.screenshot(path=str(SHOT_DIR / "v5_desktop_home_dark.png"), full_page=False)
+            page.screenshot(path=str(SHOT_DIR / "v52_desktop_home_dark.png"), full_page=False)
 
-            # Lessons tab: 116 lessons, open lesson h1 -> Practice
+            # Lessons tab: 116 lessons, persistent labels, empty-state CTA, open lesson h1 -> Practice
             page.locator('#tabs button[data-view="lessons"]').click()
             page.wait_for_selector("#view-lessons:not([hidden])")
-            page.wait_for_timeout(220)
+            page.wait_for_timeout(260)
             assert "116 lições" in page.locator("#map-summary").text_content()
+            for fid in ("map-search", "map-level-filter", "map-phase-filter"):
+                assert page.locator(f'label[for="{fid}"]').is_visible(), f"Missing persistent label for #{fid}"
+            page.locator("#map-search").fill("zzzzinexistente")
+            page.wait_for_timeout(220)
+            page.wait_for_selector("#course-map button:has-text('Limpar busca e filtros')")
+            page.locator("#course-map button:has-text('Limpar busca e filtros')").click()
+            page.wait_for_selector(".lesson-card")
             check_no_overflow(page, "desktop lessons dark")
             page.locator(".lesson-card").first.click()
             page.wait_for_selector("#lessons-runner-pane:not([hidden])")
@@ -276,22 +284,35 @@ def run_e2e():
             page.locator("#read-area .read-q .options button").first.click()
             page.wait_for_selector("#read-area .read-q .feedback")
 
-            # Global Dictionary debounced search with `-` long vowel
+            # Global Dictionary debounced search with `-` long vowel + persistent label
             page.locator("#tool-read [data-back-hub]").click()
             page.locator('#practice-hub .tool-card[data-tool="dict"]').click()
-            page.wait_for_selector("#dict-area input")
-            page.locator("#dict-area input").fill("ko-hi-")
+            page.wait_for_selector("#dict-search-input")
+            assert page.locator('label[for="dict-search-input"]').is_visible(), "Missing persistent label on dictionary search"
+            page.locator("#dict-search-input").fill("ko-hi-")
             page.wait_for_timeout(300)
             dict_txt = page.locator("#dict-area").text_content()
             assert "コーヒー" in dict_txt, f"Expected コーヒー in dict search for ko-hi-, got: {dict_txt[:200]}"
 
-            # Progress tab
+            # Progress tab + destructive modal (Playbook #15)
             page.locator('#tabs button[data-view="progress"]').click()
             page.wait_for_selector("#level-bars-box .level-bar-row")
             page.wait_for_timeout(240)
             assert page.locator("#level-bars-box .level-bar-row").count() == 5
+            assert page.locator("#forecast-headline").text_content().strip() != ""
             check_no_overflow(page, "desktop progress dark")
-            page.screenshot(path=str(SHOT_DIR / "v5_desktop_progress_dark.png"), full_page=False)
+            page.screenshot(path=str(SHOT_DIR / "v52_desktop_progress_dark.png"), full_page=False)
+
+            srs_before = page.locator("#st-srs").text_content().strip()
+            page.locator("#btn-reset-all").scroll_into_view_if_needed()
+            page.locator("#btn-reset-all").click()
+            page.wait_for_selector("dialog#modal-reset[open]")
+            assert "Zerar progresso local?" in page.locator("#modal-reset-title").text_content()
+            page.wait_for_timeout(220)
+            page.screenshot(path=str(SHOT_DIR / "v52_desktop_modal_dark.png"), full_page=False)
+            page.locator("#btn-reset-cancel").click()
+            assert page.locator("dialog#modal-reset[open]").count() == 0
+            assert page.locator("#st-srs").text_content().strip() == srs_before, "Cancel reset must preserve state!"
             ctx.close()
 
             # ===================== MOBILE (390x844) =====================
@@ -301,13 +322,22 @@ def run_e2e():
             mpage.goto(BASE_URL, wait_until="domcontentloaded")
             mpage.wait_for_selector("#view-home:not([hidden])")
             mpage.wait_for_timeout(260)
+            assert mpage.locator("#view-home button.primary:visible").count() == 1, "Expected exactly 1 primary button on mobile Home"
             check_no_overflow(mpage, "mobile home light")
-            mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_home_light.png"), full_page=False)
+            mpage.screenshot(path=str(SHOT_DIR / "v52_mobile_home_light.png"), full_page=False)
 
             mpage.locator('#tabs button[data-view="lessons"]').click()
             mpage.wait_for_selector("#view-lessons:not([hidden])")
-            mpage.wait_for_timeout(220)
+            mpage.wait_for_timeout(240)
+            map_fs = mpage.evaluate("""() => {
+              return ['#map-search', '#map-level-filter', '#map-phase-filter'].map(sel => {
+                const el = document.querySelector(sel);
+                return parseFloat(getComputedStyle(el).fontSize);
+              });
+            }""")
+            assert all(s >= 16.0 for s in map_fs), f"Expected mobile filter inputs >= 16px, got {map_fs}"
             check_no_overflow(mpage, "mobile lessons light")
+            mpage.screenshot(path=str(SHOT_DIR / "v52_mobile_lessons_light.png"), full_page=False)
 
             mpage.locator('#tabs button[data-view="practice"]').click()
             mpage.wait_for_selector("#practice-hub:not([hidden])")
@@ -316,10 +346,12 @@ def run_e2e():
             check_no_overflow(mpage, "mobile practice light")
             mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_practice_light.png"), full_page=False)
 
-            # Mobile Roleplay light screenshot + zero overflow
+            # Mobile Roleplay light screenshot + zero overflow + >=16px select check
             mpage.locator('#practice-hub .tool-card[data-tool="roleplay"]').click()
             mpage.wait_for_selector("#roleplay-area .rp-npc")
             mpage.wait_for_timeout(180)
+            rp_fs = mpage.evaluate("""() => Array.from(document.querySelectorAll('#roleplay-area .tool-filters select')).map(el => parseFloat(getComputedStyle(el).fontSize))""")
+            assert all(s >= 16.0 for s in rp_fs), f"Expected mobile roleplay selects >= 16px, got {rp_fs}"
             check_no_overflow(mpage, "mobile roleplay light")
             mpage.screenshot(path=str(SHOT_DIR / "v51_mobile_roleplay_light.png"), full_page=False)
 
@@ -336,6 +368,7 @@ def run_e2e():
             mpage.wait_for_selector("#view-progress:not([hidden])")
             mpage.wait_for_timeout(220)
             check_no_overflow(mpage, "mobile progress light")
+            mpage.screenshot(path=str(SHOT_DIR / "v52_mobile_progress_light.png"), full_page=False)
 
             # Verify dark mobile header & contrast
             mpage.locator("#btn-theme-toggle").click()
@@ -350,7 +383,7 @@ def run_e2e():
 
         assert not page_errors, f"Uncaught page errors: {page_errors}"
         assert not console_errors, f"Unexpected console errors: {console_errors}"
-        print(f"E2E PASSED! v5.1 Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
+        print(f"E2E PASSED! v5.2 Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
     finally:
         server.terminate()
         try:
