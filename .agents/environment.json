@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; grep -qxF 'export PATH=\"$HOME/.local/bin:$PATH\"' ~/.bashrc || echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc; command -v python3 >/dev/null 2>&1; if ! python3 -c 'import edge_tts' >/dev/null 2>&1; then (python3 -m pip install --no-input --retries 1 --timeout 5 edge-tts && (command -v pyenv >/dev/null 2>&1 && pyenv rehash || true)) || echo 'Warning: optional edge-tts install skipped (PyPI unreachable; static PWA and verify/dry-run still work).'; fi; python3 gerar_audio.py --dry-run",
+  "terminals": [
+    {
+      "name": "Nihongo PWA",
+      "command": "python3 gerar_audio.py --serve --host 127.0.0.1 --port 8000"
+    }
+  ]
+}
