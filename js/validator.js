@@ -106,3 +106,49 @@ export function validateConjugationBank(bank) {
   });
   return { errors, totalEntries: (bank || []).length };
 }
+
+export function validateRoleplays(roleplays) {
+  const errors = [];
+  const seen = new Set();
+  const validQualities = new Set(['natural', 'textbook', 'wrong']);
+  (roleplays || []).forEach((sc) => {
+    if (seen.has(sc.id)) errors.push(`ID de diálogo duplicado: ${sc.id}`);
+    seen.add(sc.id);
+    if (!Array.isArray(sc.turns) || sc.turns.length === 0) {
+      errors.push(`${sc.id}: sem turnos.`);
+    }
+    (sc.turns || []).forEach((t, ti) => {
+      if (!t.npc || !t.npc.natural || !t.npc.textbook || !t.npc.pt) {
+        errors.push(`${sc.id}#${ti}: NPC incompleto.`);
+      }
+      if (!Array.isArray(t.options) || t.options.length !== 3) {
+        errors.push(`${sc.id}#${ti}: precisa de exatamente 3 opções.`);
+      }
+      (t.options || []).forEach((op, oi) => {
+        if (!validQualities.has(op.quality) || !op.plain || !op.feedback) {
+          errors.push(`${sc.id}#${ti} opt#${oi}: opção inválida.`);
+        }
+      });
+    });
+  });
+  return { errors, totalRoleplays: (roleplays || []).length };
+}
+
+export function validateStrokesOffline(strokesData, course) {
+  const errors = [];
+  const chars = (strokesData && strokesData.chars) || {};
+  const keys = Object.keys(chars);
+  if (!keys.length) errors.push('strokes-offline.json vazio.');
+  (course && course.lessons ? course.lessons : []).forEach((lic) => {
+    if (lic.kind !== 'kana' && lic.kind !== 'kanji') return;
+    (lic.items || []).forEach((it) => {
+      const ch = String(it.text || '').replace(RUBY_RE, '$1').trim();
+      if (ch.length === 1 && !['っ', 'ッ', 'ー'].includes(ch)) {
+        if (!Array.isArray(chars[ch]) || !chars[ch].length) {
+          errors.push(`Traços offline ausentes para ${ch} (${lic.id}).`);
+        }
+      }
+    });
+  });
+  return { errors, totalChars: keys.length };
+}

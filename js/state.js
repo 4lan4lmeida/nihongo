@@ -36,6 +36,7 @@ export function createDefaultState() {
   return {
     furigana: true,
     furiganaMode: 'on',
+    srsMode: 'smart',
     lessons: {},
     srs: {},
     stats: { right: 0, wrong: 0 },
@@ -45,6 +46,9 @@ export function createDefaultState() {
     readingQuizDone: {},
     clozeCursor: {},
     conjStats: {},
+    writeStats: {},
+    roleplaysDone: {},
+    mockHistory: [],
     studyMinutes: {},
     sessionMinutes: 15,
     timerState: null,
@@ -65,7 +69,11 @@ export function ensureStateShape(st) {
   if (!out.readingQuizDone || typeof out.readingQuizDone !== 'object') out.readingQuizDone = {};
   if (!out.clozeCursor || typeof out.clozeCursor !== 'object') out.clozeCursor = {};
   if (!out.conjStats || typeof out.conjStats !== 'object') out.conjStats = {};
+  if (!out.writeStats || typeof out.writeStats !== 'object') out.writeStats = {};
+  if (!out.roleplaysDone || typeof out.roleplaysDone !== 'object') out.roleplaysDone = {};
+  if (!Array.isArray(out.mockHistory)) out.mockHistory = [];
   if (!out.studyMinutes || typeof out.studyMinutes !== 'object') out.studyMinutes = {};
+  if (out.srsMode !== 'classic' && out.srsMode !== 'smart') out.srsMode = 'smart';
   if (![5, 10, 15, 30].includes(Number(out.sessionMinutes))) out.sessionMinutes = 15;
   if (!out.furiganaMode || !['on', 'auto', 'off'].includes(out.furiganaMode)) {
     out.furiganaMode = out.furigana === false ? 'off' : 'on';

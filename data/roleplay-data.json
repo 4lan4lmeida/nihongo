@@ -1,0 +1,652 @@
+[
+  {
+    "id": "rp_n5_konbini",
+    "level": "N5",
+    "title": "Compras na Konbini",
+    "setting": "Caixa de uma loja de conveniência em Tóquio",
+    "partner": "Atendente (店員)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "お{弁当|べんとう}、{温|あたた}めますか？", "plain": "お弁当、温めますか？", "reading": "おべんとう、あたためますか？" },
+          "textbook": { "ruby": "お{弁当|べんとう}を{温|あたた}めましょうか？", "plain": "お弁当を温めましょうか？", "reading": "おべんとうをあたためましょうか？" },
+          "pt": "Quer que eu esquente o bentō?",
+          "nuance": "Na fala real de loja, omite-se a partícula を e pergunta-se direto com ～ますか para ser ágil."
+        },
+        "promptPt": "Peça educadamente para esquentar e diga que não precisa de sacola.",
+        "options": [
+          { "ruby": "はい、お{願|ねが}いします。{袋|ふくろ}は{大丈夫|だいじょうぶ}です。", "plain": "はい、お願いします。袋は大丈夫です。", "reading": "はい、おねがいします。ふくろはだいじょうぶです。", "quality": "natural", "feedback": "Perfeito! 「袋は大丈夫です」 é a forma mais natural no Japão para recusar sacola sem soar seco." },
+          { "ruby": "はい、{温|あたた}めてください。{袋|ふくろ}は{要|い}りません。", "plain": "はい、温めてください。袋は要りません。", "reading": "はい、あたためてください。ふくろはいりません。", "quality": "textbook", "feedback": "Gramaticalmente correto (estilo livro), mas 「要りません」 soa direto demais; 「大丈夫です」 é mais suave." },
+          { "ruby": "いいえ、{温|あたた}めないでください。{袋|ふくろ}をください。", "plain": "いいえ、温めないでください。袋をください。", "reading": "いいえ、あたためないでください。ふくろをください。", "quality": "wrong", "feedback": "Aqui você pediu o oposto: não esquentar e dar uma sacola." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "お{箸|はし}、おつけしますか？", "plain": "お箸、おつけしますか？", "reading": "おはし、おつけしますか？" },
+          "textbook": { "ruby": "お{箸|はし}を{付|つ}けましょうか？", "plain": "お箸を付けましょうか？", "reading": "おはしをつけましょうか？" },
+          "pt": "Vou colocar hashis (palitinhos)?",
+          "nuance": "おつけします é uma forma humilde curta muito ouvida em caixas e restaurantes."
+        },
+        "promptPt": "Agradeça e peça um par de hashis.",
+        "options": [
+          { "ruby": "あ、はい、お{願|ねが}いします。", "plain": "あ、はい、お願いします。", "reading": "あ、はい、おねがいします。", "quality": "natural", "feedback": "Muito natural! O pequeno 「あ、」 suaviza a resposta imediata no balcão." },
+          { "ruby": "はい、お{箸|はし}を{一膳|いちぜん}ください。", "plain": "はい、お箸を一膳ください。", "reading": "はい、おはしをいちぜんください。", "quality": "textbook", "feedback": "Correto e formal (一膳 é o contador de hashis), mas no caixa basta 「はい、お願いします」." },
+          { "ruby": "お{箸|はし}は{持|も}っています。", "plain": "お箸は持っています。", "reading": "おはしはもっています。", "quality": "wrong", "feedback": "Isso indica que você já tem hashis e não precisa." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "お{支払|しはら}い、{何|なに}でされますか？", "plain": "お支払い、何でされますか？", "reading": "おしはらい、なにでされますか？" },
+          "textbook": { "ruby": "お{支払|しはら}い{方法|ほうほう}はどちらになさいますか？", "plain": "お支払い方法はどちらになさいますか？", "reading": "おしはらいほうほうはどちらになさいますか？" },
+          "pt": "Como você vai pagar?",
+          "nuance": "何でされますか é a pergunta rápida padrão de caixa no Japão."
+        },
+        "promptPt": "Diga que vai pagar com cartão de transporte (IC/Suica).",
+        "options": [
+          { "ruby": "Suicaで。", "plain": "Suicaで。", "reading": "すいかで。", "quality": "natural", "feedback": "Super autêntico! No caixa basta dizer o método + で (ex.: カードで, Suicaで, PayPayで)." },
+          { "ruby": "Suicaで{支払|しはら}いたいと{思|おも}います。", "plain": "Suicaで支払いたいと思います。", "reading": "すいかでしはらいたいとおもいます。", "quality": "textbook", "feedback": "Funciona, mas soa longo demais para uma fila de konbini." },
+          { "ruby": "はい、{現金|げんきん}はありません。", "plain": "はい、現金はありません。", "reading": "はい、げんきんはありません。", "quality": "wrong", "feedback": "Isso só avisa que você não tem dinheiro em espécie, sem dizer como vai pagar." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "レシート、ご{一緒|いっしょ}にどうぞ。ありがとうございました！", "plain": "レシート、ご一緒にどうぞ。ありがとうございました！", "reading": "れしーと、ごいっしょにどうぞ。ありがとうございました！" },
+          "textbook": { "ruby": "こちらがレシートでございます。ありがとうございました。", "plain": "こちらがレシートでございます。ありがとうございました。", "reading": "こちらがれしーとでございます。ありがとうございました。" },
+          "pt": "Aqui está o recibo junto. Muito obrigado!",
+          "nuance": "Clientes no Japão costumam dizer um leve 「どうも」 ou acenar com a cabeça ao sair."
+        },
+        "promptPt": "Agradeça de forma natural e rápida ao pegar as compras.",
+        "options": [
+          { "ruby": "どうも、ありがとうございます。", "plain": "どうも、ありがとうございます。", "reading": "どうも、ありがとうございます。", "quality": "natural", "feedback": "Excelente equilíbrio entre educação e naturalidade!" },
+          { "ruby": "ありがとうございます。さようなら。", "plain": "ありがとうございます。さようなら。", "reading": "ありがとうございます。さようなら。", "quality": "textbook", "feedback": "Ninguém costuma dizer さようなら ao sair de uma loja; 「どうも」 ou só um aceno bastam." },
+          { "ruby": "ごめんなさい、もう{一回|いっかい}。", "plain": "ごめんなさい、もう一回。", "reading": "ごめんなさい、もういっかい。", "quality": "wrong", "feedback": "Essa frase pede desculpas e pede para repetir algo." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n5_station",
+    "level": "N5",
+    "title": "Baldeação na Estação de Tóquio",
+    "setting": "Corredor principal da Estação de Tóquio",
+    "partner": "Funcionário (駅員)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "はい、どうされましたか？", "plain": "はい、どうされましたか？", "reading": "はい、どうされましたか？" },
+          "textbook": { "ruby": "どうしましたか？", "plain": "どうしましたか？", "reading": "どうしましたか？" },
+          "pt": "Pois não, em que posso ajudar?",
+          "nuance": "どうされましたか é a versão polida padrão de funcionários ao oferecer ajuda."
+        },
+        "promptPt": "Pergunte onde fica a linha Yamanote.",
+        "options": [
+          { "ruby": "すみません、{山手線|やまのてせん}ってどのホームですか？", "plain": "すみません、山手線ってどのホームですか？", "reading": "すみません、やまのてせんってどのほーむですか？", "quality": "natural", "feedback": "Ótimo! Usar ～って em vez de ～は soa super fluido em perguntas rápidas." },
+          { "ruby": "すみません、{山手線|やまのてせん}のホームはどこですか？", "plain": "すみません、山手線のホームはどこですか？", "reading": "すみません、やまのてせんのほーむはどこですか？", "quality": "textbook", "feedback": "Totalmente correto e claro (estilo livro)." },
+          { "ruby": "{山手線|やまのてせん}はいくらですか？", "plain": "山手線はいくらですか？", "reading": "やまのてせんはいくらですか？", "quality": "wrong", "feedback": "いくら pergunta o preço, não a plataforma." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{山手線|やまのてせん}なら、あっちの5{番線|ばんせん}ですよ。", "plain": "山手線なら、あっちの5番線ですよ。", "reading": "やまのてせんなら、あっちの5ばんせんですよ。" },
+          "textbook": { "ruby": "{山手線|やまのてせん}はあちらの5{番|ばん}ホームでございます。", "plain": "山手線はあちらの5番ホームでございます。", "reading": "やまのてせんはあちらの5ばんほーむでございます。" },
+          "pt": "Se for a Yamanote, é a plataforma 5 ali.",
+          "nuance": "なら ('se for...') + あっち ('para lá') aparece o tempo todo na fala cotidiana."
+        },
+        "promptPt": "Confirme se este trem para em Shibuya.",
+        "options": [
+          { "ruby": "これって{渋谷|しぶや}に{止|と}まりますか？", "plain": "これって渋谷に止まりますか？", "reading": "これってしぶやにとまりますか？", "quality": "natural", "feedback": "Perfeito! 「これって」 funciona como atalho natural para apontar uma linha ou trem." },
+          { "ruby": "この{電車|でんしゃ}は{渋谷駅|しぶやえき}に{止|と}まりますか？", "plain": "この電車は渋谷駅に止まりますか？", "reading": "このでんしゃはしぶやえきにとまりますか？", "quality": "textbook", "feedback": "Frase de livro impecável e muito educada." },
+          { "ruby": "{渋谷|しぶや}に{行|い}きません。", "plain": "渋谷に行きません。", "reading": "しぶやにいきません。", "quality": "wrong", "feedback": "Aqui você afirmou que não vai para Shibuya." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "はい、{全部|ぜんぶ}{止|と}まりますよ。もうすぐ{来|き}ます。", "plain": "はい、全部止まりますよ。もうすぐ来ます。", "reading": "はい、ぜんぶとまりますよ。もうすぐきます。" },
+          "textbook": { "ruby": "はい、すべての{電車|でんしゃ}が{停車|ていしゃ}いたします。", "plain": "はい、すべての電車が停車いたします。", "reading": "はい、すべてのでんしゃがていしゃいたします。" },
+          "pt": "Sim, todos param lá. Já está chegando.",
+          "nuance": "もうすぐ ('logo / já vai') é muito mais comum que まもなく fora dos alto-falantes."
+        },
+        "promptPt": "Pergunte quanto tempo leva até Shibuya.",
+        "options": [
+          { "ruby": "ちなみに、{何分|なんぷん}くらいかかりますか？", "plain": "ちなみに、何分くらいかかりますか？", "reading": "ちなみに、なんぷんくらいかかりますか？", "quality": "natural", "feedback": "「ちなみに」 ('a propósito') encaixa perfeitamente uma pergunta extra!" },
+          { "ruby": "{渋谷|しぶや}まで{何分|なんぷん}かかりますか？", "plain": "渋谷まで何分かかりますか？", "reading": "しぶやまでなんぷんかかりますか？", "quality": "textbook", "feedback": "Direto e totalmente correto." },
+          { "ruby": "{何時|なんじ}に{起|お}きますか？", "plain": "何時に起きますか？", "reading": "なんじにおきますか？", "quality": "wrong", "feedback": "起きます significa 'acordar', não 'levar tempo'." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "だいたい25{分|ふん}くらいですね。お{気|き}をつけて！", "plain": "だいたい25分くらいですね。お気をつけて！", "reading": "だいたい25ふんくらいですね。おきをつけて！" },
+          "textbook": { "ruby": "{約|やく}25{分|ふん}かかります。", "plain": "約25分かかります。", "reading": "やく25ふんかかります。" },
+          "pt": "Cerca de 25 minutos. Tenha cuidado / boa viagem!",
+          "nuance": "Na fala real prefere-se だいたい + くらい; 約 soa mais escrito/formal."
+        },
+        "promptPt": "Agradeça e diga que entendeu.",
+        "options": [
+          { "ruby": "助かりました！ありがとうございます。", "plain": "助かりました！ありがとうございます。", "reading": "たすかりました！ありがとうございます。", "quality": "natural", "feedback": "「助かりました」 ('salvou / ajudou muito!') é muito querido pelos nativos!" },
+          { "ruby": "わかりました。ありがとうございます。", "plain": "わかりました。ありがとうございます。", "reading": "わかりました。ありがとうございます。", "quality": "textbook", "feedback": "Correto e claro." },
+          { "ruby": "わかりません。すみません。", "plain": "わかりません。すみません。", "reading": "わかりません。すみません。", "quality": "wrong", "feedback": "Isso indica que você não entendeu a explicação." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n4_ramen",
+    "level": "N4",
+    "title": "Pedido em loja de lámen",
+    "setting": "Balcão de uma loja de lámen em Shibuya",
+    "partner": "Chapeiro (大将)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "いらっしゃい！{券売機|けんばいき}でどうぞ！", "plain": "いらっしゃい！券売機でどうぞ！", "reading": "いらっしゃい！けんばいきでどうぞ！" },
+          "textbook": { "ruby": "いらっしゃいませ。{食券|しょっけん}をお{買|か}いください。", "plain": "いらっしゃいませ。食券をお買いください。", "reading": "いらっしゃいませ。しょっけんをおかいください。" },
+          "pt": "Bem-vindo! Pode comprar na máquina de tíquetes!",
+          "nuance": "Em lojas tradicionais usa-se a forma curta いらっしゃい！ com energia."
+        },
+        "promptPt": "Entregue o tíquete e pergunte se pode sentar no balcão.",
+        "options": [
+          { "ruby": "ここ、{座|すわ}っていいですか？", "plain": "ここ、座っていいですか？", "reading": "ここ、すわっていいですか？", "quality": "natural", "feedback": "Super natural! Na fala rápida omite-se に e も (座ってもいい → 座っていい)." },
+          { "ruby": "この{席|せき}に{座|すわ}ってもいいですか？", "plain": "この席に座ってもいいですか？", "reading": "このせきにすわってもいいですか？", "quality": "textbook", "feedback": "Correto e educado (estilo livro)." },
+          { "ruby": "ここを{出|で}てもいいですか？", "plain": "ここを出てもいいですか？", "reading": "ここをでてもいいですか？", "quality": "wrong", "feedback": "出ます significa 'sair', não 'sentar'." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{麺|めん}の{硬|かた}さ、どうします？", "plain": "麺の硬さ、どうします？", "reading": "めんのかたさ、どうします？" },
+          "textbook": { "ruby": "{麺|めん}の{硬|かた}さはいかがなさいますか？", "plain": "麺の硬さはいかがなさいますか？", "reading": "めんのかたさはいかがなさいますか？" },
+          "pt": "Qual ponto você prefere para o macarrão?",
+          "nuance": "どうします？ (curto) substitui どうなさいますか em restaurantes animados."
+        },
+        "promptPt": "Peça o ponto firme (かた) com um pouquinho menos de sal/óleo.",
+        "options": [
+          { "ruby": "{硬|かた}めで、{油|あぶら}は{少|すく}なめでお{願|ねが}いします。", "plain": "硬めで、油は少なめでお願いします。", "reading": "かためで、あぶらはすくなめでおねがいします。", "quality": "natural", "feedback": "Vocabulário de especialista em lámen! O sufixo ～め indica preferência leve (硬め, 少なめ, 濃め)." },
+          { "ruby": "{硬|かた}い{麺|めん}にしてください。", "plain": "硬い麺にしてください。", "reading": "かたいめんにしてください。", "quality": "textbook", "feedback": "Funciona, mas 「硬め」 é o termo nativo usado nas lojas." },
+          { "ruby": "{麺|めん}は{要|い}りません。", "plain": "麺は要りません。", "reading": "めんはいりません。", "quality": "wrong", "feedback": "Você recusou o macarrão do lámen!" }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "にんにく、{入|い}れちゃっていいですか？", "plain": "にんにく、入れちゃっていいですか？", "reading": "にんにく、いれちゃっていいですか？" },
+          "textbook": { "ruby": "にんにくをお{入|い}れしてもよろしいでしょうか？", "plain": "にんにくをお入れしてもよろしいでしょうか？", "reading": "にんにくをおいれしてもよろしいでしょうか？" },
+          "pt": "Posso colocar alho?",
+          "nuance": "入れちゃって = 入れてしまって (contração super comum na fala casual)."
+        },
+        "promptPt": "Diga que prefere sem alho desta vez.",
+        "options": [
+          { "ruby": "{今日|きょう}は{抜|ぬ}きでお願いします。", "plain": "今日は抜きでお願いします。", "reading": "きょうはぬきでおねがいします。", "quality": "natural", "feedback": "「抜きで」 ('sem / retirando o ingrediente') é utilíssimo em qualquer restaurante japonês!" },
+          { "ruby": "にんにくを{入|い}れないでください。", "plain": "にんにくを入れないでください。", "reading": "にんにくをいれないでください。", "quality": "textbook", "feedback": "Claro e correto (estilo livro)." },
+          { "ruby": "もっとたくさん{入|い}れてください。", "plain": "もっとたくさん入れてください。", "quality": "wrong", "feedback": "Isso pediu ainda mais alho." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "はい、お{待|ま}たせ！{熱|あつ}いうちにどうぞ！", "plain": "はい、お待たせ！熱いうちにどうぞ！", "reading": "はい、おまたせ！あついうちにどうぞ！" },
+          "textbook": { "ruby": "お{待|ま}たせいたしました。どうぞお{召|め}し{上|あ}がりください。", "plain": "お待たせいたしました。どうぞお召し上がりください。", "reading": "おまたせいたしました。どうぞおめしあがりください。" },
+          "pt": "Desculpe a espera! Aproveite enquanto está quente!",
+          "nuance": "熱いうちに ('enquanto ainda está quente') usa a gramática ～うちに!"
+        },
+        "promptPt": "Agradeça pela refeição antes de comer.",
+        "options": [
+          { "ruby": "いただきます！うまそう！", "plain": "いただきます！うまそう！", "reading": "いただきます！うまそう！", "quality": "natural", "feedback": "Elogiar com うまそう (ou おいしそう) deixa qualquer cozinheiro feliz!" },
+          { "ruby": "ありがとうございます。いただきます。", "plain": "ありがとうございます。いただきます。", "reading": "ありがとうございます。いただきます。", "quality": "textbook", "feedback": "Muito educado e natural." },
+          { "ruby": "ごちそうさまでした。", "plain": "ごちそうさまでした。", "reading": "ごちそうさまでした。", "quality": "wrong", "feedback": "ごちそうさまでした é dito DEPOIS de terminar de comer." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n4_pharmacy",
+    "level": "N4",
+    "title": "Explicando sintomas na farmácia",
+    "setting": "Balcão de uma farmácia (薬局)",
+    "partner": "Farmacêutica (薬剤師)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "どういった{症状|しょうじょう}ですか？", "plain": "どういった症状ですか？", "reading": "どういったしょうじょうですか？" },
+          "textbook": { "ruby": "どのような{症状|しょうじょう}がありますか？", "plain": "どのような症状がありますか？", "reading": "どのようなしょうじょうがありますか？" },
+          "pt": "Quais sintomas você está sentindo?",
+          "nuance": "どういった é a alternativa mais fluida para どのような na fala profissional."
+        },
+        "promptPt": "Diga que está com dor de garganta desde ontem.",
+        "options": [
+          { "ruby": "{昨日|きのう}からのどがイガイガして{痛|いた}いんです。", "plain": "昨日からのどがイガイガして痛いんです。", "reading": "きのうからのどがいがいがしていたいんです。", "quality": "natural", "feedback": "Usar onomatopeia (イガイガ = arranhando) + ～んです ajuda o farmacêutico a entender na hora!" },
+          { "ruby": "{昨日|きのう}からのどが{痛|いた}いです。", "plain": "昨日からのどが痛いです。", "reading": "きのうからのどがいたいです。", "quality": "textbook", "feedback": "Correto e fácil de entender." },
+          { "ruby": "{昨日|きのう}から{元気|げんき}です。", "plain": "昨日から元気です。", "reading": "きのうからげんきです。", "quality": "wrong", "feedback": "元気です significa estar bem/saudável." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{熱|ねつ}はあります？{眠|ねむ}くなっても{大丈夫|だいじょうぶ}ですか？", "plain": "熱はあります？眠くなっても大丈夫ですか？", "reading": "ねつはあります？ねむくなってもだいじょうぶですか？" },
+          "textbook": { "ruby": "{発熱|はつねつ}はありますか？{眠気|ねむけ}の{出|で}るお{薬|くすり}でもよろしいですか？", "plain": "発熱はありますか？眠気の出るお薬でもよろしいですか？", "reading": "はつねつはありますか？ねむけのでるおくすりでもよろしいですか？" },
+          "pt": "Está com febre? Tudo bem se o remédio der sono?",
+          "nuance": "Perguntar 眠くなっても大丈夫ですか ajuda a evitar remédios sedativos durante o trabalho."
+        },
+        "promptPt": "Diga que não tem febre e prefere um remédio que não dê sono.",
+        "options": [
+          { "ruby": "{熱|ねつ}はないんですが、{眠|ねむ}くならないのがいいです。", "plain": "熱はないんですが、眠くならないのがいいです。", "reading": "ねつはないんですが、ねむくならないのがいいです。", "quality": "natural", "feedback": "Excelente uso de ～んですが + のがいいです ('prefiro um que...')." },
+          { "ruby": "{熱|ねつ}はありません。{眠|ねむ}くならない{薬|くすり}をください。", "plain": "熱はありません。眠くならない薬をください。", "reading": "ねつはありません。ねむくならないくすりをください。", "quality": "textbook", "feedback": "Claro e gramaticalmente impecável." },
+          { "ruby": "{寝|ね}たいので{強|つよ}い{薬|くすり}がいいです。", "plain": "寝たいので強い薬がいいです。", "reading": "ねたいのでつよいくすりがいいです。", "quality": "wrong", "feedback": "Isso pede um remédio forte que dê sono." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "じゃあ、これがおすすめですね。{食後|しょくご}に2{錠|じょう}どうぞ。", "plain": "じゃあ、これがおすすめですね。食後に2錠どうぞ。", "reading": "じゃあ、これがおすすめですね。しょくごに2じょうどうぞ。" },
+          "textbook": { "ruby": "それでは、こちらのお{薬|くすり}を{食後|しょくご}に2{錠|じょう}お{飲|の}みください。", "plain": "それでは、こちらのお薬を食後に2錠お飲みください。", "reading": "それでは、こちらのおくすりをしょくごに2じょうおのみください。" },
+          "pt": "Então recomendo este. Tome 2 comprimidos após as refeições.",
+          "nuance": "じゃあ substitui それでは em conversas cotidianas."
+        },
+        "promptPt": "Pergunte quantas vezes por dia deve tomar.",
+        "options": [
+          { "ruby": "1{日|にち}{何回|なんかい}くらい{飲|の}めばいいですか？", "plain": "1日何回くらい飲めばいいですか？", "reading": "いちにちなんかいぐらいのめばいいですか？", "quality": "natural", "feedback": "Perfeito! ～ばいいですか ('quantas vezes devo fazer?') é essencial em consultas." },
+          { "ruby": "1{日|にち}に{何回|なんかい}{飲|の}みますか？", "plain": "1日に何回飲みますか？", "reading": "いちにちになんかいのみますか？", "quality": "textbook", "feedback": "Funciona perfeitamente, embora menos natural que ～ばいいですか." },
+          { "ruby": "これはいくらですか？", "plain": "これはいくらですか？", "reading": "これはいくらですか？", "quality": "wrong", "feedback": "Isso pergunta o preço, não a frequência." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "1{日|にち}3{回|かい}ですね。お{大事|だいじ}に〜。", "plain": "1日3回ですね。お大事に〜。", "reading": "いちにち3かいですね。おだいじに〜。" },
+          "textbook": { "ruby": "1{日|にち}3{回|かい}です。どうぞお{大事|だいじ}になさってください。", "plain": "1日3回です。どうぞお大事になさってください。", "reading": "いちにち3かいです。どうぞおだいじになさってください。" },
+          "pt": "3 vezes ao dia. Melhoras!",
+          "nuance": "お大事に é o encerramento universal em farmácias e clínicas."
+        },
+        "promptPt": "Agradeça e confirme que entendeu.",
+        "options": [
+          { "ruby": "わかりました、ありがとうございます！", "plain": "わかりました、ありがとうございます！", "reading": "わかりました、ありがとうございます！", "quality": "natural", "feedback": "Simples, caloroso e exato." },
+          { "ruby": "ご{説明|せつめい}ありがとうございます。", "plain": "ご説明ありがとうございます。", "reading": "ごせつめいありがとうございます。", "quality": "textbook", "feedback": "Muito educado, ótimo para clínicas formais." },
+          { "ruby": "お{大事|だいじ}に。", "plain": "お大事に。", "reading": "おだいじに。", "quality": "wrong", "feedback": "Quem diz お大事に é quem deseja melhoras à pessoa doente, não o paciente." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n3_izakaya",
+    "level": "N3",
+    "title": "Conversa real no Izakaya",
+    "setting": "Mesa com um amigo japonês em Shinjuku",
+    "partner": "Amigo (友だち)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "{最近|さいきん}どう？{仕事|しごと}、忙しそうだね。", "plain": "最近どう？仕事、忙しそうだね。", "reading": "さいきんどう？しごと、いそがしそうだね。" },
+          "textbook": { "ruby": "{最近|さいきん}いかがですか？お{仕事|しごと}が{忙|いそが}しいようですね。", "plain": "最近いかがですか？お仕事が忙しいようですね。", "reading": "さいきんいかがですか？おしごとがいそがしいようですね。" },
+          "pt": "Como você anda? Parece corrido no trabalho, né?",
+          "nuance": "Entre amigos, omite-se は e troca-se いかがですか por どう？."
+        },
+        "promptPt": "Diga que tem estado corrido, mas conseguiu dar uma folga hoje.",
+        "options": [
+          { "ruby": "まあまあかな。ちょっとバタバタしてたけど、{今日|きょう}は{抜|ぬ}けてきたよ。", "plain": "まあまあかな。ちょっとバタバタしてたけど、今日は抜けてきたよ。", "reading": "まあまあかな。ちょっとばたばたしてたけど、きょうはぬけてきたよ。", "quality": "natural", "feedback": "Excelente! バタバタしてた (contração de していた) soa 100% nativo!" },
+          { "ruby": "{忙|いそが}しかったですが、{今日|きょう}は{休|やす}みました。", "plain": "忙しかったですが、今日は休みました。", "reading": "いそがしかったですが、きょうはやすみました。", "quality": "textbook", "feedback": "Correto, mas falar em です/ます com um amigo próximo pode criar distância." },
+          { "ruby": "{仕事|しごと}は{全然|ぜんぜん}わかりません。", "plain": "仕事は全然わかりません。", "reading": "しごとはぜんぜんわかりません。", "quality": "wrong", "feedback": "Isso muda totalmente o sentido ('não entendo nada do trabalho')." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "じゃ、とりあえず{生|なま}でいい？", "plain": "じゃ、とりあえず生でいい？", "reading": "じゃ、とりあえずなまでいい？" },
+          "textbook": { "ruby": "それでは、{最初|さいしょ}にビールを{注文|ちゅうもん}しましょうか？", "plain": "それでは、最初にビールを注文しましょうか？", "reading": "それでは、さいしょにびーるをちゅうもんしましょうか？" },
+          "pt": "Então, pra começar, chopp tá bom?",
+          "nuance": "「とりあえず生で！」 é literalmente a frase mais icônica de todo izakaya japonês."
+        },
+        "promptPt": "Concorde e diga que pode pedir edamame também.",
+        "options": [
+          { "ruby": "いいね！{枝豆|えだまめ}も{頼|たの}んじゃおうよ。", "plain": "いいね！枝豆も頼んじゃおうよ。", "reading": "いいね！えだまめもたのんじゃおうよ。", "quality": "natural", "feedback": "Perfeito! 頼んじゃおう (contração de 頼んでしまおう) é o tom certo de mesa com amigos." },
+          { "ruby": "はい、いいです。{枝豆|えだまめ}も{注文|ちゅうもん}します。", "plain": "はい、いいです。枝豆も注文します。", "reading": "はい、いいです。えだまめもちゅうもんします。", "quality": "textbook", "feedback": "Compreensível, mas um pouco robótico no contexto casual." },
+          { "ruby": "いいえ、ビールは{見|み}ません。", "plain": "いいえ、ビールは見ません。", "reading": "いいえ、びーるはみません。", "quality": "wrong", "feedback": "見ません significa 'não assistir/ver'." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{日本語|にほんご}、めっちゃ{上手|うま}くなったじゃん！", "plain": "日本語、めっちゃ上手くなったじゃん！", "reading": "にほんご、めっちゃうまくなったじゃん！" },
+          "textbook": { "ruby": "{日本語|にほんご}がとても{上手|じょうず}になりましたね。", "plain": "日本語がとても上手になりましたね。", "reading": "にほんごがとてもじょうずになりましたね。" },
+          "pt": "Seu japonês melhorou muito, hein!",
+          "nuance": "めっちゃ ('muito') + ～じゃん ('né!') são marcas clássicas da fala jovem/natural."
+        },
+        "promptPt": "Seja modesto ao estilo japonês, dizendo que ainda está aprendendo.",
+        "options": [
+          { "ruby": "いやいや、まだまだだよ！でもそう{言|い}われるとうれしいな。", "plain": "いやいや、まだまだだよ！でもそう言われるとうれしいな。", "reading": "いやいや、まだまだだよ！でもそういわれるとうれしいな。", "quality": "natural", "feedback": "Natural e culturalmente certeiro! Modéstia leve + gratidão." },
+          { "ruby": "いいえ、まだまだ{上手|じょうず}ではありません。", "plain": "いいえ、まだまだ上手ではありません。", "reading": "いいえ、まだまだじょうずではありません。", "quality": "textbook", "feedback": "Funciona, mas soa rígido demais em uma mesa informal." },
+          { "ruby": "はい、もう{完璧|かんぺき}です。", "plain": "はい、もう完璧です。", "reading": "はい、もうかんぺきです。", "quality": "wrong", "feedback": "Soa arrogante para a etiqueta japonesa cotidiana." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{終電|しゅうでん}、{間|ま}に{合|あ}う？もう{行|い}かなきゃじゃない？", "plain": "終電、間に合う？もう行かなきゃじゃない？", "reading": "しゅうでん、まにあう？もういかなきゃじゃない？" },
+          "textbook": { "ruby": "{最終電車|さいしゅうでんしゃ}に{間|ま}に{合|あ}いますか？もう{行|い}かなければなりませんか？", "plain": "最終電車に間に合いますか？もう行かなければなりませんか？", "reading": "さいしゅうでんしゃにまにあいますか？もういかなければなりませんか？" },
+          "pt": "Você consegue pegar o último trem? Já não tem que ir?",
+          "nuance": "行かなきゃ = 行かなければならない."
+        },
+        "promptPt": "Diga que tem que sair agora para não perder o trem.",
+        "options": [
+          { "ruby": "うわ、ほんとだ！そろそろ{出|で}なきゃ。{今日|きょう}はありがとう！", "plain": "うわ、ほんとだ！そろそろ出なきゃ。今日はありがとう！", "reading": "うわ、ほんとだ！そろそろでなきゃ。きょうはありがとう！", "quality": "natural", "feedback": "Exato! 「ほんとだ！」「出なきゃ」 captam perfeitamente o ritmo real." },
+          { "ruby": "もう{行|い}かなければなりません。ありがとうございました。", "plain": "もう行かなければなりません。ありがとうございました。", "reading": "もういかなければなりません。ありがとうございました。", "quality": "textbook", "feedback": "Correto, porém excessivamente formal para um amigo." },
+          { "ruby": "まだ{朝|あさ}なので{寝|ね}ます。", "plain": "まだ朝なので寝ます。", "reading": "まだあさなのでねます。", "quality": "wrong", "feedback": "Não faz sentido em relação ao último trem da noite." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n3_refusal",
+    "level": "N3",
+    "title": "Recusando um convite com elegância",
+    "setting": "Saída do trabalho com um colega",
+    "partner": "Colega (同僚)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "{今日|きょう}の{夜|よる}、みんなで{飲|の}みに{行|い}くんだけど、どう？", "plain": "今日の夜、みんなで飲みに行くんだけど、どう？", "reading": "きょうのよる、みんなでのみにいくんだけど、どう？" },
+          "textbook": { "ruby": "{今夜|こんや}、{一緒|いっしょ}にお{酒|さけ}を{飲|の}みに{行|い}きませんか？", "plain": "今夜、一緒にお酒を飲みに行きませんか？", "reading": "こんや、いっしょにおさけをのみにいきませんか？" },
+          "pt": "Hoje à noite o pessoal vai beber junto, topa?",
+          "nuance": "Terminar com ～んだけど、どう？ deixa fácil para a outra pessoa dizer sim ou recusar suavemente."
+        },
+        "promptPt": "Recuse de forma indireta e educada dizendo que hoje está complicado.",
+        "options": [
+          { "ruby": "わあ、{誘|さそ}ってくれてありがとう！でも{今日|きょう}はちょっと…{用事|ようじ}があって。", "plain": "わあ、誘ってくれてありがとう！でも今日はちょっと…用事があって。", "reading": "わあ、さそってくれてありがとう！でもきょうはちょっと…ようじがあって。", "quality": "natural", "feedback": "Perfeito! Agradecer + 「今日はちょっと…」 evita um 'não' duro." },
+          { "ruby": "いいえ、{今日|きょう}は{用事|ようじ}がありますから{行|い}けません。", "plain": "いいえ、今日は用事がありますから行けません。", "reading": "いいえ、きょうはようじがありますからいけません。", "quality": "textbook", "feedback": "Correto, mas dizer いいえ e から diretamente soa um pouco frio no Japão." },
+          { "ruby": "{絶対|ぜったい}に{行|い}きたくないです。", "plain": "絶対に行きたくないです。", "reading": "ぜったいにいきたくないです。", "quality": "wrong", "feedback": "Agressivo e indelicado para relações sociais no Japão." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "あ、そっか〜。じゃあ{来週|らいしゅう}はどう？", "plain": "あ、そっか〜。じゃあ来週はどう？", "reading": "あ、そっか〜。じゃあらいしゅうはどう？" },
+          "textbook": { "ruby": "そうですか。では、{来週|らいしゅう}はいかがですか？", "plain": "そうですか。では、来週はいかがですか？", "reading": "そうですか。では、らいしゅうはいかがですか？" },
+          "pt": "Ah, entendi. E semana que vem?",
+          "nuance": "そっか〜 é a forma coloquial imediata de そうですか."
+        },
+        "promptPt": "Mostre interesse deixando o dia em aberto para confirmar depois.",
+        "options": [
+          { "ruby": "{来週|らいしゅう}なら{行|い}けるかも！また{予定|よてい}{見|み}て{連絡|れんらく}するね。", "plain": "来週なら行けるかも！また予定見て連絡するね。", "reading": "らいしゅうならいけるかも！またよていみてれんらくするね。", "quality": "natural", "feedback": "Naturalíssimo! ～かも + 予定見て連絡する mantém a porta aberta com leveza." },
+          { "ruby": "{来週|らいしゅう}は{行|い}くことができるかもしれません。", "plain": "来週は行くことができるかもしれません。", "reading": "らいしゅうはいくことができるかもしれません。", "quality": "textbook", "feedback": "Correto, mas muito prolixo em relação a 「行けるかも」." },
+          { "ruby": "{来週|らいしゅう}は{昨日|きのう}でした。", "plain": "来週は昨日でした。", "reading": "らいしゅうはきのうでした。", "quality": "wrong", "feedback": "Frase temporal incoerente." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "オッケー、{無理|むり}しないでね。{待|ま}ってるよ。", "plain": "オッケー、無理しないでね。待ってるよ。", "reading": "おっけー、むりしないでね。まってるよ。" },
+          "textbook": { "ruby": "わかりました。ご{無理|むり}をなさらないでください。", "plain": "わかりました。ご無理をなさらないでください。", "reading": "わかりました。ごむりをなさらないでください。" },
+          "pt": "Tudo bem, não se force. Fico aguardando.",
+          "nuance": "無理しないでね é uma das demonstrações mais comuns de consideração no Japão."
+        },
+        "promptPt": "Agradeça e deseje bom encontro hoje.",
+        "options": [
+          { "ruby": "ありがとう、{楽|たの}しんできてね！", "plain": "ありがとう、楽しんできてね！", "reading": "ありがとう、たのしんできてね！", "quality": "natural", "feedback": "「楽しんできてね」 ('divirtam-se lá!') fecha a conversa com calor humano!" },
+          { "ruby": "ありがとうございます。よい{時間|じかん}を。", "plain": "ありがとうございます。よい時間を。", "reading": "ありがとうございます。よいじかんを。", "quality": "textbook", "feedback": "Soa levemente traduzido do inglês ('have a good time')." },
+          { "ruby": "はい、{明日|あした}も{雨|あめ}です。", "plain": "はい、明日も雨です。", "reading": "はい、あしたもあめです。", "quality": "wrong", "feedback": "Resposta desconexa do convite." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "サンキュー！じゃあまた{明日|あした}〜。", "plain": "サンキュー！じゃあまた明日〜。", "reading": "さんきゅー！じゃあまたあした〜。" },
+          "textbook": { "ruby": "それでは、また{明日|あした}お{会|あ}いしましょう。", "plain": "それでは、また明日お会いしましょう。", "reading": "それでは、またあしたおあいしましょう。" },
+          "pt": "Valeu! Até amanhã!",
+          "nuance": "Despedidas rápidas no escritório usam お疲れ様でした com colegas."
+        },
+        "promptPt": "Encerre o expediente com a saudação certa do Japão.",
+        "options": [
+          { "ruby": "お{疲|つか}れさま！また{明日|あした}！", "plain": "お疲れさま！また明日！", "reading": "おつかれさま！またあした！", "quality": "natural", "feedback": "Indispensável! お疲れさま é a despedida real de trabalho." },
+          { "ruby": "お{疲|つか}れ{様|さま}でした。さようなら。", "plain": "お疲れ様でした。さようなら。", "reading": "おつかれさまでした。さようなら。", "quality": "textbook", "feedback": "Educado, mas さようなら raramente é usado entre colegas que se veem amanhã." },
+          { "ruby": "おはよう！", "plain": "おはよう！", "reading": "おはよう！", "quality": "wrong", "feedback": "おはよう é usado ao começar o dia/turno." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n2_schedule",
+    "level": "N2",
+    "title": "Remarcando reunião corporativa",
+    "setting": "Chamada de alinhamento com cliente japonês",
+    "partner": "Cliente (取引先)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "いつもお{世話|せわ}になってます。{来週|らいしゅう}の{件|けん}ですが…", "plain": "いつもお世話になってます。来週の件ですが…", "reading": "いつもおせわになってます。らいしゅうのけんですが…" },
+          "textbook": { "ruby": "いつも{大変|たいへん}お{世話|せわ}になっております。", "plain": "いつも大変お世話になっております。", "reading": "いつもたいへんおせわになっております。" },
+          "pt": "Agradeço o apoio contínuo. Sobre a questão da semana que vem…",
+          "nuance": "Em ligações frequentes, なっております costuma ser encurtado para なってます."
+        },
+        "promptPt": "Responda à saudação formal e abra espaço para ouvir.",
+        "options": [
+          { "ruby": "こちらこそお{世話|せわ}になっております。はい、{何|なん}でしょうか。", "plain": "こちらこそお世話になっております。はい、何でしょうか。", "reading": "こちらこそおせわになっております。はい、なんでしょうか。", "quality": "natural", "feedback": "Natural e impecável no telefone corporativo japonês!" },
+          { "ruby": "お{世話|せわ}になっております。ご{用件|ようけん}をお{願|ねが}いいたします。", "plain": "お世話になっております。ご用件をお願いいたします。", "reading": "おせわになっております。ごようけんをおねがいいたします。", "quality": "textbook", "feedback": "Correto e bem formal (estilo manual de negócios)." },
+          { "ruby": "やあ、元気だった？", "plain": "やあ、元気だった？", "reading": "やあ、げんきだった？", "quality": "wrong", "feedback": "Informal demais com um cliente." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{水曜|すいよう}の{打|う}ち{合|あ}わせ、{木曜|もくよう}にずらせたりします？", "plain": "水曜の打ち合わせ、木曜にずらせたりします？", "reading": "すいようのうちあわせ、もくようにずらせたりします？" },
+          "textbook": { "ruby": "{水曜日|すいようび}の{会議|かいぎ}を{木曜日|もくようび}に{変更|へんこう}していただけませんか。", "plain": "水曜日の会議を木曜日に変更していただけませんか。", "reading": "すいようびのかいぎをもくようびにへんこうしていただけませんか。" },
+          "pt": "Seria possível empurrar a reunião de quarta para quinta?",
+          "nuance": "ずらせたりします？ (potencial + たり + します) suaviza um pedido de ajuste de agenda."
+        },
+        "promptPt": "Aceite verificar e sugira quinta às 14h.",
+        "options": [
+          { "ruby": "{承知|しょうち}いたしました。{木曜|もくよう}の14{時|じ}でしたら{対応|たいおう}{可能|かのう}です。", "plain": "承知いたしました。木曜の14時でしたら対応可能です。", "reading": "しょうちいたしました。もくようの14じでしたらたいおうかのうです。", "quality": "natural", "feedback": "「でしたら対応可能です」 soa seguro, profissional e colaborativo." },
+          { "ruby": "わかりました。{木曜日|もくようび}の14{時|じ}は{大丈夫|だいじょうぶ}です。", "plain": "わかりました。木曜日の14時は大丈夫です。", "reading": "わかりました。もくようびの14じはだいじょうぶです。", "quality": "textbook", "feedback": "Funciona, mas com cliente prefere-se 承知いたしました a わかりました." },
+          { "ruby": "{水曜|すいよう}じゃないと{無理|むり}です。", "plain": "水曜じゃないと無理です。", "reading": "すいようじゃないとむりです。", "quality": "wrong", "feedback": "Direto e ríspido demais para o padrão corporativo." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "14{時|じ}、{助|たす}かります！じゃあその{方向|ほうこう}で。", "plain": "14時、助かります！じゃあその方向で。", "reading": "14じ、たすかります！じゃあそのほうこうで。" },
+          "textbook": { "ruby": "14{時|じ}で{確定|かくてい}いたします。", "plain": "14時で確定いたします。", "reading": "14じでかくていいたします。" },
+          "pt": "14h ajuda muito! Vamos nessa direção então.",
+          "nuance": "「その方向で」 é muito usado em empresas para confirmar um plano combinado."
+        },
+        "promptPt": "Avise que enviará os materiais anexos antes da reunião.",
+        "options": [
+          { "ruby": "{会議|かいぎ}に{先立|さきだ}って、{添付|てんぷ}{資料|しりょう}をお{送|おく}りしますね。", "plain": "会議に先立って、添付資料をお送りしますね。", "reading": "かいぎにさきだって、てんぷしりょうをおおくりしますね。", "quality": "natural", "feedback": "Uso magistral de ～に先立って + humilde お送りします!" },
+          { "ruby": "{会議|かいぎ}の{前|まえ}に{資料|しりょう}を{送|おく}ります。", "plain": "会議の前に資料を送ります。", "reading": "かいぎのまえにしりょうをおくります。", "quality": "textbook", "feedback": "Correto, mas simples para registro N2 corporativo." },
+          { "ruby": "{資料|しりょう}はもう{捨|す}てました。", "plain": "資料はもう捨てました。", "reading": "しりょうはもうすてました。", "quality": "wrong", "feedback": "捨てました significa 'joguei fora'." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "はい、{確認|かくにん}したらすぐ{返事|へんじ}します。", "plain": "はい、確認したらすぐ返事します。", "reading": "はい、かくにんしたらすぐへんじします。" },
+          "textbook": { "ruby": "{拝見|はいけん}{次第|しだい}、ご{返信|へんしん}いたします。", "plain": "拝見次第、ご返信いたします。", "reading": "はいけんしだい、ごへんしんいたします。" },
+          "pt": "Ótimo, assim que verificar já respondo.",
+          "nuance": "Na escrita prefere-se 拝見次第; na chamada, 確認したらすぐ."
+        },
+        "promptPt": "Encerre a ligação com polidez corporativa.",
+        "options": [
+          { "ruby": "{引|ひ}き{続|つづ}き、よろしくお願いいたします。", "plain": "引き続き、よろしくお願いいたします。", "reading": "ひきつづき、よろしくおねがいいたします。", "quality": "natural", "feedback": "Encerramento padrão ouro em qualquer reunião japonesa!" },
+          { "ruby": "さようなら、また{来週|らいしゅう}。", "plain": "さようなら、また来週。", "reading": "さようなら、またらいしゅう。", "quality": "textbook", "feedback": "Muito casual/escolar para encerrar com cliente." },
+          { "ruby": "ごちそうさまでした。", "plain": "ごちそうさまでした。", "reading": "ごちそうさまでした。", "quality": "wrong", "feedback": "Essa frase só é usada após refeições." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n2_hourensou",
+    "level": "N2",
+    "title": "Reportando atraso com 報連相",
+    "setting": "Reunião rápida com o gerente do projeto",
+    "partner": "Gerente (部長)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "{報告書|ほうこくしょ}の{進捗|しんちょく}、どうなってる？", "plain": "報告書の進捗、どうなってる？", "reading": "ほうこくしょのしんちょく、どうなってる？" },
+          "textbook": { "ruby": "{報告書|ほうこくしょ}の{進捗状況|しんちょくじょうきょう}はいかがでしょうか。", "plain": "報告書の進捗状況はいかがでしょうか。", "reading": "ほうこくしょのしんちょくじょうきょうはいかがでしょうか。" },
+          "pt": "Como está o andamento do relatório?",
+          "nuance": "進捗 (しんちょく) é palavra-chave diária em times japoneses."
+        },
+        "promptPt": "Reporte com transparência que houve atraso de um dia por revisão de dados.",
+        "options": [
+          { "ruby": "{申|もう}し{訳|わけ}ありません。データ{確認|かくにん}が{長引|ながび}いており、1{日|にち}{遅|おく}れる{見込|みこ}みです。", "plain": "申し訳ありません。データ確認が長引いており、1日遅れる見込みです。", "reading": "もうしわけありません。でーたかくにんがながびいており、1にちおくれるみこみです。", "quality": "natural", "feedback": "Excelente 報告! Direto, assume o impacto e informa a previsão (見込み)." },
+          { "ruby": "すみません、まだ{終|お}わっていません。", "plain": "すみません、まだ終わっていません。", "reading": "すみません、まだおわっていません。", "quality": "textbook", "feedback": "Correto, mas vago: gerentes japoneses esperam causa e nova previsão." },
+          { "ruby": "{全然|ぜんぜん}やってません。", "plain": "全然やってません。", "reading": "ぜんぜんやってません。", "quality": "wrong", "feedback": "Inadequado e sem plano de ação." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{原因|げんいん}が{分|わ}かってるなら{早|はや}めに{共有|きょうゆう}してね。", "plain": "原因が分かってるなら早めに共有してね。", "reading": "げんいんがわかってるならはやめにきょうゆうしてね。" },
+          "textbook": { "ruby": "{問題|もんだい}が{発生|はっせい}した{際|さい}は、お{早|はや}めにご{報告|ほうこく}ください。", "plain": "問題が発生した際は、お早めにご報告ください。", "reading": "もんだいがはっせいしたさいは、おはやめにごほうこくください。" },
+          "pt": "Se já souber a causa, compartilhe cedo, tá?",
+          "nuance": "No 報連相, informar cedo (早めに) evita problemas em cascata."
+        },
+        "promptPt": "Reconheça e diga que entregará uma prévia ainda hoje.",
+        "options": [
+          { "ruby": "ご{指摘|してき}ありがとうございます。{本日中|ほんじつちゅう}に{中間|ちゅうかん}{状況|じょうきょう}を{共有|きょうゆう}いたします。", "plain": "ご指摘ありがとうございます。本日中に中間状況を共有いたします。", "reading": "ごしてきありがとうございます。ほんじつちゅうにちゅうかんじょうきょうをきょうゆういたします。", "quality": "natural", "feedback": "Perfeito! 本日中 ('até o fim de hoje') demonstra proatividade!" },
+          { "ruby": "はい、{次|つぎ}からは{気|き}をつけます。", "plain": "はい、次からは気をつけます。", "reading": "はい、つぎからはきをつけます。", "quality": "textbook", "feedback": "Educado, mas sem compromisso concreto para hoje." },
+          { "ruby": "それは{私|わたし}のせいじゃありません。", "plain": "それは私のせいじゃありません。", "reading": "それはわたしのせいじゃありません。", "quality": "wrong", "feedback": "Defensivo demais; quebra a confiança no time." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{助|たす}かる。もし{手|て}が{足|た}りなかったら{相談|そうだん}して。", "plain": "助かる。もし手が足りなかったら相談して。", "reading": "たすかる。もしてがたりなかったらそうだんして。" },
+          "textbook": { "ruby": "{人手|ひとで}が{不足|ふそく}している{場合|ばあい}は、ご{相談|そうだん}ください。", "plain": "人手が不足している場合は、ご相談ください。", "reading": "ひとでがふそくしているばあいは、ごそうだんください。" },
+          "pt": "Agradeço. Se faltar mão de obra, me avise.",
+          "nuance": "手が足りない é a expressão idiomatica natural para 'faltar gente/tempo'."
+        },
+        "promptPt": "Agradeça o suporte e confirme que irá consultar se necessário.",
+        "options": [
+          { "ruby": "ありがとうございます。{必要|ひつよう}に{応|おう}じてすぐに{相談|そうだん}させていただきます。", "plain": "ありがとうございます。必要に応じてすぐに相談させていただきます。", "reading": "ありがとうございます。ひつようにおうじてすぐにそうだんさせていただきます。", "quality": "natural", "feedback": "Uso impecável de 必要に応じて + 相談させていただきます!" },
+          { "ruby": "はい、わかりました。ありがとうございます。", "plain": "はい、わかりました。ありがとうございます。", "reading": "はい、わかりました。ありがとうございます。", "quality": "textbook", "feedback": "Correto e claro." },
+          { "ruby": "もう{全部|ぜんぶ}{忘|わす}れました。", "plain": "もう全部忘れました。", "reading": "もうぜんぶわすれました。", "quality": "wrong", "feedback": "Incompatível com o alinhamento." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "よろしく{頼|たの}むよ。", "plain": "よろしく頼むよ。", "reading": "よろしくたのむよ。" },
+          "textbook": { "ruby": "{引|ひ}き{続|つづ}きよろしくお願いいたします。", "plain": "引き続きよろしくお願いいたします。", "reading": "ひきつづきよろしくおねがいいたします。" },
+          "pt": "Conto com você.",
+          "nuance": "Superiores usam よろしく頼む como demonstração de confiança."
+        },
+        "promptPt": "Responda com firmeza e polidez.",
+        "options": [
+          { "ruby": "{承知|しょうち}いたしました。{引|ひ}き{続|つづ}きよろしくお願いいたします。", "plain": "承知いたしました。引き続きよろしくお願いいたします。", "reading": "しょうちいたしました。ひきつづきよろしくおねがいいたします。", "quality": "natural", "feedback": "Fechamento exemplar no padrão corporativo japonês!" },
+          { "ruby": "はい、がんばります。", "plain": "はい、がんばります。", "reading": "はい、がんばります。", "quality": "textbook", "feedback": "Educado, mas um pouco estudantil frente a 承知いたしました." },
+          { "ruby": "おつかれ〜。", "plain": "おつかれ〜。", "reading": "おつかれ〜。", "quality": "wrong", "feedback": "Informal demais para responder a um gerente." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n1_debate",
+    "level": "N1",
+    "title": "Debate: eficiência vs. criatividade",
+    "setting": "Mesa-redonda sobre tecnologia e cultura",
+    "partner": "Moderador (司会)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "AIで{仕事|しごと}は{楽|らく}になったけど、{創造性|そうぞうせい}ってどうなるのかな？", "plain": "AIで仕事は楽になったけど、創造性ってどうなるのかな？", "reading": "えーあいでしごとはらくになったけど、そうぞうせいってどうなるのかな？" },
+          "textbook": { "ruby": "{効率化|こうりつか}が{進|すす}むなか、{人間|にんげん}の{創造性|そうぞうせい}はいかなる{変化|へんか}を{遂|と}げるでしょうか。", "plain": "効率化が進むなか、人間の創造性はいかなる変化を遂げるでしょうか。", "reading": "こうりつかがすすむなか、にんげんのそうぞうせいはいかなるへんかをとげるでしょうか。" },
+          "pt": "A IA facilitou o trabalho, mas o que acontece com a criatividade?",
+          "nuance": "Até em temas profundos, o japonês falado usa ～って e ～のかな para soar reflexivo e aberto."
+        },
+        "promptPt": "Concorde que a eficiência ajuda, mas diga que isso não elimina o papel humano.",
+        "options": [
+          { "ruby": "{効率|こうりつ}が{上|あ}がったとはいえ、{人間|にんげん}の{役割|やくわり}がなくなるわけではないと{思|おも}います。", "plain": "効率が上がったとはいえ、人間の役割がなくなるわけではないと思います。", "reading": "こうりつがあがったとはいえ、にんげんのやくわりがなくなるわけではないとおもいます。", "quality": "natural", "feedback": "Brilhante! とはいえ + わけではない constrói uma nuance N1 precisa e elegante." },
+          { "ruby": "はい、{便利|べんり}ですが{人間|にんげん}も{大切|たいせつ}です。", "plain": "はい、便利ですが人間も大切です。", "reading": "はい、べんりですがにんげんもたいせつです。", "quality": "textbook", "feedback": "Correto, mas genérico para um debate de nível N1." },
+          { "ruby": "AIのことなんか{知|し}りません。", "plain": "AIのことなんか知りません。", "reading": "えーあいのことなんかしりません。", "quality": "wrong", "feedback": "Foge do debate e soa brusco." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "なるほど。{特|とく}にどんな{点|てん}が{残|のこ}ると{思|おも}う？", "plain": "なるほど。特にどんな点が残ると思う？", "reading": "なるほど。とくにどんなてんがのこるとおもう？" },
+          "textbook": { "ruby": "{具体的|ぐたいてき}には、どの{能力|のうりょく}が{不可欠|ふかけつ}だとお{考|かんが}えでしょうか。", "plain": "具体的には、どの能力が不可欠だとお考えでしょうか。", "reading": "ぐたいてきには、どののうりょくがふかけつだとおかんがえでしょうか。" },
+          "pt": "Entendo. Que ponto em particular você acha que permanece?",
+          "nuance": "なるほど valida o raciocínio antes de aprofundar o tema."
+        },
+        "promptPt": "Destaque que justamente por haver contradições, o julgamento ético continua crucial.",
+        "options": [
+          { "ruby": "{矛盾|むじゅん}を{含|ふく}む{状況|じょうきょう}だからこそ、{倫理的|りんりてき}な{判断|はんだん}が{欠|か}かせません。", "plain": "矛盾を含む状況だからこそ、倫理的な判断が欠かせません。", "reading": "むじゅんをふくむじょうきょうだからこそ、りんりてきなはんだんがかかせません。", "quality": "natural", "feedback": "Excelente! だからこそ + 欠かせません traz força argumentativa nativa." },
+          { "ruby": "{倫理|りんり}について{考|かんが}えることが{重要|じゅうよう}です。", "plain": "倫理について考えることが重要です。", "reading": "りんりについてかんがえることがじゅうようです。", "quality": "textbook", "feedback": "Correto, mas perde a precisão lógica de だからこそ." },
+          { "ruby": "{時間|じかん}がないから{止|や}めましょう。", "plain": "時間がないから止めましょう。", "reading": "じかんがないからやめましょう。", "quality": "wrong", "feedback": "Encerra a discussão sem responder à pergunta." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{速|はや}さばかり{求|もと}めると、{大事|だいじ}な{余白|よはく}を{失|うしな}いがちだよね。", "plain": "速さばかり求めると、大事な余白を失いがちだよね。", "reading": "はやさばかりもとめると、だいじなよはくをうしないがちだよね。" },
+          "textbook": { "ruby": "{速度|そくど}を{追求|ついきゅう}するあまり、{思考|しこう}の{余白|よはく}を{失|うしな}うきらいがあります。", "plain": "速度を追求するあまり、思考の余白を失うきらいがあります。", "reading": "そくどをついきゅうするあまり、しこうのよはくをうしなうきらいがあります。" },
+          "pt": "Quando só buscamos velocidade, acabamos perdendo espaços importantes de pausa.",
+          "nuance": "失いがち (fala natural) ↔ 失うきらいがある (ensaio/jornalismo N1)."
+        },
+        "promptPt": "Concorde e diga que não há alternativa senão equilibrar os dois.",
+        "options": [
+          { "ruby": "おっしゃる{通|とお}り、{両者|りょうしゃ}のバランスを{見直|みなお}さざるを{得|え}ないでしょうね。", "plain": "おっしゃる通り、両者のバランスを見直さざるを得ないでしょうね。", "reading": "おっしゃるとおり、りょうしゃのばらんすをみなおさざるをえないでしょうね。", "quality": "natural", "feedback": "Nível N1 impecável! おっしゃる通り + ～ざるを得ない." },
+          { "ruby": "その{意見|いけん}に{賛成|さんせい}します。バランスが{大切|たいせつ}です。", "plain": "その意見に賛成します。バランスが大切です。", "reading": "そのいけんにさんせいします。ばらんすがたいせつです。", "quality": "textbook", "feedback": "Claro e válido, mas mais simples que o registro N1." },
+          { "ruby": "{速|はや}ければ{速|はや}いほど{良|よ}いだけです。", "plain": "速ければ速いほど良いだけです。", "reading": "はやければはやいほどよいだけです。", "quality": "wrong", "feedback": "Contradiz o argumento proposto." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{今日|きょう}はすごく{腑|ふ}に{落|お}ちたよ。ありがとう！", "plain": "今日はすごく腑に落ちたよ。ありがとう！", "reading": "きょうはすごくふにおちたよ。ありがとう！" },
+          "textbook": { "ruby": "{本日|ほんじつ}は{大変|たいへん}{示唆|しさ}に{富|と}むお{話|はなし}をありがとうございました。", "plain": "本日は大変示唆に富むお話をありがとうございました。", "reading": "ほんじつはたいへんしさにとむおはなしをありがとうございました。" },
+          "pt": "Hoje tudo fez total sentido pra mim. Obrigado!",
+          "nuance": "腑に落ちる é uma expressão idiomática excelente para 'cair a ficha'."
+        },
+        "promptPt": "Feche o debate com elegância dizendo que também foi um prazer.",
+        "options": [
+          { "ruby": "こちらこそ、{深|ふか}い{議論|ぎろん}ができて{光栄|こうえい}でした。", "plain": "こちらこそ、深い議論ができて光栄でした。", "reading": "こちらこそ、ふかいぎろんができてこうえいでした。", "quality": "natural", "feedback": "Elegante, natural e preciso no encerramento de um debate!" },
+          { "ruby": "はい、{終|お}わります。", "plain": "はい、終わります。", "reading": "はい、おわります。", "quality": "textbook", "feedback": "Correto gramaticalmente, porém muito seco." },
+          { "ruby": "もう{話|はな}したくないです。", "plain": "もう話したくないです。", "reading": "もうはなしたくないです。", "quality": "wrong", "feedback": "Rude e contradiz o clima da conversa." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rp_n1_negotiation",
+    "level": "N1",
+    "title": "Negociação sutil com concessões",
+    "setting": "Reunião executiva entre parceiros",
+    "partner": "Diretor parceiro (専務)",
+    "turns": [
+      {
+        "npc": {
+          "natural": { "ruby": "{予算|よさん}、もうちょい{抑|おさ}えられないかな？", "plain": "予算、もうちょい抑えられないかな？", "reading": "よさん、もうちょいおさえられないかな？" },
+          "textbook": { "ruby": "{予算面|よさんめん}について、{再検討|さいけんとう}の{余地|よち}はございませんでしょうか。", "plain": "予算面について、再検討の余地はございませんでしょうか。", "reading": "よさんめんについて、さいけんとうのよちはございませんでしょうか。" },
+          "pt": "Não daria pra segurar um pouquinho mais o orçamento?",
+          "nuance": "もうちょい é a versão natural de もう少し; 再検討の余地 é o equivalente executivo formal."
+        },
+        "promptPt": "Mostre abertura para revisar custos sem comprometer a qualidade.",
+        "options": [
+          { "ruby": "{品質|ひんしつ}を{損|そこ}なわない{範囲|はんい}であれば、{前向|まえむ}きに{検討|けんとう}いたします。", "plain": "品質を損なわない範囲であれば、前向きに検討いたします。", "reading": "ひんしつをそこなわないはんいであれば、まえむきにけんとういたします。", "quality": "natural", "feedback": "Magistral! 「損なわない範囲であれば」 + 「前向きに検討」 é puro japonês executivo real!" },
+          { "ruby": "{安|やす}くできるかどうか{考|かんが}えます。", "plain": "安くできるかどうか考えます。", "reading": "やすくできるかどうかかんがえます。", "quality": "textbook", "feedback": "Compreensível, mas informal demais para negociação executiva." },
+          { "ruby": "{絶対|ぜったい}に{無理|むり}です。", "plain": "絶対に無理です。", "reading": "ぜったいにむりです。", "quality": "wrong", "feedback": "Fecha a negociação de forma abrupta." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "{納期|のうき}のほうも{前倒|まえだお}しできたりする？", "plain": "納期のほうも前倒しできたりする？", "reading": "のうきのほうもまえだおしできたりする？" },
+          "textbook": { "ruby": "{納期|のうき}の{短縮|たんしゅく}についてもご{調整|ちょうせい}{可能|かのう}でしょうか。", "plain": "納期の短縮についてもご調整可能でしょうか。", "reading": "のうきのたんしゅくについてもごちょうせいかのうでしょうか。" },
+          "pt": "Também daria pra antecipar o prazo de entrega?",
+          "nuance": "前倒し (まえだおし) = antecipar cronograma."
+        },
+        "promptPt": "Explique com tacto que antecipar demais é inviável, mas sugira entrega em fases.",
+        "options": [
+          { "ruby": "{一括|いっかつ}での{前倒|まえだお}しは{難|むずか}しいものの、{段階的|だんかいてき}な{納品|のうひん}なら{対応|たいおう}{可能|かのう}です。", "plain": "一括での前倒しは難しいものの、段階的な納品なら対応可能です。", "reading": "いっかつでのまえだおしはむずかしいものの、だんかいてきなのうひんならたいおうかのうです。", "quality": "natural", "feedback": "Perfeito! Usa ～ものの para conceder e propor uma alternativa construtiva." },
+          { "ruby": "{早|はや}くするのは{大変|たいへん}ですが、{分|わ}けて{渡|わた}します。", "plain": "早くするのは大変ですが、分けて渡します。", "reading": "はやくするのはたいへんですが、わけてわたします。", "quality": "textbook", "feedback": "Funciona, mas com registro muito básico para N1." },
+          { "ruby": "{明日|あした}{全部|ぜんぶ}{終|お}わります。", "plain": "明日全部終わります。", "reading": "あしたぜんぶおわります。", "quality": "wrong", "feedback": "Promessa irreal que contradiz a cautela necessária." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "なるほどね。{実際|じっさい}に{即|そく}した{現実的|げんじつてき}な{案|あん}だね。", "plain": "なるほどね。実際に即した現実的な案だね。", "reading": "なるほどね。じっさいにそくしたげんじつてきなあんだね。" },
+          "textbook": { "ruby": "{実情|じつじょう}に{即|そく}した{非常|ひじょう}に{妥当|だとう}なご{提案|ていあん}です。", "plain": "実情に即した非常に妥当なご提案です。", "reading": "じつじょうにそくしたひじょうにだとうなごていあんです。" },
+          "pt": "Faz sentido. É uma proposta realista alinhada à prática.",
+          "nuance": "～に即した significa 'em conformidade com a realidade concreta'."
+        },
+        "promptPt": "Agradeça e proponha formalizar o esboço até amanhã.",
+        "options": [
+          { "ruby": "ありがとうございます。{明日|あした}までに{骨子|こっし}をまとめ、{改めて|あらためて}ご{共有|きょうゆう}いたします。", "plain": "ありがとうございます。明日までに骨子をまとめ、改めてご共有いたします。", "reading": "ありがとうございます。あしたまでにこっしをまとめ、あらためてごきょうゆういたします。", "quality": "natural", "feedback": "骨子 (esboço central) + 改めて (novamente/formalmente) fecham com maestria!" },
+          { "ruby": "{明日|あした}、メモを{送|おく}ります。", "plain": "明日、メモを送ります。", "reading": "あした、めもをおくります。", "quality": "textbook", "feedback": "Correto, porém simples demais." },
+          { "ruby": "{来年|らいねん}まで{待|ま}ってください。", "plain": "来年まで待ってください。", "reading": "らいねんまでまってください。", "quality": "wrong", "feedback": "Prazo incompatível com a negociação." }
+        ]
+      },
+      {
+        "npc": {
+          "natural": { "ruby": "よし、それで{進|すす}めよう。{引|ひ}き{続|つづ}きよろしく！", "plain": "よし、それで進めよう。引き続きよろしく！", "reading": "よし、それですすめよう。ひきつづきよろしく！" },
+          "textbook": { "ruby": "では、その{方針|ほうしん}で{進行|しんこう}いたしましょう。", "plain": "では、その方針で進行いたしましょう。", "reading": "では、そのほうしんでしんこういたしましょう。" },
+          "pt": "Beleza, vamos tocar assim. Seguimos juntos!",
+          "nuance": "Confirmar um acordo oral com よし、それで進めよう é clássico em reuniões presenciais."
+        },
+        "promptPt": "Feche a negociação com uma despedida executiva impecável.",
+        "options": [
+          { "ruby": "{承知|しょうち}いたしました。{今後|こんご}ともどうぞよろしくお願いいたします。", "plain": "承知いたしました。今後ともどうぞよろしくお願いいたします。", "reading": "しょうちいたしました。こんごともどうぞよろしくおねがいいたします。", "quality": "natural", "feedback": "Excelente! 今後とも reforça parceria de longo prazo." },
+          { "ruby": "はい、お{疲|つか}れさまです。", "plain": "はい、お疲れさまです。", "reading": "はい、おつかれさまです。", "quality": "textbook", "feedback": "Mais apropriado entre colegas internos do que parceiro executivo externo." },
+          { "ruby": "バイバイ！", "plain": "バイバイ！", "reading": "ばいばい！", "quality": "wrong", "feedback": "Inadequado em ambiente executivo." }
+        ]
+      }
+    ]
+  }
+]

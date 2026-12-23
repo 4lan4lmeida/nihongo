@@ -4,6 +4,7 @@ import {
   MAX_INTERVAL_DAYS,
   applySRSRating,
   getDueItems,
+  getSRSCardStage,
   isLeech,
   normalizeSRSRecord,
   previewNextInterval,
@@ -137,4 +138,32 @@ test('normalizeSRSRecord seamlessly migrates legacy v3.0 fixed-level records', (
   assert.equal(typeof mig.ease, 'number');
   assert.equal(mig.right, 4);
   assert.equal(mig.wrong, 1);
+});
+
+test('getSRSCardStage progresses across recognize -> listen -> produce -> type/mastery and respects classic mode', () => {
+  const vocab = { id: 'vocab:taberu', kind: 'vocab', level: 'N5', text: '{食|た}べる', reading: 'たべる' };
+  const kanji = { id: 'kj:nichi', kind: 'kanji', level: 'N5', text: '日' };
+
+  assert.equal(getSRSCardStage({ reps: 0 }, vocab, 'classic').stage, 'classic');
+  assert.equal(getSRSCardStage({ reps: 0 }, vocab, 'smart').stage, 'recognize');
+  assert.equal(getSRSCardStage({ reps: 1 }, vocab, 'smart').stage, 'listen');
+  assert.equal(getSRSCardStage({ reps: 2 }, vocab, 'smart').stage, 'produce');
+  assert.equal(getSRSCardStage({ reps: 3 }, vocab, 'smart').stage, 'type');
+  assert.equal(getSRSCardStage({ reps: 4 }, kanji, 'smart').stage, 'mastery');
+});
+
+test('getDueItems survivalOnly keeps survival phases, core N5/N4 vocab/grammar, and roleplay phrases', () => {
+  const extIndex = {
+    ...INDEX,
+    'vocab:n5_phase3': { id: 'vocab:n5_phase3', kind: 'vocab', level: 'N5', phase: 3, text: '水' },
+    'vocab:n1_rare': { id: 'vocab:n1_rare', kind: 'vocab', level: 'N1', phase: 22, text: '概念' },
+    'custom:rp:rp_01:0': { id: 'custom:rp:rp_01:0', kind: 'vocab', level: 'N2', text: 'まあね' },
+  };
+  const st = makeState();
+  ['vocab:n5_phase3', 'vocab:n1_rare', 'custom:rp:rp_01:0', 'kj:nichi'].forEach((id) => {
+    st.srs[id] = normalizeSRSRecord({ id, reps: 0, due: '2026-12-23' }, id, '2026-12-23');
+  });
+
+  const due = getDueItems(st, extIndex, { survivalOnly: true, today: '2026-12-23' }).map((r) => r.id).sort();
+  assert.deepEqual(due, ['custom:rp:rp_01:0', 'vocab:n5_phase3']);
 });
