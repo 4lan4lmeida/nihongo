@@ -235,9 +235,19 @@ export function renderProgress(ctx) {
   const diag = $('diag-box');
   diag.textContent = '';
   const uniqueMP3 = uniqueAudioFiles().length;
-  const valErrors = ctx.validation.errors.length + ctx.readingValidation.errors.length + ctx.conjValidation.errors.length;
+  const valErrors =
+    ctx.validation.errors.length +
+    ctx.readingValidation.errors.length +
+    ctx.conjValidation.errors.length +
+    (ctx.roleplayValidation ? ctx.roleplayValidation.errors.length : 0) +
+    (ctx.strokesValidation ? ctx.strokesValidation.errors.length : 0);
+  const weakWriteCount = Object.keys(state.writeStats || {}).filter((ch) => (state.writeStats[ch]?.mistakes || 0) > 0).length;
+  const rpDone = Object.keys(state.roleplaysDone || {}).length;
+  const lastMock = (state.mockHistory || [])[0];
   const lines = [
-    `Integridade: ${valErrors === 0 ? 'OK' : `${valErrors} aviso(s)`} · ${ctx.course.lessons.length} lições · ${ctx.readings.length} leituras · ${ctx.conjBank.length} verbos/adjetivos.`,
+    `Integridade: ${valErrors === 0 ? 'OK' : `${valErrors} aviso(s)`} · ${ctx.course.lessons.length} lições · ${ctx.readings.length} leituras · ${ctx.conjBank.length} verbos/adjetivos · ${(ctx.roleplays || []).length} diálogos.`,
+    `Traços offline KanjiVG: ${ctx.strokesValidation ? ctx.strokesValidation.totalChars : 0} caracteres embutidos · ${weakWriteCount} para reforçar.`,
+    `Diálogos concluídos: ${rpDone}/${(ctx.roleplays || []).length}` + (lastMock ? ` · Último simulado: JLPT ${lastMock.level} (${lastMock.pct}%)` : ''),
     `Manifesto de áudio limpo: ${uniqueMP3} arquivos únicos mapeados (sem chaves órfãs v3).`,
     `Armazenamento local: ${getIDBStatusText()}.`,
   ];

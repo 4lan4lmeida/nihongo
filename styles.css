@@ -1078,7 +1078,7 @@ main > section:not([hidden]) {
 }
 
 .tool-filters select, .tool-filters input {
-  flex: 1 1 140px;
+  flex: 1 1 180px;
   min-height: 42px;
   padding: 8px 12px;
   font-size: 0.9rem;
@@ -1264,12 +1264,13 @@ main > section:not([hidden]) {
 .canvas-stage {
   position: relative;
   width: 100%;
+  max-width: 360px;
   aspect-ratio: 1;
   border: 2px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   overflow: hidden;
-  margin: 10px 0;
+  margin: 10px auto;
 }
 
 canvas#trace-canvas {
@@ -1488,10 +1489,120 @@ svg#kvg-overlay {
   border: 1px solid var(--line);
 }
 
+/* v5.1: Natural Dialogue Roleplay */
+.rp-bubble {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 10px 0;
+  background: var(--bg);
+}
+
+.rp-npc {
+  border-left: 4px solid var(--ai);
+}
+
+.rp-user {
+  border-left: 4px solid var(--matcha);
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+
+.rp-nuance {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--kin);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.rp-options {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.rp-opt {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.rp-opt:hover:not(:disabled) {
+  border-color: var(--ai);
+  background: var(--bg);
+}
+
+.rp-opt.correct,
+.rp-opt.correct[disabled] {
+  opacity: 1;
+  border-color: var(--matcha);
+  background: color-mix(in srgb, var(--matcha-solid) 16%, var(--surface));
+  color: var(--ink);
+}
+
+.rp-opt.textbook,
+.rp-opt.textbook[disabled] {
+  opacity: 1;
+  border-color: var(--ai);
+  background: color-mix(in srgb, var(--ai-solid) 16%, var(--surface));
+  color: var(--ink);
+}
+
+.rp-opt.wrong,
+.rp-opt.wrong[disabled] {
+  opacity: 1;
+  border-color: var(--aka);
+  background: color-mix(in srgb, var(--aka-solid) 16%, var(--surface));
+  color: var(--ink);
+}
+
+.rp-summary {
+  margin-top: 12px;
+}
+
+/* v5.1: Timed JLPT Mock Exam */
+.mock-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 12px 0;
+  background: var(--bg);
+}
+
+.mock-passage {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ai);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.options button.selected-mock {
+  border-color: var(--ai);
+  background: var(--ai-solid);
+  color: #fff;
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rec-dot { animation: none; }
   main > section:not([hidden]) { animation: none; }
-  .srs-swipe-card, button, nav#tabs button, .progress > div, .phase-chev, .read-sentence {
+  .srs-swipe-card, button, .rp-opt, nav#tabs button, .progress > div, .phase-chev, .read-sentence {
     transition: none;
   }
 }

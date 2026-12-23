@@ -1,10 +1,12 @@
-// Practice Tab (Prática — 6 focused, intelligent modes):
-// 1. Revisão Inteligente (SRS): horizontal swipe, 4 thumb buttons, Undo, Leech badge, level/weak filters
+// Practice Tab (Prática — 8 focused, intelligent modes):
+// 1. Revisão Inteligente (SRS): MosaLingua progressive multimodal stages (Recognize -> Listen -> PT→JP -> IME) + 80/20 survival filter + Undo + horizontal swipe
 // 2. Treinador de Conjugação: hybrid Tap/IME, adaptive weakness weighting, rule explanations, Send to SRS
 // 3. Escuta & Fala: homophone-free quiz, race-safe Voice Shadowing, stable Hands-Free keepalive
-// 4. Escrita & Ditado: fixed IME dictation + KanjiVG animator (incl. N3/N2/N1, vector undo, fixed stroke anim)
+// 4. Escrita & Ditado: fixed IME dictation + offline Write It! guided KanjiVG stroke validator
 // 5. Leitura Graduada: 20 texts, continuous playback, fixed Furigana AUTO tap, 2 comprehension questions
 // 6. Dicionário Global: debounced fuzzy search, level/kind filters, preserved filter state, lesson jump
+// 7. Diálogos Naturais (Roleplay): 10 N5-N1 scenarios comparing Fala Natural vs Livro Polido
+// 8. Simulado JLPT (N5-N1): timed 4-section exam with sectional cutoffs and Send errors to SRS
 
 import {
   makeAudioBtn,
@@ -25,6 +27,7 @@ import {
   applySRSRating,
   fmtInterval,
   getDueItems,
+  getSRSCardStage,
   isLeech,
   normalizeSRSRecord,
   previewNextInterval,
@@ -49,6 +52,9 @@ import {
   toReading,
   todayISO,
 } from '../utils.js';
+import { renderJLPTMockTool, stopJLPTMockTimer } from './jlpt-mock.js';
+import { renderRoleplayTool, stopRoleplaySpeech } from './roleplay.js';
+import { initTrace, refreshTraceTheme as refreshTraceOverlayTheme, stopTraceTimers } from './trace.js';
 
 let activeTool = null;
 let lastCtx = null;
@@ -66,21 +72,21 @@ let hfRunning = false;
 let hfGen = 0;
 let readPlaying = false;
 let readPlayGen = 0;
-let traceAnimTimers = [];
 let dictFilterState = { q: '', level: 'all', kind: 'all' };
 let readFilterState = { level: 'all', id: null };
-let traceRedrawFn = null;
 
 export function stopAllPracticeMedia() {
   stopVoiceTools();
   stopHandsFree();
   stopReadPlayback();
-  clearTraceTimers();
+  stopTraceTimers();
+  stopRoleplaySpeech();
+  stopJLPTMockTimer();
 }
 
 export function refreshTraceTheme() {
-  if (activeTool === 'write' && !$('write-trace-area').hidden && traceRedrawFn) {
-    traceRedrawFn();
+  if (activeTool === 'write' && !$('write-trace-area').hidden) {
+    refreshTraceOverlayTheme();
   }
 }
 
@@ -88,12 +94,8 @@ export function refreshActivePracticeForFurigana(ctx) {
   if (!activeTool) return;
   if (activeTool === 'read') renderReadTool(ctx, readFilterState.id);
   else if (activeTool === 'dict') renderDictTool(ctx, true);
+  else if (activeTool === 'roleplay') renderRoleplayTool(ctx);
   else if (activeTool === 'listen' && !$('listen-shadow-area').hidden) initShadowing(ctx);
-}
-
-function clearTraceTimers() {
-  traceAnimTimers.forEach((t) => clearTimeout(t));
-  traceAnimTimers = [];
 }
 
 function stopVoiceTools() {
@@ -141,6 +143,8 @@ function stopReadPlayback() {
   document.querySelectorAll('.read-sentence.playing').forEach((n) => n.classList.remove('playing'));
 }
 
+const ALL_TOOLS = ['srs', 'conj', 'listen', 'write', 'read', 'dict', 'roleplay', 'mock'];
+
 function bindHubOnce(ctx) {
   if (hubBound) return;
   hubBound = true;
@@ -178,7 +182,7 @@ function bindHubOnce(ctx) {
   wTabs.forEach(([bid, aid, initFn]) => {
     $(bid).addEventListener('click', () => {
       stopAudio();
-      clearTraceTimers();
+      stopTraceTimers();
       wTabs.forEach(([b2, a2]) => {
         const on = b2 === bid;
         $(b2).classList.toggle('active', on);
@@ -203,8 +207,9 @@ export function showPracticeHub(ctx) {
   $('hub-srs-badge').textContent = `${due} vencidos`;
 
   $('practice-hub').hidden = false;
-  ['srs', 'conj', 'listen', 'write', 'read', 'dict'].forEach((t) => {
-    $(`tool-${t}`).hidden = true;
+  ALL_TOOLS.forEach((t) => {
+    const node = $(`tool-${t}`);
+    if (node) node.hidden = true;
   });
 }
 
@@ -217,8 +222,9 @@ export function openPracticeTool(ctx, name, opts = {}) {
   activeTool = name;
 
   $('practice-hub').hidden = true;
-  ['srs', 'conj', 'listen', 'write', 'read', 'dict'].forEach((t) => {
-    $(`tool-${t}`).hidden = t !== name;
+  ALL_TOOLS.forEach((t) => {
+    const node = $(`tool-${t}`);
+    if (node) node.hidden = t !== name;
   });
 
   if (name === 'srs') renderSRS(ctx, opts);
@@ -242,7 +248,7 @@ export function openPracticeTool(ctx, name, opts = {}) {
       $(`sub-write-${s}`).setAttribute('aria-pressed', String(on));
       $(`write-${s}-area`).hidden = !on;
     });
-    if (sub === 'trace') initTrace(ctx);
+    if (sub === 'trace') initTrace(ctx, opts);
     else initDictation(ctx);
   } else if (name === 'read') {
     renderReadTool(ctx, opts.id || null);
@@ -250,6 +256,10 @@ export function openPracticeTool(ctx, name, opts = {}) {
     renderDictTool(ctx, false);
     const inp = document.querySelector('#dict-area input');
     if (inp) setTimeout(() => inp.focus(), 50);
+  } else if (name === 'roleplay') {
+    renderRoleplayTool(ctx, opts);
+  } else if (name === 'mock') {
+    renderJLPTMockTool(ctx, opts);
   }
 
   const head = $(`tool-${name}`).querySelector('h2');
@@ -260,22 +270,45 @@ export function openPracticeTool(ctx, name, opts = {}) {
 }
 
 /* =========================================================================
-   TOOL 1: SMART SRS (Horizontal Swipe + 4 Thumb Buttons + Undo + Filters)
+   TOOL 1: PROGRESSIVE MULTIMODAL SRS (MosaLingua-inspired + Undo + Swipe)
    ========================================================================= */
 function renderSRS(ctx, opts = {}) {
   const area = $('srs-area');
   const state = getState();
   const levelFilter = opts.level || 'all';
-  const weakOnly = !!opts.weakOnly;
+  const queueKind = opts.queueKind || (opts.weakOnly ? 'weak' : opts.survivalOnly ? 'survival' : 'due');
   const limit = opts.limit || 0;
+  const srsMode = state.srsMode || 'smart';
 
-  let queue = getDueItems(state, ctx.itemIndex, { level: levelFilter, weakOnly, limit });
+  let queue = getDueItems(state, ctx.itemIndex, {
+    level: levelFilter,
+    weakOnly: queueKind === 'weak',
+    survivalOnly: queueKind === 'survival',
+    limit,
+  });
   let qIdx = 0;
   let lastUndo = null;
   let reviewedCount = 0;
 
   const paintShell = () => {
     area.textContent = '';
+
+    // Progressive vs Classic toggle
+    const modeSeg = el('div', 'segmented');
+    modeSeg.setAttribute('role', 'group');
+    modeSeg.setAttribute('aria-label', 'Estilo de revisão SRS');
+    [['smart', 'Progressivo (Inteligente)'], ['classic', 'Clássico (JP → PT)']].forEach(([mKey, mLbl]) => {
+      const b = el('button', srsMode === mKey ? 'active' : '', mLbl);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(srsMode === mKey));
+      b.addEventListener('click', () => {
+        state.srsMode = mKey;
+        saveState();
+        renderSRS(ctx, { level: levelFilter, queueKind, limit });
+      });
+      modeSeg.appendChild(b);
+    });
+    area.appendChild(modeSeg);
 
     // Filter row
     const filters = el('div', 'tool-filters');
@@ -287,17 +320,17 @@ function renderSRS(ctx, opts = {}) {
       if (v === levelFilter) o.selected = true;
       selLvl.appendChild(o);
     });
-    selLvl.addEventListener('change', () => renderSRS(ctx, { level: selLvl.value, weakOnly, limit }));
+    selLvl.addEventListener('change', () => renderSRS(ctx, { level: selLvl.value, queueKind, limit }));
 
     const selMode = el('select');
-    selMode.setAttribute('aria-label', 'Modo de fila SRS');
-    [['due', 'Vencidos hoje'], ['weak', 'Pontos fracos / críticos']].forEach(([v, lbl]) => {
+    selMode.setAttribute('aria-label', 'Fila de revisão SRS');
+    [['due', 'Vencidos hoje'], ['survival', 'Essenciais (80/20)'], ['weak', 'Pontos fracos / críticos']].forEach(([v, lbl]) => {
       const o = el('option', null, lbl);
       o.value = v;
-      if ((v === 'weak') === weakOnly) o.selected = true;
+      if (v === queueKind) o.selected = true;
       selMode.appendChild(o);
     });
-    selMode.addEventListener('change', () => renderSRS(ctx, { level: levelFilter, weakOnly: selMode.value === 'weak', limit: 0 }));
+    selMode.addEventListener('change', () => renderSRS(ctx, { level: levelFilter, queueKind: selMode.value, limit: 0 }));
 
     filters.appendChild(selLvl);
     filters.appendChild(selMode);
@@ -318,9 +351,11 @@ function renderSRS(ctx, opts = {}) {
             'muted',
             reviewedCount > 0
               ? `Você revisou ${reviewedCount} cartão(ões) nesta sessão.`
-              : weakOnly
+              : queueKind === 'weak'
                 ? 'Nenhum ponto fraco encontrado neste filtro.'
-                : 'Nenhum cartão vencido neste filtro. Você pode praticar Conjugação ou avançar em Lições!'
+                : queueKind === 'survival'
+                  ? 'Nenhum item essencial vencido hoje neste filtro.'
+                  : 'Nenhum cartão vencido neste filtro. Experimente Conjugação, Diálogos ou Simulado JLPT!'
           )
         );
         const row = el('div', 'row center');
@@ -355,6 +390,7 @@ function renderSRS(ctx, opts = {}) {
         return;
       }
 
+      const stageInfo = getSRSCardStage(rec, it, state.srsMode || 'smart');
       let revealed = false;
 
       const metaRow = el('div', 'row between');
@@ -362,38 +398,98 @@ function renderSRS(ctx, opts = {}) {
       metaRow.appendChild(el('span', 'small muted num', `Cartão ${qIdx + 1}/${queue.length} · Facilidade ${rec.ease.toFixed(2)}`));
       const rightMeta = el('div', 'row');
       rightMeta.style.margin = '0';
+      rightMeta.appendChild(el('span', 'badge warn', stageInfo.label));
       if (isLeech(rec)) rightMeta.appendChild(el('span', 'badge err', 'Crítico'));
       if (it.level) rightMeta.appendChild(el('span', 'badge info', it.level));
       metaRow.appendChild(rightMeta);
       cardBox.appendChild(metaRow);
 
       const swipeCard = el('div', 'srs-swipe-card stage');
+      swipeCard.dataset.srsStage = stageInfo.stage;
       swipeCard.setAttribute('aria-label', 'Cartão SRS. Deslize para a esquerda para Errei ou para a direita para Bom.');
       const swipeBadge = el('span', 'swipe-badge');
       swipeBadge.hidden = true;
       swipeCard.appendChild(swipeBadge);
 
-      const mainTxt = el('div', it.kind === 'kana' || it.kind === 'kanji' ? 'big-jp jp' : 'med-jp jp');
-      mainTxt.setAttribute('lang', 'ja');
-      mainTxt.textContent = toPlain(it.text);
-      swipeCard.appendChild(mainTxt);
-
-      const aRow = el('div', 'row center');
-      aRow.appendChild(makeAudioBtn(it, 'Ouvir', false));
-      aRow.appendChild(makeAudioBtn(it, 'Devagar', true));
-      swipeCard.appendChild(aRow);
-
+      const frontBox = el('div');
       const back = el('div');
       back.hidden = true;
-      if (it.sound) back.appendChild(el('div', 'meaning', `Som: ${it.sound}`));
-      if (it.reading && it.kind !== 'kana') back.appendChild(el('div', 'muted jp', it.reading));
-      if (it.meaning) back.appendChild(el('div', 'meaning', it.meaning));
+
+      const plainJp = toPlain(it.text);
+      const expectedRead = it.reading || (it.kind === 'kana' ? plainJp : toReading(it.text));
+      const targetScript = it.script === 'katakana' ? 'katakana' : it.script === 'hiragana' ? 'hiragana' : 'mixed';
+      let typingCheckFb = null;
+
+      if (stageInfo.kind === 'audio-first') {
+        frontBox.appendChild(el('p', 'small muted', 'Ouça o áudio e tente lembrar a leitura e o significado:'));
+        const aRow = el('div', 'row center');
+        aRow.appendChild(makeAudioBtn(it, 'Ouvir (R)', false));
+        aRow.appendChild(makeAudioBtn(it, 'Devagar', true));
+        frontBox.appendChild(aRow);
+        back.appendChild(el('div', it.kind === 'kana' || it.kind === 'kanji' ? 'big-jp jp' : 'med-jp jp', plainJp));
+        if (it.sound) back.appendChild(el('div', 'meaning', `Som: ${it.sound}`));
+        if (it.reading && it.kind !== 'kana') back.appendChild(el('div', 'muted jp', it.reading));
+        if (it.meaning) back.appendChild(el('div', 'meaning', it.meaning));
+      } else if (stageInfo.kind === 'pt-to-jp' || stageInfo.kind === 'type-ime') {
+        frontBox.appendChild(el('p', 'small muted', stageInfo.kind === 'type-ime' ? 'Escreva em japonês (Romaji/IME):' : 'Como se diz em japonês?'));
+        frontBox.appendChild(el('div', 'med-jp', it.meaning || it.sound || plainJp));
+        if (stageInfo.kind === 'type-ime') {
+          const inp = el('input', 'ime-input jp');
+          inp.type = 'text';
+          inp.setAttribute('aria-label', 'Digite a palavra em romaji ou kana');
+          inp.placeholder = targetScript === 'katakana' ? 'Romaji → Katakana' : 'Romaji → Kana';
+          attachIME(inp, () => (targetScript === 'katakana' ? 'katakana' : 'hiragana'));
+          typingCheckFb = el('div');
+          typingCheckFb.setAttribute('aria-live', 'polite');
+          const bCheckType = el('button', 'secondary', 'Conferir digitação');
+          bCheckType.type = 'button';
+          bCheckType.addEventListener('click', () => {
+            const res = matchReadingAnswer(inp.value, plainJp, expectedRead, targetScript);
+            typingCheckFb.textContent = '';
+            typingCheckFb.appendChild(
+              el('div', `feedback ${res.ok ? 'ok' : 'err'}`, res.ok ? `Correto! ${plainJp}` : `Resposta: ${plainJp} (${expectedRead})`)
+            );
+            reveal();
+          });
+          inp.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') { ev.preventDefault(); bCheckType.click(); }
+          });
+          frontBox.appendChild(inp);
+          const checkRow = el('div', 'row center');
+          checkRow.appendChild(bCheckType);
+          frontBox.appendChild(checkRow);
+          frontBox.appendChild(typingCheckFb);
+        }
+        back.appendChild(el('div', it.kind === 'kana' || it.kind === 'kanji' ? 'big-jp jp' : 'med-jp jp', plainJp));
+        if (it.reading && it.kind !== 'kana') back.appendChild(el('div', 'muted jp', it.reading));
+        const aRow = el('div', 'row center');
+        aRow.appendChild(makeAudioBtn(it, 'Ouvir', false));
+        aRow.appendChild(makeAudioBtn(it, 'Devagar', true));
+        back.appendChild(aRow);
+      } else {
+        // Default jp-to-pt (recognize or classic)
+        const mainTxt = el('div', it.kind === 'kana' || it.kind === 'kanji' ? 'big-jp jp' : 'med-jp jp');
+        mainTxt.setAttribute('lang', 'ja');
+        mainTxt.textContent = plainJp;
+        frontBox.appendChild(mainTxt);
+        const aRow = el('div', 'row center');
+        aRow.appendChild(makeAudioBtn(it, 'Ouvir', false));
+        aRow.appendChild(makeAudioBtn(it, 'Devagar', true));
+        frontBox.appendChild(aRow);
+        if (it.sound) back.appendChild(el('div', 'meaning', `Som: ${it.sound}`));
+        if (it.reading && it.kind !== 'kana') back.appendChild(el('div', 'muted jp', it.reading));
+        if (it.meaning) back.appendChild(el('div', 'meaning', it.meaning));
+      }
+
       if (it.formula) back.appendChild(el('p', 'note jp', it.formula));
       if (it.mnemonic) back.appendChild(el('p', 'note', it.mnemonic));
+      swipeCard.appendChild(frontBox);
       swipeCard.appendChild(back);
       cardBox.appendChild(swipeCard);
 
-      const showBtn = el('button', 'primary btn-full', 'Mostrar resposta');
+      if (stageInfo.autoPlay) speak(it, false);
+
+      const showBtn = el('button', 'primary btn-full', stageInfo.kind === 'type-ime' ? 'Pular / Mostrar resposta' : 'Mostrar resposta');
       showBtn.type = 'button';
       showBtn.style.maxWidth = '560px';
       showBtn.style.display = 'block';
@@ -1314,253 +1410,6 @@ function initDictation(ctx) {
 
   selLvl.addEventListener('change', nextQ);
   nextQ();
-}
-
-/* =========================================================================
-   TOOL 4B: KANJIVG TRACE (Fixed h11, fixed animation, vector undo, N3-N1)
-   ========================================================================= */
-function initTrace(ctx) {
-  clearTraceTimers();
-  const area = $('write-trace-area');
-  area.textContent = '';
-
-  const getLessonChars = (lic) => {
-    const out = [];
-    (lic.items || []).forEach((it) => {
-      const ch = toPlain(it.text).trim();
-      if (ch.length === 1 && !['っ', 'ッ', 'ー'].includes(ch)) out.push({ ch, meaning: it.meaning || it.sound || '', reading: it.reading || '' });
-    });
-    return out;
-  };
-  const drawableLessons = ctx.course.lessons.filter(
-    (l) => (l.kind === 'kanji' || l.kind === 'kana') && getLessonChars(l).length > 0
-  );
-
-  const selLes = el('select');
-  selLes.setAttribute('aria-label', 'Escolher lição para traçar');
-  drawableLessons.forEach((l) => {
-    const o = el('option', null, `${l.level} · ${l.title}`);
-    o.value = l.id;
-    selLes.appendChild(o);
-  });
-  const fRow = el('div', 'tool-filters');
-  fRow.appendChild(selLes);
-  area.appendChild(fRow);
-
-  let chars = [];
-  let cIdx = 0;
-  let hideGuide = false;
-  let strokePaths = []; // lightweight vector undo stack (array of arrays of [x,y] points)
-  let currentStroke = null;
-  let lastSvgData = null;
-
-  const wrap = el('div', 'draw-wrap');
-  const titleLbl = el('div', 'meaning');
-  const subLbl = el('p', 'small muted');
-  const stage = el('div', 'canvas-stage');
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.id = 'kvg-overlay';
-  svg.setAttribute('viewBox', '0 0 109 109');
-  const canvas = el('canvas');
-  canvas.id = 'trace-canvas';
-  canvas.width = 640;
-  canvas.height = 640;
-  stage.appendChild(svg);
-  stage.appendChild(canvas);
-
-  const nav = el('div', 'row center');
-  const bPrev = el('button', 'secondary', '←');
-  bPrev.type = 'button';
-  bPrev.setAttribute('aria-label', 'Caractere anterior');
-  const bAnim = el('button', 'primary', 'Animar traços');
-  bAnim.type = 'button';
-  const bNext = el('button', 'secondary', '→');
-  bNext.type = 'button';
-  bNext.setAttribute('aria-label', 'Próximo caractere');
-  nav.appendChild(bPrev);
-  nav.appendChild(bAnim);
-  nav.appendChild(bNext);
-
-  const tools = el('div', 'row center');
-  const bUndo = el('button', 'secondary', 'Desfazer traço');
-  bUndo.type = 'button';
-  const bClear = el('button', 'secondary', 'Limpar');
-  bClear.type = 'button';
-  const bGuide = el('button', 'secondary', 'Ocultar guia');
-  bGuide.type = 'button';
-  bGuide.setAttribute('aria-pressed', 'false');
-  tools.appendChild(bUndo);
-  tools.appendChild(bClear);
-  tools.appendChild(bGuide);
-
-  wrap.appendChild(titleLbl);
-  wrap.appendChild(subLbl);
-  wrap.appendChild(stage);
-  wrap.appendChild(nav);
-  wrap.appendChild(tools);
-  area.appendChild(wrap);
-
-  const g = canvas.getContext('2d');
-  const redrawCanvas = () => {
-    g.clearRect(0, 0, canvas.width, canvas.height);
-    const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#222';
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    g.strokeStyle = ink;
-    g.lineWidth = 18;
-    strokePaths.forEach((pts) => {
-      if (!pts.length) return;
-      g.beginPath();
-      g.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
-      g.stroke();
-    });
-  };
-
-  const renderOverlay = (animate) => {
-    clearTraceTimers();
-    svg.textContent = '';
-    const lineCol = getComputedStyle(document.documentElement).getPropertyValue('--line').trim() || '#ccc';
-    const guideCol = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#888';
-    const accentCol = getComputedStyle(document.documentElement).getPropertyValue('--ai').trim() || '#1d4d8f';
-
-    // Grid crosshair
-    [[54.5, 0, 54.5, 109], [0, 54.5, 109, 54.5]].forEach(([x1, y1, x2, y2]) => {
-      const ln = document.createElementNS(NS, 'line');
-      ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
-      ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
-      ln.setAttribute('stroke', lineCol); ln.setAttribute('stroke-dasharray', '3 3');
-      ln.setAttribute('stroke-width', '0.8');
-      svg.appendChild(ln);
-    });
-
-    const cur = chars[cIdx];
-    if (!cur) return;
-
-    if (!lastSvgData || !lastSvgData.length) {
-      if (!hideGuide) {
-        const t = document.createElementNS(NS, 'text');
-        t.setAttribute('x', '54.5'); t.setAttribute('y', '78');
-        t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '74');
-        t.setAttribute('fill', lineCol); t.setAttribute('opacity', '0.65');
-        t.textContent = cur.ch;
-        svg.appendChild(t);
-      }
-      return;
-    }
-
-    if (!hideGuide) {
-      lastSvgData.forEach((d) => {
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', d);
-        p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', guideCol);
-        p.setAttribute('stroke-opacity', '0.28');
-        p.setAttribute('stroke-width', '4');
-        p.setAttribute('stroke-linecap', 'round');
-        svg.appendChild(p);
-      });
-    }
-
-    if (animate) {
-      // Fix inverted animation bug: create ALL animated strokes HIDDEN with strokeDashoffset = length first!
-      const nodes = lastSvgData.map((d) => {
-        const p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', d);
-        p.setAttribute('fill', 'none');
-        p.setAttribute('stroke', accentCol);
-        p.setAttribute('stroke-width', '4.2');
-        p.setAttribute('stroke-linecap', 'round');
-        svg.appendChild(p);
-        const len = p.getTotalLength();
-        p.style.strokeDasharray = `${len}`;
-        p.style.strokeDashoffset = `${len}`;
-        p.style.transition = 'none';
-        return { p, len };
-      });
-      nodes.forEach((node, i) => {
-        const timer = setTimeout(() => {
-          node.p.style.transition = 'stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1)';
-          node.p.style.strokeDashoffset = '0';
-        }, i * 520 + 60);
-        traceAnimTimers.push(timer);
-      });
-    }
-  };
-
-  traceRedrawFn = () => {
-    redrawCanvas();
-    renderOverlay(false);
-  };
-
-  const loadChar = async () => {
-    clearTraceTimers();
-    strokePaths = [];
-    redrawCanvas();
-    lastSvgData = null;
-    const cur = chars[cIdx];
-    if (!cur) return;
-    titleLbl.textContent = `${cur.ch} (${cIdx + 1}/${chars.length}) · ${cur.meaning}`;
-    subLbl.textContent = cur.reading ? `Leitura: ${cur.reading}` : 'Desenhe diretamente sobre o quadrado.';
-    renderOverlay(false);
-
-    const code = cur.ch.codePointAt(0).toString(16).padStart(5, '0');
-    try {
-      const resp = await fetch(`https://raw.githubusercontent.com/KanjiVG/kanjivg/master/kanji/${code}.svg`);
-      if (resp.ok) {
-        const txt = await resp.text();
-        const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
-        lastSvgData = Array.from(doc.querySelectorAll('path')).map((p) => p.getAttribute('d')).filter(Boolean);
-        renderOverlay(false);
-      }
-    } catch {
-      // Offline fallback keeps faint text guide
-    }
-  };
-
-  const loadLesson = () => {
-    const lic = drawableLessons.find((l) => l.id === selLes.value) || drawableLessons[0];
-    if (!lic) return;
-    chars = getLessonChars(lic);
-    cIdx = 0;
-    loadChar();
-  };
-
-  const getPos = (ev) => {
-    const r = canvas.getBoundingClientRect();
-    return [((ev.clientX - r.left) / r.width) * canvas.width, ((ev.clientY - r.top) / r.height) * canvas.height];
-  };
-  canvas.addEventListener('pointerdown', (ev) => {
-    ev.preventDefault();
-    currentStroke = [getPos(ev)];
-    strokePaths.push(currentStroke);
-    redrawCanvas();
-    logActivity(1);
-    saveState(true);
-  });
-  canvas.addEventListener('pointermove', (ev) => {
-    if (!currentStroke) return;
-    currentStroke.push(getPos(ev));
-    redrawCanvas();
-  });
-  const endStroke = () => { currentStroke = null; };
-  canvas.addEventListener('pointerup', endStroke);
-  canvas.addEventListener('pointercancel', endStroke);
-
-  bPrev.addEventListener('click', () => { if (chars.length) { cIdx = (cIdx - 1 + chars.length) % chars.length; loadChar(); } });
-  bNext.addEventListener('click', () => { if (chars.length) { cIdx = (cIdx + 1) % chars.length; loadChar(); } });
-  bAnim.addEventListener('click', () => renderOverlay(true));
-  bUndo.addEventListener('click', () => { strokePaths.pop(); redrawCanvas(); });
-  bClear.addEventListener('click', () => { strokePaths = []; redrawCanvas(); });
-  bGuide.addEventListener('click', () => {
-    hideGuide = !hideGuide;
-    bGuide.textContent = hideGuide ? 'Mostrar guia' : 'Ocultar guia';
-    bGuide.setAttribute('aria-pressed', String(hideGuide));
-    renderOverlay(false);
-  });
-  selLes.addEventListener('change', loadLesson);
-  loadLesson();
 }
 
 /* =========================================================================

@@ -4,13 +4,21 @@ import path from 'node:path';
 import test from 'node:test';
 import { makeVariantCloze } from '../../js/exercises.js';
 import { toPlain } from '../../js/utils.js';
-import { validateConjugationBank, validateCourse, validateReadings } from '../../js/validator.js';
+import {
+  validateConjugationBank,
+  validateCourse,
+  validateReadings,
+  validateRoleplays,
+  validateStrokesOffline,
+} from '../../js/validator.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const course = JSON.parse(fs.readFileSync(path.join(root, 'data/course-data.json'), 'utf-8'));
 const readings = JSON.parse(fs.readFileSync(path.join(root, 'data/readings-data.json'), 'utf-8'));
 const audioMap = JSON.parse(fs.readFileSync(path.join(root, 'data/audio-manifest.json'), 'utf-8'));
 const conjBank = JSON.parse(fs.readFileSync(path.join(root, 'data/conjugation-data.json'), 'utf-8'));
+const roleplays = JSON.parse(fs.readFileSync(path.join(root, 'data/roleplay-data.json'), 'utf-8'));
+const strokesOffline = JSON.parse(fs.readFileSync(path.join(root, 'data/strokes-offline.json'), 'utf-8'));
 
 test('course-data.json has 116 lessons (12 N3, 10 N2, 10 N1) and passes validateCourse with 0 errors', () => {
   assert.equal(course.lessons.length, 116);
@@ -67,4 +75,14 @@ test('audio-manifest.json maps all 928 existing MP3 files on disk and has 0 dead
   assert.equal(audioMap['あいです。'], undefined);
   assert.equal(audioMap['うえです。'], undefined);
   assert.equal(audioMap['こえです。'], undefined);
+});
+
+test('roleplay-data.json and strokes-offline.json pass validator checks with full coverage', () => {
+  const rpRes = validateRoleplays(roleplays);
+  assert.deepEqual(rpRes.errors, []);
+  assert.equal(rpRes.totalRoleplays, 10);
+
+  const stRes = validateStrokesOffline(strokesOffline, course);
+  assert.deepEqual(stRes.errors, []);
+  assert.equal(stRes.totalChars, 268);
 });

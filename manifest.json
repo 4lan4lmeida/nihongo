@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Nihongo — Japonês N5 ao N1",
   "short_name": "Nihongo",
-  "description": "Curso offline-first de japonês N5 ao N1 (116 lições, 20 leituras graduadas, treinador adaptativo de conjugação, SRS inteligente, Voz/Shadowing, Mãos Livres, KanjiVG e Dicionário Fuzzy).",
+  "description": "Curso offline-first de japonês N5 ao N1 (116 lições, 20 leituras, traços guiados offline KanjiVG, SRS multimodal, diálogos naturais, treinador de conjugação e simulado JLPT).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

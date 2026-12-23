@@ -1,5 +1,5 @@
 'use strict';
-const SHELL_CACHE = 'nihongo-shell-v7';
+const SHELL_CACHE = 'nihongo-shell-v8';
 const MEDIA_CACHE = 'nihongo-media-v1';
 
 const APP_SHELL = [
@@ -11,6 +11,8 @@ const APP_SHELL = [
   './data/readings-data.json',
   './data/audio-manifest.json',
   './data/conjugation-data.json',
+  './data/strokes-offline.json',
+  './data/roleplay-data.json',
   './js/app.js',
   './js/utils.js',
   './js/ime.js',
@@ -21,10 +23,16 @@ const APP_SHELL = [
   './js/validator.js',
   './js/state.js',
   './js/audio.js',
+  './js/stroke-eval.js',
+  './js/roleplay.js',
+  './js/jlpt-mock.js',
   './js/views/home.js',
   './js/views/lessons.js',
   './js/views/practice.js',
   './js/views/progress.js',
+  './js/views/trace.js',
+  './js/views/roleplay.js',
+  './js/views/jlpt-mock.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
