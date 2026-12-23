@@ -131,7 +131,7 @@ def run_e2e():
             # Practice tab -> Conjugation Trainer (Tap + Wrong explanation + IME + Send to SRS)
             page.locator('#tabs button[data-view="practice"]').click()
             page.wait_for_selector("#practice-hub:not([hidden])")
-            assert page.locator("#practice-hub .tool-card").count() == 6
+            assert page.locator("#practice-hub .tool-card").count() == 8
             page.locator('#practice-hub .tool-card[data-tool="conj"]').click()
             page.wait_for_selector("#tool-conj:not([hidden])")
             page.wait_for_selector("#conj-area .options button")
@@ -147,40 +147,132 @@ def run_e2e():
             page.locator("#conj-area button:has-text('Digitar (IME)')").click()
             page.wait_for_selector("#conj-area .ime-input")
 
-            # Seed a mastered reading word + due SRS items to verify Furigana AUTO & SRS Undo
+            # Seed mastered word + 4 due SRS items at reps=0,1,2,3 to verify Furigana AUTO, Undo & Multimodal SRS stages
             page.evaluate("""() => {
               const st = JSON.parse(localStorage.getItem('nihongo.v3.state') || '{}');
               const today = new Date().toISOString().slice(0, 10);
               st.furiganaMode = 'auto';
               st.furigana = true;
+              st.srsMode = 'smart';
               st.srs = st.srs || {};
               st.srs['vocab:nihon_kj'] = { id: 'vocab:nihon_kj', reps: 4, lapses: 0, ease: 2.5, interval: 14, due: today, right: 4, wrong: 0 };
-              st.srs['kana:h:a'] = { id: 'kana:h:a', reps: 0, lapses: 0, ease: 2.5, interval: 0, due: today, right: 0, wrong: 0 };
-              st.srs['kana:h:i'] = { id: 'kana:h:i', reps: 0, lapses: 3, ease: 1.7, interval: 0, due: today, right: 1, wrong: 4 };
+              st.srs['kana:h:a'] = { id: 'kana:h:a', reps: 0, lapses: 3, ease: 1.7, interval: 0, due: today, right: 1, wrong: 3 };
+              st.srs['kana:h:i'] = { id: 'kana:h:i', reps: 1, lapses: 2, ease: 2.0, interval: 1, due: today, right: 2, wrong: 2 };
+              st.srs['kana:h:u'] = { id: 'kana:h:u', reps: 2, lapses: 1, ease: 2.2, interval: 4, due: today, right: 3, wrong: 1 };
+              st.srs['kana:h:e'] = { id: 'kana:h:e', reps: 3, lapses: 0, ease: 2.5, interval: 10, due: today, right: 4, wrong: 0 };
               localStorage.setItem('nihongo.v3.state', JSON.stringify(st));
             }""")
             page.reload(wait_until="domcontentloaded")
             page.wait_for_selector("#view-home:not([hidden])")
 
-            # SRS Undo test
+            # Progressive Multimodal SRS stages + Undo test
             page.locator('#tabs button[data-view="practice"]').click()
             page.locator('#practice-hub .tool-card[data-tool="srs"]').click()
             page.wait_for_selector("#srs-area .srs-swipe-card")
+            seen_stages = []
+            # First verify Undo works cleanly on card 1
+            first_stage = page.locator("#srs-area .srs-swipe-card").get_attribute("data-srs-stage")
             page.locator("#srs-area button:has-text('Mostrar resposta')").click()
             page.wait_for_selector("#srs-area .srs-ratings:not([hidden])")
             page.locator("#srs-area .r-good").click()
             page.wait_for_selector("#srs-area button:has-text('Desfazer')")
             page.locator("#srs-area button:has-text('Desfazer')").click()
             assert "1/" in page.locator("#srs-area").text_content()
+            assert page.locator("#srs-area .srs-swipe-card").get_attribute("data-srs-stage") == first_stage
+
+            # Walk through cards to confirm all 4 multimodal stages render
+            for step in range(4):
+                card_el = page.locator("#srs-area .srs-swipe-card")
+                st_name = card_el.get_attribute("data-srs-stage")
+                seen_stages.append(st_name)
+                if st_name == "type":
+                    page.wait_for_selector("#srs-area .ime-input")
+                    page.wait_for_timeout(160)
+                    page.screenshot(path=str(SHOT_DIR / "v51_desktop_srs_type_dark.png"), full_page=False)
+                page.locator("#srs-area button:has-text('Mostrar resposta')").click()
+                page.wait_for_selector("#srs-area .srs-ratings:not([hidden])")
+                page.locator("#srs-area .r-good").click()
+                page.wait_for_timeout(80)
+            assert set(seen_stages) == {"recognize", "listen", "produce", "type"}, f"Expected all 4 SRS stages, got {seen_stages}"
+
+            # Guided Stroke Validator (100% offline KanjiVG)
+            page.locator("#tool-srs [data-back-hub]").click()
+            page.locator('#practice-hub .tool-card[data-tool="write"]').click()
+            page.wait_for_selector("#tool-write:not([hidden])")
+            page.locator("#sub-write-trace").click()
+            page.wait_for_selector("#kvg-overlay path", timeout=5000)
+
+            def draw_svg_stroke(pg, stroke_idx, reverse=False):
+                pg.locator("#trace-canvas").scroll_into_view_if_needed()
+                pts = pg.evaluate(f"""() => {{
+                  const path = document.querySelectorAll('#kvg-overlay path')[{stroke_idx}];
+                  const canvas = document.querySelector('#trace-canvas');
+                  canvas.scrollIntoView({{ block: 'center' }});
+                  const r = canvas.getBoundingClientRect();
+                  const len = path.getTotalLength();
+                  const out = [];
+                  for (let i = 0; i <= 16; i++) {{
+                    const frac = i / 16;
+                    const pt = path.getPointAtLength(len * ({'1 - frac' if reverse else 'frac'}));
+                    out.push([r.left + (pt.x / 109) * r.width, r.top + (pt.y / 109) * r.height]);
+                  }}
+                  return out;
+                }}""")
+                pg.mouse.move(pts[0][0], pts[0][1])
+                pg.mouse.down()
+                for x, y in pts[1:]:
+                    pg.mouse.move(x, y)
+                pg.mouse.up()
+
+            draw_svg_stroke(page, 0, reverse=False)
+            page.wait_for_timeout(120)
+            trace_txt_ok = page.locator("#write-trace-area").text_content()
+            assert "Traço 1/" in trace_txt_ok, f"Expected stroke 1 to advance, got: {trace_txt_ok}"
+            draw_svg_stroke(page, 1, reverse=True)
+            page.wait_for_timeout(160)
+            trace_txt_rev = page.locator("#write-trace-area").text_content()
+            assert "invertida" in trace_txt_rev.lower(), f"Expected reversed direction feedback, got: {trace_txt_rev}"
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.screenshot(path=str(SHOT_DIR / "v51_desktop_trace_dark.png"), full_page=False)
+
+            # Natural Dialogue Roleplay (register toggle + option feedback + Send to SRS)
+            page.locator("#tool-write [data-back-hub]").click()
+            page.locator('#practice-hub .tool-card[data-tool="roleplay"]').click()
+            page.wait_for_selector("#roleplay-area .rp-npc")
+            nat_txt = page.locator("#roleplay-area .rp-npc").text_content()
+            page.locator("#roleplay-area button:has-text('Livro (Polido)')").click()
+            tb_txt = page.locator("#roleplay-area .rp-npc").text_content()
+            assert nat_txt != tb_txt, "Expected register toggle to change NPC bubble text!"
+            page.locator("#roleplay-area button:has-text('Fala Natural')").click()
+            page.locator("#roleplay-area .rp-opt").first.click()
+            page.wait_for_selector("#roleplay-area .feedback")
+            assert page.locator("#roleplay-area button:has-text('+ Enviar ao SRS')").is_visible()
+            page.wait_for_timeout(180)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.screenshot(path=str(SHOT_DIR / "v51_desktop_roleplay_dark.png"), full_page=False)
+
+            # Timed JLPT Mock Exam (Mini N5 -> answer 1 -> finish -> 4 sectional bars)
+            page.locator("#tool-roleplay [data-back-hub]").click()
+            page.locator('#practice-hub .tool-card[data-tool="mock"]').click()
+            page.wait_for_selector("#btn-mock-start")
+            page.locator("#btn-mock-start").click()
+            page.wait_for_selector("#mock-clock")
+            page.locator("#mock-area .options button").first.click()
+            assert page.locator("#mock-area .options button.selected-mock").count() == 1
+            page.locator("#mock-area button:has-text('Encerrar')").click()
+            page.wait_for_selector("#mock-area .level-bar-row")
+            assert page.locator("#mock-area .level-bar-row").count() == 4
+            page.wait_for_timeout(180)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.screenshot(path=str(SHOT_DIR / "v51_desktop_mock_dark.png"), full_page=False)
 
             # Graded Reading + Furigana AUTO tap-to-lookup test
-            page.locator("#tool-srs [data-back-hub]").click()
+            page.locator("#tool-mock [data-back-hub]").click()
             page.locator('#practice-hub .tool-card[data-tool="read"]').click()
             page.wait_for_selector("#read-area .tok-btn")
             assert page.locator("#read-area .tok-btn .ruby-mastered[tabindex]").count() == 0, "Nested focusable ruby-mastered inside tok-btn!"
             page.locator("#read-area .tok-btn").first.click()
             page.wait_for_selector("#read-area .word-inspector:not([hidden])")
-            # Comprehension question
             page.locator("#read-area .read-q .options button").first.click()
             page.wait_for_selector("#read-area .read-q .feedback")
 
@@ -220,8 +312,25 @@ def run_e2e():
             mpage.locator('#tabs button[data-view="practice"]').click()
             mpage.wait_for_selector("#practice-hub:not([hidden])")
             mpage.wait_for_timeout(220)
+            assert mpage.locator("#practice-hub .tool-card").count() == 8
             check_no_overflow(mpage, "mobile practice light")
             mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_practice_light.png"), full_page=False)
+
+            # Mobile Roleplay light screenshot + zero overflow
+            mpage.locator('#practice-hub .tool-card[data-tool="roleplay"]').click()
+            mpage.wait_for_selector("#roleplay-area .rp-npc")
+            mpage.wait_for_timeout(180)
+            check_no_overflow(mpage, "mobile roleplay light")
+            mpage.screenshot(path=str(SHOT_DIR / "v51_mobile_roleplay_light.png"), full_page=False)
+
+            # Mobile Offline Stroke Validator light screenshot + zero overflow
+            mpage.locator("#tool-roleplay [data-back-hub]").click()
+            mpage.locator('#practice-hub .tool-card[data-tool="write"]').click()
+            mpage.locator("#sub-write-trace").click()
+            mpage.wait_for_selector("#kvg-overlay path", timeout=5000)
+            mpage.wait_for_timeout(180)
+            check_no_overflow(mpage, "mobile trace light")
+            mpage.screenshot(path=str(SHOT_DIR / "v51_mobile_trace_light.png"), full_page=False)
 
             mpage.locator('#tabs button[data-view="progress"]').click()
             mpage.wait_for_selector("#view-progress:not([hidden])")
@@ -241,7 +350,7 @@ def run_e2e():
 
         assert not page_errors, f"Uncaught page errors: {page_errors}"
         assert not console_errors, f"Unexpected console errors: {console_errors}"
-        print(f"E2E PASSED! Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
+        print(f"E2E PASSED! v5.1 Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
     finally:
         server.terminate()
         try:

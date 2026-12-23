@@ -157,6 +157,32 @@ export function buildSmartCoach(state, course, readings, itemIndex, today = toda
     secondaryChips.push({ label: 'Modo mãos livres', actionType: 'handsfree', payload: {} });
   }
 
+  // v5.1 contextual chips: weak writing chars, JLPT mock readiness, or natural roleplay
+  const weakWriteChars = Object.keys(state.writeStats || {}).filter((ch) => (state.writeStats[ch]?.mistakes || 0) > 0);
+  const lvlLessons = ((course && course.lessons) || []).filter((l) => l.level === currentLevel);
+  const lvlDone = lvlLessons.filter((l) => state.lessons[l.id] && state.lessons[l.id].learned).length;
+  const hasPassedMock = (state.mockHistory || []).some((m) => m.level === currentLevel && m.passed);
+
+  if (weakWriteChars.length > 0 && secondaryChips.length < 2) {
+    secondaryChips.push({
+      label: `Revisar traços (${weakWriteChars.length})`,
+      actionType: 'trace',
+      payload: { mode: 'review' },
+    });
+  } else if (lvlLessons.length > 0 && lvlDone / lvlLessons.length >= 0.4 && !hasPassedMock && secondaryChips.length < 2) {
+    secondaryChips.push({
+      label: `Simulado ${currentLevel}`,
+      actionType: 'mock',
+      payload: { level: currentLevel },
+    });
+  } else if (secondaryChips.length < 2) {
+    secondaryChips.push({
+      label: `Diálogo ${currentLevel}`,
+      actionType: 'roleplay',
+      payload: { level: currentLevel },
+    });
+  }
+
   return {
     headline,
     reason,
@@ -166,6 +192,7 @@ export function buildSmartCoach(state, course, readings, itemIndex, today = toda
     leechCount: leeches.length,
     weakCount: weakItems.length,
     weakConj,
+    weakWriteCount: weakWriteChars.length,
     nextLesson,
     nextReading,
     streak,

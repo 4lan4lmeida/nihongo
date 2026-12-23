@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nihongo v5.0 — Japonês N5 ao N1</title>
-<meta name="description" content="Curso completo e offline-first de japonês N5 ao N1 (116 lições, 20 leituras graduadas, treinador adaptativo de conjugação, SRS inteligente e KanjiVG).">
+<title>Nihongo v5.1 — Japonês N5 ao N1</title>
+<meta name="description" content="Curso completo e offline-first de japonês N5 ao N1 (116 lições, 20 leituras, traços guiados offline KanjiVG, SRS multimodal, diálogos naturais e simulado JLPT).">
 <meta name="theme-color" content="#b91c22">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
@@ -30,7 +30,7 @@ try {
   <header class="top-bar">
     <div class="brand">
       <strong class="serif-jp">日本語</strong>
-      <span class="brand-sub">Nihongo v5.0</span>
+      <span class="brand-sub">Nihongo v5.1</span>
     </div>
     <div class="top-actions">
       <span id="net-pill" class="net-pill offline" hidden aria-live="polite">Offline</span>
@@ -95,19 +95,19 @@ try {
     <div id="lessons-runner-pane" hidden></div>
   </section>
 
-  <!-- TAB 3: PRÁTICA (6 MODOS) -->
+  <!-- TAB 3: PRÁTICA (8 MODOS) -->
   <section id="view-practice" hidden>
     <div id="practice-hub">
       <h1>Prática inteligente</h1>
-      <p class="muted small">Seis modos conectados ao seu histórico SRS para focar no que realmente precisa de reforço.</p>
+      <p class="muted small">Oito modos conectados ao seu histórico SRS para focar no que realmente precisa de reforço.</p>
       <div class="tool-grid">
         <button type="button" class="tool-card" data-tool="srs">
           <span class="badge today" id="hub-srs-badge">0 vencidos</span>
           <strong>Revisão Inteligente (SRS)</strong>
-          <span class="desc">Algoritmo SM-2+ com desfazer, detecção de pontos fracos, filtro por nível e swipe horizontal no celular.</span>
+          <span class="desc">SRS multimodal (reconhecer → áudio → PT→JP → IME), filtro 80/20, desfazer e swipe horizontal.</span>
         </button>
         <button type="button" class="tool-card" data-tool="conj">
-          <span class="badge info" id="hub-conj-badge">Novo · Adaptativo</span>
+          <span class="badge info" id="hub-conj-badge">Adaptativo</span>
           <strong>Treinador de Conjugação</strong>
           <span class="desc">Verbos e adjetivos (N5–N3) em modo toque ou IME com pegadinhas reais e explicação da regra no erro.</span>
         </button>
@@ -117,9 +117,19 @@ try {
           <span class="desc">Escuta ativa sem homófonos ambíguos, Shadowing com gravação e modo Mãos Livres estável.</span>
         </button>
         <button type="button" class="tool-card" data-tool="write">
-          <span class="badge warn">IME + KanjiVG</span>
+          <span class="badge warn">IME + Offline</span>
           <strong>Escrita &amp; Ditado</strong>
-          <span class="desc">Ditado com IME aprimorado e animação vetorial KanjiVG (incluindo kanji N3, N2 e N1).</span>
+          <span class="desc">Ditado IME e validador geométrico de traços 100% offline (268 Kana e Kanji N5–N1).</span>
+        </button>
+        <button type="button" class="tool-card" data-tool="roleplay">
+          <span class="badge ok">N5–N1 · 10 cenários</span>
+          <strong>Diálogos Naturais (Roleplay)</strong>
+          <span class="desc">Pratique situações reais comparando Fala Natural vs. Livro (Polido), com nuance e envio ao SRS.</span>
+        </button>
+        <button type="button" class="tool-card" data-tool="mock">
+          <span class="badge today">Cronometrado</span>
+          <strong>Simulado JLPT (N5–N1)</strong>
+          <span class="desc">Prova nas 4 seções oficiais (Mini ou Completo), corte seccional e envio dos erros ao SRS.</span>
         </button>
         <button type="button" class="tool-card" data-tool="read">
           <span class="badge ok">20 textos · N5–N1</span>
@@ -188,6 +198,20 @@ try {
       <h2 style="margin-top:10px">Dicionário &amp; Busca Global</h2>
       <p class="muted small">Digite em Romaji (ex.: <code>tabemasu</code>, <code>ko-hi-</code>), Kana, Kanji ou Português.</p>
       <div id="dict-area"></div>
+    </div>
+
+    <!-- TOOL 7: NATURAL DIALOGUE ROLEPLAY -->
+    <div class="card" id="tool-roleplay" hidden>
+      <button type="button" class="secondary" data-back-hub>← Voltar à Prática</button>
+      <h2 style="margin-top:10px">Diálogos Naturais (Roleplay)</h2>
+      <div id="roleplay-area"></div>
+    </div>
+
+    <!-- TOOL 8: TIMED JLPT MOCK EXAM -->
+    <div class="card" id="tool-mock" hidden>
+      <button type="button" class="secondary" data-back-hub>← Voltar à Prática</button>
+      <h2 style="margin-top:10px">Simulado JLPT</h2>
+      <div id="mock-area"></div>
     </div>
   </section>
 

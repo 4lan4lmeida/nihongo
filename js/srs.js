@@ -238,10 +238,43 @@ export function seedLessonIntoSRS(state, lic, today = todayISO()) {
   return added;
 }
 
+const SURVIVAL_PHASES = new Set([3, 4, 5, 6, 8]);
+
+/**
+ * Progressive multimodal SRS stage selector (MosaLingua-inspired):
+ *   reps 0   -> Recognize JP + auto-audio
+ *   reps 1   -> Listen first (audio only until reveal)
+ *   reps 2   -> Produce (PT -> JP recall)
+ *   reps 3+  -> Active typing via IME (or mastery PT -> JP for kanji/grammar)
+ */
+export function getSRSCardStage(rec, item, srsMode = 'smart') {
+  if (srsMode === 'classic' || !item) {
+    return { stage: 'classic', label: 'Clássico (JP → PT)', kind: 'jp-to-pt', autoPlay: false };
+  }
+  const reps = (rec && rec.reps) || 0;
+  if (reps === 0) {
+    return { stage: 'recognize', label: 'Etapa 1 · Reconhecer + Áudio', kind: 'jp-to-pt', autoPlay: true };
+  }
+  if (reps === 1) {
+    return { stage: 'listen', label: 'Etapa 2 · Ouvir primeiro', kind: 'audio-first', autoPlay: true };
+  }
+  if (reps === 2) {
+    return { stage: 'produce', label: 'Etapa 3 · Lembrar (PT → JP)', kind: 'pt-to-jp', autoPlay: false };
+  }
+  const isTypable =
+    (item.kind === 'vocab' && !!item.reading) ||
+    (item.kind === 'kana' && !!item.text);
+  if (isTypable) {
+    return { stage: 'type', label: 'Etapa 4 · Escrita ativa (IME)', kind: 'type-ime', autoPlay: false };
+  }
+  return { stage: 'mastery', label: 'Etapa 4 · Domínio (PT → JP)', kind: 'pt-to-jp', autoPlay: false };
+}
+
 export function getDueItems(state, itemIndex, options = {}) {
   const today = options.today || todayISO();
   const level = options.level || 'all';
   const weakOnly = !!options.weakOnly;
+  const survivalOnly = !!options.survivalOnly;
   const limit = options.limit || 0;
 
   let list = Object.keys(state.srs || {})
@@ -250,6 +283,12 @@ export function getDueItems(state, itemIndex, options = {}) {
       const it = itemIndex[r.id];
       if (!it) return false;
       if (level !== 'all' && it.level !== level) return false;
+      if (survivalOnly) {
+        const isSurvivalPhase = SURVIVAL_PHASES.has(Number(it.phase));
+        const isCoreN5N4 = (it.level === 'N5' || it.level === 'N4') && (it.kind === 'vocab' || it.kind === 'grammar');
+        const isRoleplayPhrase = String(r.id).startsWith('custom:rp:');
+        if (!isSurvivalPhase && !isCoreN5N4 && !isRoleplayPhrase) return false;
+      }
       if (weakOnly) return isLeech(r) || (r.wrong || 0) > 0;
       return r.due <= today;
     })

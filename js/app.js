@@ -1,9 +1,15 @@
-// Nihongo v5.0 Main Entry Point (ES module, zero bundler, offline-first PWA)
+// Nihongo v5.1 Main Entry Point (ES module, zero bundler, offline-first PWA)
 
 import { setAudioManifest, speak, stopAudio } from './audio.js';
-import { getTheme, initState, saveState, setExternalSyncHandler, setTheme, getState } from './state.js';
+import { getState, getTheme, initState, saveState, setExternalSyncHandler, setTheme } from './state.js';
 import { $, haptic, withTransition } from './utils.js';
-import { validateConjugationBank, validateCourse, validateReadings } from './validator.js';
+import {
+  validateConjugationBank,
+  validateCourse,
+  validateReadings,
+  validateRoleplays,
+  validateStrokesOffline,
+} from './validator.js';
 import { renderHome } from './views/home.js';
 import { openLesson, renderLessonsView } from './views/lessons.js';
 import {
@@ -60,22 +66,28 @@ async function boot() {
   let readings;
   let audioManifest;
   let conjBank;
+  let strokesOffline;
+  let roleplays;
 
   try {
-    const [cRes, rRes, aRes, cjRes] = await Promise.all([
+    const [cRes, rRes, aRes, cjRes, stRes, rpRes] = await Promise.all([
       fetch('./data/course-data.json'),
       fetch('./data/readings-data.json'),
       fetch('./data/audio-manifest.json'),
       fetch('./data/conjugation-data.json'),
+      fetch('./data/strokes-offline.json'),
+      fetch('./data/roleplay-data.json'),
     ]);
-    if (!cRes.ok || !rRes.ok || !aRes.ok || !cjRes.ok) {
+    if (!cRes.ok || !rRes.ok || !aRes.ok || !cjRes.ok || !stRes.ok || !rpRes.ok) {
       throw new Error('Falha ao carregar arquivos JSON em data/.');
     }
-    [course, readings, audioManifest, conjBank] = await Promise.all([
+    [course, readings, audioManifest, conjBank, strokesOffline, roleplays] = await Promise.all([
       cRes.json(),
       rRes.json(),
       aRes.json(),
       cjRes.json(),
+      stRes.json(),
+      rpRes.json(),
     ]);
   } catch (err) {
     $('boot-loading').textContent = '';
@@ -92,7 +104,15 @@ async function boot() {
   const validation = validateCourse(course);
   const readingValidation = validateReadings(readings);
   const conjValidation = validateConjugationBank(conjBank);
-  const allErrors = [...validation.errors, ...readingValidation.errors, ...conjValidation.errors];
+  const roleplayValidation = validateRoleplays(roleplays);
+  const strokesValidation = validateStrokesOffline(strokesOffline, course);
+  const allErrors = [
+    ...validation.errors,
+    ...readingValidation.errors,
+    ...conjValidation.errors,
+    ...roleplayValidation.errors,
+    ...strokesValidation.errors,
+  ];
   if (allErrors.length) {
     const bVal = $('banner-validation');
     bVal.hidden = false;
@@ -103,10 +123,14 @@ async function boot() {
     course,
     readings,
     conjBank,
+    strokesOffline,
+    roleplays,
     itemIndex,
     validation,
     readingValidation,
     conjValidation,
+    roleplayValidation,
+    strokesValidation,
     syncFuriganaBtn,
     setShortcutHandler(fn) { activeShortcutHandler = fn; },
     dispatchAction(action) {
@@ -129,6 +153,15 @@ async function boot() {
       } else if (action.actionType === 'handsfree') {
         showView('practice');
         openPracticeTool(ctx, 'listen', { sub: 'handsfree' });
+      } else if (action.actionType === 'trace') {
+        showView('practice');
+        openPracticeTool(ctx, 'write', { sub: 'trace', ...(action.payload || {}) });
+      } else if (action.actionType === 'roleplay') {
+        showView('practice');
+        openPracticeTool(ctx, 'roleplay', action.payload || {});
+      } else if (action.actionType === 'mock') {
+        showView('practice');
+        openPracticeTool(ctx, 'mock', action.payload || {});
       }
     },
   };
@@ -160,7 +193,6 @@ async function boot() {
     withTransition(apply);
   }
 
-  // External tab sync (BroadcastChannel) refreshes ALL views cleanly
   setExternalSyncHandler(() => {
     syncFuriganaBtn();
     if (currentView === 'home') renderHome(ctx);
@@ -169,7 +201,6 @@ async function boot() {
     else if (currentView === 'progress') renderProgress(ctx);
   });
 
-  // Top controls
   $('btn-theme-toggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
@@ -224,7 +255,6 @@ async function boot() {
     $('btn-install-pwa').hidden = true;
   });
 
-  // Service Worker registration + clean update banner
   if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker
