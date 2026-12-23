@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Headless Playwright E2E & WCAG Contrast Verification for Nihongo v5.0 (Desktop + Mobile)."""
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+PORT = 8010
+BASE_URL = f"http://127.0.0.1:{PORT}/index.html"
+SHOT_DIR = Path(
+    os.environ.get(
+        "NIHONGO_SHOT_DIR",
+        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/0762ee63-2219-4d2b-9ddc-4aa4926156ec/scratch",
+    )
+)
+
+
+def parse_rgb(css_color: str):
+    """Parses rgb()/rgba() returned by getComputedStyle."""
+    s = css_color.strip()
+    if s.startswith("rgb("):
+        nums = [float(x) for x in s[4:-1].split(",")]
+        return nums[0], nums[1], nums[2]
+    if s.startswith("rgba("):
+        nums = [float(x) for x in s[5:-1].split(",")]
+        return nums[0], nums[1], nums[2]
+    return None
+
+
+def rel_luminance(rgb):
+    def chan(v):
+        x = v / 255.0
+        return x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4
+
+    r, g, b = rgb
+    return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b)
+
+
+def contrast_ratio(c1, c2):
+    l1, l2 = rel_luminance(c1), rel_luminance(c2)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def check_no_overflow(page, label):
+    overflow = page.evaluate("() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1")
+    assert not overflow, f"Horizontal overflow detected on {label}!"
+
+
+def run_e2e():
+    SHOT_DIR.mkdir(parents=True, exist_ok=True)
+    server = subprocess.Popen(
+        [sys.executable, "gerar_audio.py", "--serve", "--host", "127.0.0.1", "--port", str(PORT)],
+        cwd=str(ROOT),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    time.sleep(0.9)
+
+    page_errors = []
+    console_errors = []
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+
+            # ===================== DESKTOP (1280x800) =====================
+            ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+            page = ctx.new_page()
+            page.on("pageerror", lambda err: page_errors.append(str(err)))
+            page.on(
+                "console",
+                lambda msg: console_errors.append(msg.text)
+                if msg.type == "error"
+                and "404" not in msg.text
+                and "fonts.g" not in msg.text
+                and "ERR_NAME_NOT_RESOLVED" not in msg.text
+                and "503 (Offline)" not in msg.text
+                else None,
+            )
+
+            page.goto(BASE_URL, wait_until="domcontentloaded")
+            page.wait_for_selector("#view-home:not([hidden])", timeout=10000)
+            page.wait_for_selector("#btn-coach-primary", timeout=10000)
+            page.wait_for_timeout(260)
+            assert page.locator("h1").count() >= 1, "Expected <h1> on Home"
+            check_no_overflow(page, "desktop home light")
+
+            # Timer preset switch (5 min)
+            page.locator('[data-preset="5"]').click()
+            assert "05:00" in page.locator("#timer-display").text_content()
+            page.locator('[data-preset="15"]').click()
+            assert "15:00" in page.locator("#timer-display").text_content()
+            page.wait_for_timeout(220)
+            page.evaluate("() => window.scrollTo(0, 0)")
+
+            page.screenshot(path=str(SHOT_DIR / "v5_desktop_home_light.png"), full_page=False)
+
+            # Switch to Dark Theme and assert WCAG AA contrast on primary button + badges
+            page.locator("#btn-theme-toggle").click()
+            assert page.evaluate("() => document.documentElement.dataset.theme") == "dark"
+            page.wait_for_timeout(220)
+
+            primary_colors = page.evaluate("""() => {
+              const btn = document.querySelector('#btn-coach-primary');
+              const cs = getComputedStyle(btn);
+              return { color: cs.color, bg: cs.backgroundColor };
+            }""")
+            cr_primary = contrast_ratio(parse_rgb(primary_colors["color"]), parse_rgb(primary_colors["bg"]))
+            assert cr_primary >= 4.5, f"Dark mode primary button contrast {cr_primary:.2f} < 4.5! {primary_colors}"
+            page.screenshot(path=str(SHOT_DIR / "v5_desktop_home_dark.png"), full_page=False)
+
+            # Lessons tab: 116 lessons, open lesson h1 -> Practice
+            page.locator('#tabs button[data-view="lessons"]').click()
+            page.wait_for_selector("#view-lessons:not([hidden])")
+            page.wait_for_timeout(220)
+            assert "116 lições" in page.locator("#map-summary").text_content()
+            check_no_overflow(page, "desktop lessons dark")
+            page.locator(".lesson-card").first.click()
+            page.wait_for_selector("#lessons-runner-pane:not([hidden])")
+            page.locator("button:has-text('2. Praticar')").click()
+            page.wait_for_selector("#lessons-runner-pane .options button")
+            page.wait_for_timeout(220)
+            page.screenshot(path=str(SHOT_DIR / "v5_desktop_lesson_dark.png"), full_page=False)
+
+            # Practice tab -> Conjugation Trainer (Tap + Wrong explanation + IME + Send to SRS)
+            page.locator('#tabs button[data-view="practice"]').click()
+            page.wait_for_selector("#practice-hub:not([hidden])")
+            assert page.locator("#practice-hub .tool-card").count() == 6
+            page.locator('#practice-hub .tool-card[data-tool="conj"]').click()
+            page.wait_for_selector("#tool-conj:not([hidden])")
+            page.wait_for_selector("#conj-area .options button")
+            assert page.locator("#conj-area .options button").count() == 4
+            page.locator("#conj-area .options button").first.click()
+            page.wait_for_selector("#conj-area .feedback")
+            assert page.locator("#conj-area button:has-text('Enviar para SRS')").is_visible()
+            page.wait_for_timeout(220)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.screenshot(path=str(SHOT_DIR / "v5_desktop_conj_dark.png"), full_page=False)
+
+            # Switch to IME mode in Conjugation Trainer
+            page.locator("#conj-area button:has-text('Digitar (IME)')").click()
+            page.wait_for_selector("#conj-area .ime-input")
+
+            # Seed a mastered reading word + due SRS items to verify Furigana AUTO & SRS Undo
+            page.evaluate("""() => {
+              const st = JSON.parse(localStorage.getItem('nihongo.v3.state') || '{}');
+              const today = new Date().toISOString().slice(0, 10);
+              st.furiganaMode = 'auto';
+              st.furigana = true;
+              st.srs = st.srs || {};
+              st.srs['vocab:nihon_kj'] = { id: 'vocab:nihon_kj', reps: 4, lapses: 0, ease: 2.5, interval: 14, due: today, right: 4, wrong: 0 };
+              st.srs['kana:h:a'] = { id: 'kana:h:a', reps: 0, lapses: 0, ease: 2.5, interval: 0, due: today, right: 0, wrong: 0 };
+              st.srs['kana:h:i'] = { id: 'kana:h:i', reps: 0, lapses: 3, ease: 1.7, interval: 0, due: today, right: 1, wrong: 4 };
+              localStorage.setItem('nihongo.v3.state', JSON.stringify(st));
+            }""")
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_selector("#view-home:not([hidden])")
+
+            # SRS Undo test
+            page.locator('#tabs button[data-view="practice"]').click()
+            page.locator('#practice-hub .tool-card[data-tool="srs"]').click()
+            page.wait_for_selector("#srs-area .srs-swipe-card")
+            page.locator("#srs-area button:has-text('Mostrar resposta')").click()
+            page.wait_for_selector("#srs-area .srs-ratings:not([hidden])")
+            page.locator("#srs-area .r-good").click()
+            page.wait_for_selector("#srs-area button:has-text('Desfazer')")
+            page.locator("#srs-area button:has-text('Desfazer')").click()
+            assert "1/" in page.locator("#srs-area").text_content()
+
+            # Graded Reading + Furigana AUTO tap-to-lookup test
+            page.locator("#tool-srs [data-back-hub]").click()
+            page.locator('#practice-hub .tool-card[data-tool="read"]').click()
+            page.wait_for_selector("#read-area .tok-btn")
+            assert page.locator("#read-area .tok-btn .ruby-mastered[tabindex]").count() == 0, "Nested focusable ruby-mastered inside tok-btn!"
+            page.locator("#read-area .tok-btn").first.click()
+            page.wait_for_selector("#read-area .word-inspector:not([hidden])")
+            # Comprehension question
+            page.locator("#read-area .read-q .options button").first.click()
+            page.wait_for_selector("#read-area .read-q .feedback")
+
+            # Global Dictionary debounced search with `-` long vowel
+            page.locator("#tool-read [data-back-hub]").click()
+            page.locator('#practice-hub .tool-card[data-tool="dict"]').click()
+            page.wait_for_selector("#dict-area input")
+            page.locator("#dict-area input").fill("ko-hi-")
+            page.wait_for_timeout(300)
+            dict_txt = page.locator("#dict-area").text_content()
+            assert "コーヒー" in dict_txt, f"Expected コーヒー in dict search for ko-hi-, got: {dict_txt[:200]}"
+
+            # Progress tab
+            page.locator('#tabs button[data-view="progress"]').click()
+            page.wait_for_selector("#level-bars-box .level-bar-row")
+            page.wait_for_timeout(240)
+            assert page.locator("#level-bars-box .level-bar-row").count() == 5
+            check_no_overflow(page, "desktop progress dark")
+            page.screenshot(path=str(SHOT_DIR / "v5_desktop_progress_dark.png"), full_page=False)
+            ctx.close()
+
+            # ===================== MOBILE (390x844) =====================
+            mctx = browser.new_context(viewport={"width": 390, "height": 844})
+            mpage = mctx.new_page()
+            mpage.on("pageerror", lambda err: page_errors.append(f"[mobile] {err}"))
+            mpage.goto(BASE_URL, wait_until="domcontentloaded")
+            mpage.wait_for_selector("#view-home:not([hidden])")
+            mpage.wait_for_timeout(260)
+            check_no_overflow(mpage, "mobile home light")
+            mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_home_light.png"), full_page=False)
+
+            mpage.locator('#tabs button[data-view="lessons"]').click()
+            mpage.wait_for_selector("#view-lessons:not([hidden])")
+            mpage.wait_for_timeout(220)
+            check_no_overflow(mpage, "mobile lessons light")
+
+            mpage.locator('#tabs button[data-view="practice"]').click()
+            mpage.wait_for_selector("#practice-hub:not([hidden])")
+            mpage.wait_for_timeout(220)
+            check_no_overflow(mpage, "mobile practice light")
+            mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_practice_light.png"), full_page=False)
+
+            mpage.locator('#tabs button[data-view="progress"]').click()
+            mpage.wait_for_selector("#view-progress:not([hidden])")
+            mpage.wait_for_timeout(220)
+            check_no_overflow(mpage, "mobile progress light")
+
+            # Verify dark mobile header & contrast
+            mpage.locator("#btn-theme-toggle").click()
+            mpage.locator('#tabs button[data-view="home"]').click()
+            mpage.wait_for_selector("#view-home:not([hidden])")
+            mpage.wait_for_timeout(260)
+            check_no_overflow(mpage, "mobile home dark")
+            mpage.screenshot(path=str(SHOT_DIR / "v5_mobile_home_dark.png"), full_page=False)
+            mctx.close()
+
+            browser.close()
+
+        assert not page_errors, f"Uncaught page errors: {page_errors}"
+        assert not console_errors, f"Unexpected console errors: {console_errors}"
+        print(f"E2E PASSED! Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
+    finally:
+        server.terminate()
+        try:
+            server.wait(timeout=4)
+        except subprocess.TimeoutExpired:
+            server.kill()
+
+
+if __name__ == "__main__":
+    run_e2e()

@@ -1,11 +1,30 @@
 'use strict';
-const SHELL_CACHE = 'nihongo-shell-v6';
+const SHELL_CACHE = 'nihongo-shell-v7';
 const MEDIA_CACHE = 'nihongo-media-v1';
 
 const APP_SHELL = [
   './',
   './index.html',
+  './styles.css',
   './manifest.json',
+  './data/course-data.json',
+  './data/readings-data.json',
+  './data/audio-manifest.json',
+  './data/conjugation-data.json',
+  './js/app.js',
+  './js/utils.js',
+  './js/ime.js',
+  './js/srs.js',
+  './js/conjugation.js',
+  './js/coach.js',
+  './js/exercises.js',
+  './js/validator.js',
+  './js/state.js',
+  './js/audio.js',
+  './js/views/home.js',
+  './js/views/lessons.js',
+  './js/views/practice.js',
+  './js/views/progress.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
@@ -13,21 +32,25 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+    caches.open(SHELL_CACHE).then((cache) =>
+      Promise.allSettled(APP_SHELL.map((url) => cache.add(url)))
+    )
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k !== SHELL_CACHE && k !== MEDIA_CACHE)
-          .map((k) => caches.delete(k))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== SHELL_CACHE && k !== MEDIA_CACHE)
+            .map((k) => caches.delete(k))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('message', (event) => {
@@ -53,12 +76,14 @@ self.addEventListener('fetch', (event) => {
       caches.open(MEDIA_CACHE).then((cache) =>
         cache.match(req).then((cached) => {
           if (cached) return cached;
-          return fetch(req).then((resp) => {
-            if (resp && (resp.ok || resp.type === 'opaque')) {
-              cache.put(req, resp.clone());
-            }
-            return resp;
-          });
+          return fetch(req)
+            .then((resp) => {
+              if (resp && resp.ok) {
+                cache.put(req, resp.clone());
+              }
+              return resp;
+            })
+            .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
         })
       )
     );
@@ -76,20 +101,24 @@ self.addEventListener('fetch', (event) => {
           }
           return resp;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          caches.match('./index.html').then((hit) => hit || new Response('Offline', { status: 503 }))
+        )
     );
     return;
   }
 
-  // Same-origin static assets (manifest, icons): stale-while-revalidate
+  // Same-origin static modules, styles, JSON data, manifest, icons: stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.open(SHELL_CACHE).then((cache) =>
         cache.match(req).then((cached) => {
-          const network = fetch(req).then((resp) => {
-            if (resp && resp.ok) cache.put(req, resp.clone());
-            return resp;
-          }).catch(() => cached);
+          const network = fetch(req)
+            .then((resp) => {
+              if (resp && resp.ok) cache.put(req, resp.clone());
+              return resp;
+            })
+            .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
           return cached || network;
         })
       )
