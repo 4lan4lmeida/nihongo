@@ -1,6 +1,14 @@
-# Nihongo v5.1 — PWA de Japonês (N5 ao N1 · 116 lições + 20 leituras + Roleplay + Simulado JLPT)
+# Nihongo v5.2 — PWA de Japonês (N5 ao N1 · 116 lições + 20 leituras + Roleplay + Simulado JLPT)
 
 Aplicação web 100% estática (HTML/CSS/ES Modules + `data/*.json`, sem bundler obrigatório), offline-first e pensada primeiro para celular, publicada via GitHub Pages.
+
+## Novidades da v5.2 (Polimento de UX/UI)
+- **Tokens em 3 camadas & contraste (`styles.css`):** primitivos Washi/Sumi + semânticos (`--color-bg*`, `--color-text*`, `--color-border*`) mantendo a identidade japonesa e a proporção 60-30-10 com bordas translúcidas (`rgba`), raios concêntricos (`--radius-out: 24px` / `--radius-in: 12px`) e elevação por tom no modo escuro (sombra apenas em camadas flutuantes).
+- **1 ação primária por tela & botão pill premium:** destaque vermelho-laca com luz em 4 camadas e padding lateral proporcional (`calc(1rem * pi / 2)`), ações secundárias/terciárias em `.secondary`/`.ghost`, e zona de risco separada em `Progresso`.
+- **Modal destrutivo claro (`<dialog id="modal-reset">`):** título verbo + substantivo (`Zerar progresso local?`), consequência explícita e botões `Manter progresso` / `Zerar progresso` (sem `confirm()` nem SIM/NÃO).
+- **Formulários & mobile (`375px+`):** rótulos visíveis e persistentes em todos os filtros (`Lições`, `Dicionário`, `Roleplay`, `Simulado JLPT`), inputs/selects com no mínimo `16px` (`enterkeyhint`, `autocomplete`, `autocapitalize`), estados vazios com CTA `Limpar busca e filtros` / `Abrir Prática` e indicador deslizante nas abas (`#tab-indicator`).
+- **KPIs com contexto, gráfico narrativo e micro-interações:** rótulo acima + valor tabular + linha de contexto nos cartões de progresso, previsão de 7 dias com frase-conclusão e barra única em destaque, feedback `uxShake` (360ms) em erros de digitação/pares, acordeão suave (`interpolate-size`) e troca de tema sem flash (`.theme-switching`), tudo respeitando `prefers-reduced-motion`.
+- **Cache offline atualizado:** [sw.js](sw.js) (`nihongo-shell-v9`).
 
 ## Novidades da v5.1
 - **Traços guiados 100% offline (estilo Write It! Japanese):** dataset embutido [data/strokes-offline.json](data/strokes-offline.json) com **268 caracteres** (92 Kana + 176 Kanji N5–N1), validador geométrico de ordem/direção/posição inicial ([js/stroke-eval.js](js/stroke-eval.js)), modos `Guiado`, `Sem guia` e `Livre`, dica animada após 2 erros seguidos e fila de `Revisão personalizada`.

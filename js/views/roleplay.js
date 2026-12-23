@@ -28,15 +28,27 @@ export function renderRoleplayTool(ctx, opts = {}) {
   area.textContent = '';
 
   const fRow = el('div', 'tool-filters');
+  const gLvl = el('div', 'field-group');
+  const lLvl = el('label', 'field-label', 'Nível JLPT');
+  lLvl.setAttribute('for', 'rp-level-filter');
   const selLvl = el('select');
-  selLvl.setAttribute('aria-label', 'Filtrar diálogos por nível JLPT');
+  selLvl.id = 'rp-level-filter';
   [['all', 'Todos os níveis (10)'], ['N5', 'N5 (2)'], ['N4', 'N4 (2)'], ['N3', 'N3 (2)'], ['N2', 'N2 (2)'], ['N1', 'N1 (2)']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === levelFilter) o.selected = true; selLvl.appendChild(o);
   });
+  gLvl.appendChild(lLvl);
+  gLvl.appendChild(selLvl);
+
+  const gSc = el('div', 'field-group');
+  const lSc = el('label', 'field-label', 'Cenário');
+  lSc.setAttribute('for', 'rp-scenario-filter');
   const selSc = el('select');
-  selSc.setAttribute('aria-label', 'Escolher cenário de diálogo');
-  fRow.appendChild(selLvl);
-  fRow.appendChild(selSc);
+  selSc.id = 'rp-scenario-filter';
+  gSc.appendChild(lSc);
+  gSc.appendChild(selSc);
+
+  fRow.appendChild(gLvl);
+  fRow.appendChild(gSc);
   area.appendChild(fRow);
 
   const stage = el('div');
@@ -96,7 +108,7 @@ export function renderRoleplayTool(ctx, opts = {}) {
         const bRetry = el('button', 'secondary', 'Refazer diálogo');
         bRetry.type = 'button';
         bRetry.addEventListener('click', () => runScenario(sc));
-        const bNext = el('button', 'primary', 'Próximo cenário →');
+        const bNext = el('button', 'primary', 'Próximo cenário');
         bNext.type = 'button';
         bNext.addEventListener('click', () => {
           const idx = scenarios.findIndex((x) => x.id === sc.id);
@@ -192,7 +204,7 @@ export function renderRoleplayTool(ctx, opts = {}) {
 
         const tag = opt.quality === 'natural' ? 'Natural! (+2)' : opt.quality === 'textbook' ? 'Estilo livro (+1)' : 'Ops! (+0)';
         fb.appendChild(el('div', `feedback ${opt.quality === 'natural' ? 'ok' : opt.quality === 'textbook' ? 'soft' : 'err'}`, `${tag} — ${opt.feedback}`));
-        const bNext = el('button', 'primary', turnIdx === sc.turns.length - 1 ? 'Ver resultado' : 'Próximo turno →');
+        const bNext = el('button', 'primary', turnIdx === sc.turns.length - 1 ? 'Ver resultado' : 'Próximo turno');
         bNext.type = 'button';
         bNext.addEventListener('click', () => { turnIdx++; paint(); });
         nextRow.appendChild(bNext);

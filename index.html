@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nihongo v5.1 — Japonês N5 ao N1</title>
+<title>Nihongo v5.2 — Japonês N5 ao N1</title>
 <meta name="description" content="Curso completo e offline-first de japonês N5 ao N1 (116 lições, 20 leituras, traços guiados offline KanjiVG, SRS multimodal, diálogos naturais e simulado JLPT).">
 <meta name="theme-color" content="#b91c22">
 <link rel="manifest" href="./manifest.json">
@@ -30,7 +30,7 @@ try {
   <header class="top-bar">
     <div class="brand">
       <strong class="serif-jp">日本語</strong>
-      <span class="brand-sub">Nihongo v5.1</span>
+      <span class="brand-sub">Nihongo v5.2</span>
     </div>
     <div class="top-actions">
       <span id="net-pill" class="net-pill offline" hidden aria-live="polite">Offline</span>
@@ -77,18 +77,27 @@ try {
       <h1>Trilha de lições (N5 ao N1)</h1>
       <p class="muted small" id="map-summary"></p>
       <div class="map-filter">
-        <input type="search" id="map-search" aria-label="Filtrar lições por tema, nível ou palavra" placeholder="Filtrar lição (ex.: Kyoto, N3, Kanji, Keigo)...">
-        <select id="map-level-filter" aria-label="Filtrar por nível JLPT">
-          <option value="all">Todos os níveis (N5 → N1 · 116)</option>
-          <option value="N5">N5 — Base e Viagem (49)</option>
-          <option value="N4">N4 — Autonomia (35)</option>
-          <option value="N3">N3 — Fluência Real (12)</option>
-          <option value="N2">N2 — Profissional (10)</option>
-          <option value="N1">N1 — Maestria (10)</option>
-        </select>
-        <select id="map-phase-filter" aria-label="Filtrar por fase">
-          <option value="all">Todas as fases</option>
-        </select>
+        <div class="field-group search-group">
+          <label class="field-label" for="map-search">Buscar lição</label>
+          <input type="search" id="map-search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: Kyoto, N3, Kanji, Keigo">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="map-level-filter">Nível JLPT</label>
+          <select id="map-level-filter">
+            <option value="all">Todos os níveis (N5 → N1 · 116)</option>
+            <option value="N5">N5 — Base e Viagem (49)</option>
+            <option value="N4">N4 — Autonomia (35)</option>
+            <option value="N3">N3 — Fluência Real (12)</option>
+            <option value="N2">N2 — Profissional (10)</option>
+            <option value="N1">N1 — Maestria (10)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="map-phase-filter">Fase</label>
+          <select id="map-phase-filter">
+            <option value="all">Todas as fases</option>
+          </select>
+        </div>
       </div>
       <div id="course-map"></div>
     </div>
@@ -220,10 +229,10 @@ try {
     <h1>Seu progresso</h1>
     <div class="card">
       <div class="stats-grid">
-        <div class="stat-box"><div class="val num" id="st-lessons">0/0</div><div class="lbl">lições concluídas</div></div>
-        <div class="stat-box"><div class="val num" id="st-srs">0</div><div class="lbl">itens no SRS</div></div>
-        <div class="stat-box"><div class="val num" id="st-due">0</div><div class="lbl">vencidos hoje</div></div>
-        <div class="stat-box"><div class="val num" id="st-acc">—</div><div class="lbl">precisão geral</div></div>
+        <div class="stat-box"><div class="lbl">Lições concluídas</div><div class="val num" id="st-lessons">0/0</div><div class="hint">trilha N5 ao N1</div></div>
+        <div class="stat-box"><div class="lbl">Itens no SRS</div><div class="val num" id="st-srs">0</div><div class="hint">cartões ativos</div></div>
+        <div class="stat-box"><div class="lbl">Vencidos hoje</div><div class="val num" id="st-due">0</div><div class="hint">prontos para revisar</div></div>
+        <div class="stat-box"><div class="lbl">Precisão geral</div><div class="val num" id="st-acc">—</div><div class="hint">acertos acumulados</div></div>
       </div>
       <h3>Domínio por nível JLPT</h3>
       <div id="level-bars-box" class="level-bars"></div>
@@ -241,14 +250,15 @@ try {
     <div class="card">
       <h2>Constância e previsão de revisões</h2>
       <div class="stats-grid">
-        <div class="stat-box"><div class="val num" id="st-streak">0d</div><div class="lbl">sequência atual</div></div>
-        <div class="stat-box"><div class="val num" id="st-today-acts">0</div><div class="lbl">ações hoje</div></div>
-        <div class="stat-box"><div class="val num" id="st-today-mins">0m</div><div class="lbl">minutos hoje</div></div>
-        <div class="stat-box"><div class="val num" id="st-mastered-kj">0</div><div class="lbl">kanji dominados</div></div>
+        <div class="stat-box"><div class="lbl">Sequência atual</div><div class="val num" id="st-streak">0d</div><div class="hint">dias seguidos</div></div>
+        <div class="stat-box"><div class="lbl">Ações hoje</div><div class="val num" id="st-today-acts">0</div><div class="hint">exercícios e revisões</div></div>
+        <div class="stat-box"><div class="lbl">Minutos hoje</div><div class="val num" id="st-today-mins">0m</div><div class="hint">sessões concluídas</div></div>
+        <div class="stat-box"><div class="lbl">Kanji dominados</div><div class="val num" id="st-mastered-kj">0</div><div class="hint">intervalo ≥ 7 dias</div></div>
       </div>
       <h3>Calendário de estudo (últimas 12 semanas)</h3>
       <div id="heatmap-box" class="viz-wrap"></div>
       <h3>Previsão de revisões (próximos 7 dias)</h3>
+      <p class="small muted" id="forecast-headline"></p>
       <div id="forecast-box" class="viz-wrap"></div>
     </div>
 
@@ -263,27 +273,31 @@ try {
       <p class="muted small" id="offline-audio-status">Áudios em cache offline: verificando...</p>
       <div class="progress" id="cache-progress-wrap" hidden><div id="cache-progress-bar" style="width:0%"></div></div>
       <div class="row">
-        <button type="button" class="primary" id="btn-install-pwa" hidden>Instalar app na tela inicial</button>
-        <button type="button" class="primary" id="btn-cache-audio">Baixar áudios disponíveis offline</button>
-        <button type="button" class="secondary" id="btn-persist-storage">Ativar persistência blindada</button>
+        <button type="button" class="secondary" id="btn-install-pwa" hidden>Instalar app na tela inicial</button>
+        <button type="button" class="secondary" id="btn-cache-audio">Baixar áudios offline</button>
+        <button type="button" class="ghost" id="btn-persist-storage">Ativar persistência</button>
       </div>
     </div>
 
     <div class="card">
       <h2>Backup e preferências</h2>
       <div class="row">
-        <button type="button" id="btn-export">Exportar progresso (.json)</button>
-        <button type="button" id="btn-import">Importar progresso (.json)</button>
+        <button type="button" class="secondary" id="btn-export">Exportar progresso (.json)</button>
+        <button type="button" class="secondary" id="btn-import">Importar progresso (.json)</button>
         <input type="file" id="input-import" accept="application/json,.json" hidden>
-        <button type="button" id="btn-reset-all" style="border-color:var(--aka);color:var(--aka)">Zerar progresso local</button>
       </div>
       <p class="muted small" id="backup-msg" aria-live="polite"></p>
       <p class="muted small">Atalhos no computador: <code>R</code> ouve · <code>1–4</code> escolhe/avalia · <code>Enter</code> avança/confere · <code>Z</code> desfaz no SRS.</p>
+      <div class="danger-zone">
+        <span class="small muted">Área de risco: apaga todo o progresso salvo neste aparelho.</span>
+        <button type="button" class="danger-btn" id="btn-reset-all">Zerar progresso local</button>
+      </div>
     </div>
   </section>
 </main>
 
 <nav id="tabs" aria-label="Navegação principal">
+  <span id="tab-indicator" class="tab-indicator" aria-hidden="true"></span>
   <button type="button" data-view="home" class="active" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
     Início
@@ -301,6 +315,15 @@ try {
     Progresso
   </button>
 </nav>
+
+<dialog id="modal-reset" class="ux-modal" aria-labelledby="modal-reset-title">
+  <h2 id="modal-reset-title">Zerar progresso local?</h2>
+  <p class="muted small">Todas as lições concluídas, cartões SRS, estatísticas de conjugação, escrita e simulados neste aparelho serão apagados de forma permanente. Faça um backup antes se quiser guardar.</p>
+  <div class="modal-actions">
+    <button type="button" class="ghost" id="btn-reset-cancel">Manter progresso</button>
+    <button type="button" class="primary" id="btn-reset-confirm">Zerar progresso</button>
+  </div>
+</dialog>
 
 <script type="module" src="./js/app.js"></script>
 </body>

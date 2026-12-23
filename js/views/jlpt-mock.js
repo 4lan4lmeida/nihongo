@@ -35,26 +35,38 @@ export function renderJLPTMockTool(ctx, opts = {}) {
     area.appendChild(el('p', 'muted small', 'Simulado cronometrado nos 4 pilares oficiais do JLPT (Vocabulário/Kanji, Gramática, Leitura e Escuta), 100% gratuito.'));
 
     const fRow = el('div', 'tool-filters');
+    const gLvl = el('div', 'field-group');
+    const lLvl = el('label', 'field-label', 'Nível JLPT');
+    lLvl.setAttribute('for', 'mock-level-select');
     const selLvl = el('select');
-    selLvl.setAttribute('aria-label', 'Nível JLPT do simulado');
+    selLvl.id = 'mock-level-select';
     ['N5', 'N4', 'N3', 'N2', 'N1'].forEach((lv) => {
       const o = el('option', null, `JLPT ${lv}`);
       o.value = lv;
       if (lv === level) o.selected = true;
       selLvl.appendChild(o);
     });
+    gLvl.appendChild(lLvl);
+    gLvl.appendChild(selLvl);
+
+    const gLen = el('div', 'field-group');
+    const lLen = el('label', 'field-label', 'Formato da prova');
+    lLen.setAttribute('for', 'mock-length-select');
     const selLen = el('select');
-    selLen.setAttribute('aria-label', 'Duração do simulado');
+    selLen.id = 'mock-length-select';
     [['mini', 'Mini (12 questões · 8 min)'], ['full', 'Completo (24 questões · 18 min)']].forEach(([v, l]) => {
       const o = el('option', null, l);
       o.value = v;
       if (v === lengthMode) o.selected = true;
       selLen.appendChild(o);
     });
+    gLen.appendChild(lLen);
+    gLen.appendChild(selLen);
+
     selLvl.addEventListener('change', () => { level = selLvl.value; });
     selLen.addEventListener('change', () => { lengthMode = selLen.value; });
-    fRow.appendChild(selLvl);
-    fRow.appendChild(selLen);
+    fRow.appendChild(gLvl);
+    fRow.appendChild(gLen);
     area.appendChild(fRow);
 
     const bStart = el('button', 'primary btn-full', 'Iniciar simulado cronometrado');
@@ -159,7 +171,7 @@ export function renderJLPTMockTool(ctx, opts = {}) {
       bFinishNow.type = 'button';
       bFinishNow.addEventListener('click', finish);
 
-      const bNext = el('button', 'primary', qIdx === exam.questions.length - 1 ? 'Finalizar prova' : 'Próxima →');
+      const bNext = el('button', 'primary', qIdx === exam.questions.length - 1 ? 'Finalizar prova' : 'Próxima');
       bNext.type = 'button';
       bNext.addEventListener('click', () => {
         if (qIdx < exam.questions.length - 1) { qIdx++; paintQ(); }

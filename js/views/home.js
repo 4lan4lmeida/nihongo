@@ -44,7 +44,6 @@ export function renderHome(ctx) {
   const coachSlot = $('home-coach-slot');
   coachSlot.textContent = '';
   const coachCard = el('div', 'card coach-card');
-  coachCard.appendChild(el('div', 'coach-sun'));
 
   const topRow = el('div', 'row between');
   topRow.style.marginTop = '0';
@@ -144,13 +143,13 @@ export function renderHome(ctx) {
   timerCard.appendChild(prog);
 
   const tBtns = el('div', 'row');
-  const bStart = el('button', 'primary', 'Iniciar');
+  const bStart = el('button', 'secondary', 'Iniciar');
   bStart.type = 'button';
   bStart.id = 'btn-timer-start';
-  const bPause = el('button', 'secondary', 'Pausar');
+  const bPause = el('button', 'ghost', 'Pausar');
   bPause.type = 'button';
   bPause.id = 'btn-timer-pause';
-  const bReset = el('button', 'secondary', 'Reiniciar');
+  const bReset = el('button', 'ghost', 'Reiniciar');
   bReset.type = 'button';
   bReset.id = 'btn-timer-reset';
   tBtns.appendChild(bStart);
@@ -289,7 +288,7 @@ export function renderHome(ctx) {
     'Treinador de Conjugação',
     coach.weakConj ? `Foco sugerido: ${coach.weakConj.formLabel} (${coach.weakConj.accPct}%)` : 'Prática adaptativa com explicação da regra no erro',
     { actionType: 'conjugation', payload: { form: 'adaptive' } },
-    coach.weakConj ? 'Reforçar' : 'Novo',
+    coach.weakConj ? 'Reforçar' : 'N5–N3',
     coach.weakConj ? 'warn' : 'info'
   );
   if (coach.nextReading) {

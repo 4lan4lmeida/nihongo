@@ -143,7 +143,19 @@ export function renderCourseMapOnly(ctx) {
   });
 
   if (!map.children.length) {
-    map.appendChild(el('p', 'muted', 'Nenhuma lição encontrada para este filtro.'));
+    const empty = el('div', 'empty-state');
+    empty.appendChild(el('p', 'muted small', 'Nenhuma lição encontrada para este filtro.'));
+    const bClear = el('button', 'secondary', 'Limpar busca e filtros');
+    bClear.type = 'button';
+    bClear.addEventListener('click', () => {
+      $('map-search').value = '';
+      $('map-level-filter').value = 'all';
+      $('map-phase-filter').value = 'all';
+      renderCourseMapOnly(ctx);
+      $('map-search').focus();
+    });
+    empty.appendChild(bClear);
+    map.appendChild(empty);
   }
 }
 
@@ -252,7 +264,7 @@ function renderLearnStage(ctx, pane, lic) {
   const navRow = el('div', 'row between');
   const bPrev = el('button', 'secondary', '← Anterior');
   bPrev.type = 'button';
-  const bNext = el('button', 'primary', 'Próximo →');
+  const bNext = el('button', 'primary', 'Próximo');
   bNext.type = 'button';
   navRow.appendChild(bPrev);
   navRow.appendChild(bNext);
@@ -264,7 +276,7 @@ function renderLearnStage(ctx, pane, lic) {
     counter.textContent = `${idx + 1}/${slides.length}`;
     pBar.style.width = `${Math.round(((idx + 1) / slides.length) * 100)}%`;
     bPrev.disabled = idx === 0;
-    bNext.textContent = idx === slides.length - 1 ? 'Ir para Praticar →' : 'Próximo →';
+    bNext.textContent = idx === slides.length - 1 ? 'Ir para Praticar' : 'Próximo';
     stage.textContent = '';
 
     if (sl.kind === 'item') {
@@ -387,7 +399,7 @@ function renderPracticeStage(ctx, pane, lic) {
     fbBox.textContent = '';
     fbBox.appendChild(el('div', `feedback ${isSoft ? 'soft' : ok ? 'ok' : 'err'}`, msg));
     nextRow.textContent = '';
-    const bNext = el('button', 'primary', idx === qs.length - 1 ? 'Ver resultado' : 'Próximo →');
+    const bNext = el('button', 'primary', idx === qs.length - 1 ? 'Ver resultado' : 'Próximo');
     bNext.type = 'button';
     bNext.addEventListener('click', () => {
       idx++;
@@ -422,7 +434,7 @@ function renderPracticeStage(ctx, pane, lic) {
     bAgain.type = 'button';
     bAgain.addEventListener('click', () => openLesson(ctx, lic.id, 'practice', true));
     const nextLic = recommendedLesson(ctx.course, state);
-    const bBack = el('button', 'primary', nextLic && nextLic.id !== lic.id ? 'Próxima lição →' : 'Voltar à trilha');
+    const bBack = el('button', 'primary', nextLic && nextLic.id !== lic.id ? 'Próxima lição' : 'Voltar à trilha');
     bBack.type = 'button';
     bBack.addEventListener('click', () => {
       if (nextLic && nextLic.id !== lic.id) openLesson(ctx, nextLic.id, 'learn', true);
@@ -701,6 +713,9 @@ function renderPracticeStage(ctx, pane, lic) {
         } else {
           const inp = el('input', 'ime-input jp');
           inp.type = 'text';
+          inp.setAttribute('enterkeyhint', 'done');
+          inp.setAttribute('autocomplete', 'off');
+          inp.setAttribute('autocapitalize', 'none');
           inp.setAttribute('aria-label', 'Digite a palavra que completa a lacuna em romaji ou kana');
           inp.placeholder = script === 'katakana' ? 'Digite em romaji (ex.: kohi-)' : 'Digite em romaji ou kana';
           attachIME(inp, () => script);
@@ -710,9 +725,19 @@ function renderPracticeStage(ctx, pane, lic) {
             if (answeredCurrent) return;
             const res = matchReadingAnswer(inp.value, ansPlain, ansRead, script);
             if (res.wrongScript) {
+              inp.classList.remove('is-shake');
+              void inp.offsetWidth;
+              inp.classList.add('is-shake');
+              setTimeout(() => inp.classList.remove('is-shake'), 380);
               fbBox.textContent = '';
               fbBox.appendChild(el('div', 'feedback soft', `Quase! Digite em ${res.expectedScript === 'katakana' ? 'Katakana' : 'Hiragana'}.`));
               return;
+            }
+            if (!res.ok) {
+              inp.classList.remove('is-shake');
+              void inp.offsetWidth;
+              inp.classList.add('is-shake');
+              setTimeout(() => inp.classList.remove('is-shake'), 380);
             }
             inp.disabled = true;
             bCheck.disabled = true;
