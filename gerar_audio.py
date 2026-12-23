@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Nihongo v4.1 (N5 ao N1 + Leituras Graduadas) — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
-Fonte única de verdade: lê <script id="course-data"> e <script id="audio-manifest">
-diretamente de index.html, gera apenas os MP3s faltantes com nomes SHA-1
-determinísticos (<sha1[:12]>.mp3), atualiza o manifesto embutido (com backup .bak)
+Nihongo v5.0 (N5 ao N1 · 116 lições + 20 Leituras Graduadas) — Gerador de Áudio Neural (edge-tts) + Validador + Servidor Local
+Fonte única de verdade: lê data/course-data.json, data/readings-data.json e data/audio-manifest.json,
+verifica a existência REAL dos MP3s em assets/audio/ (não apenas chaves no JSON), gera apenas os MP3s faltantes
+com nomes SHA-1 determinísticos (<sha1[:12]>.mp3), limpa chaves órfãs com --prune, atualiza o manifesto (com backup .bak)
 e incrementa a versão de cache do sw.js.
 
 Uso:
-  python gerar_audio.py --dry-run                 # Relatório de cobertura sem baixar nada
-  python gerar_audio.py --phases 1 2 3 4 5        # Gera apenas MP3s faltantes do N5
-  python gerar_audio.py                           # Gera todos os MP3s faltantes (N5 + N4)
-  python gerar_audio.py --verify                  # Confere se todos os MP3s existem no disco
-  python gerar_audio.py --serve --port 8000       # Sobe servidor HTTP local para testar PWA/MP3
+  python3 gerar_audio.py --dry-run                 # Relatório real de cobertura em disco sem baixar nada
+  python3 gerar_audio.py --prune                   # Remove chaves órfãs não referenciadas do manifesto
+  python3 gerar_audio.py --phases 1 2 3 4 5        # Gera apenas MP3s faltantes do N5
+  python3 gerar_audio.py --level N3 N2 N1          # Gera apenas MP3s faltantes de N3–N1
+  python3 gerar_audio.py                           # Gera todos os MP3s faltantes no disco
+  python3 gerar_audio.py --verify                  # Confere se todos os MP3s do manifesto existem no disco
+  python3 gerar_audio.py --serve --port 8000       # Sobe servidor HTTP local para testar PWA, módulos ES e MP3s
 """
 
 import argparse
@@ -19,30 +21,21 @@ import asyncio
 import hashlib
 import http.server
 import json
-import os
 import re
 import shutil
 import socketserver
 import sys
 from pathlib import Path
 
-DEFAULT_HTML = "index.html"
+DEFAULT_COURSE = "data/course-data.json"
+DEFAULT_READINGS = "data/readings-data.json"
+DEFAULT_MANIFEST = "data/audio-manifest.json"
 DEFAULT_SW = "sw.js"
 DEFAULT_AUDIO_DIR = "assets/audio"
 DEFAULT_VOICE = "ja-JP-NanamiNeural"
+DEFAULT_INDEX = "index.html"
+MIN_MP3_BYTES = 200
 
-COURSE_RE = re.compile(
-    r'(<script id="course-data" type="application/json">)(.*?)(</script>)',
-    re.S,
-)
-AUDIO_RE = re.compile(
-    r'(<script id="audio-manifest" type="application/json">)(.*?)(</script>)',
-    re.S,
-)
-READINGS_RE = re.compile(
-    r'(<script id="readings-data" type="application/json">)(.*?)(</script>)',
-    re.S,
-)
 RUBY_RE = re.compile(r"\{([^|{}]+)\|([^|{}]+)\}")
 
 # Itens ambíguos (homógrafos) cuja leitura fonética exata deve ser enviada ao TTS
@@ -80,15 +73,26 @@ def sha1_filename(key: str) -> str:
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:12] + ".mp3"
 
 
-def has_recorded(candidates, audio_map: dict) -> bool:
+def file_is_valid(audio_dir: Path, fname: str) -> bool:
+    if not fname:
+        return False
+    p = audio_dir / fname
+    return p.exists() and p.stat().st_size > MIN_MP3_BYTES
+
+
+def resolve_recorded_file(candidates, audio_map: dict, audio_dir: Path):
+    """Retorna True se algum candidato estiver mapeado E com MP3 válido no disco."""
     for cand in candidates:
         c = str(cand or "").replace("＿", "").strip()
         if not c:
             continue
-        if c in audio_map:
+        if c in audio_map and file_is_valid(audio_dir, audio_map[c]):
             return True
         sents = re.findall(r"[^。]+。?", c)
-        if len(sents) > 1 and all(s.strip() in audio_map for s in sents):
+        if len(sents) > 1 and all(
+            s.strip() in audio_map and file_is_valid(audio_dir, audio_map[s.strip()])
+            for s in sents
+        ):
             return True
     return False
 
@@ -99,34 +103,76 @@ def choose_tts_text(item: dict, lesson_id: str) -> str:
         return clean_spoken(item["audio"])
     if item.get("kind") == "kanji" or lesson_id == "vc2" or item.get("id") in READING_FORCED_IDS:
         return clean_spoken(item.get("reading") or to_reading(item["text"]))
-    # Para palavras/gramática/frases sem homografia, a ortografia japonesa real
-    # (kanji + kana) produz pitch accent muito mais preciso na NanamiNeural.
     return clean_spoken(to_plain(item["text"]))
 
 
-def load_html_data(html_path: Path):
-    if not html_path.exists():
-        raise FileNotFoundError(f"Arquivo HTML não encontrado: {html_path}")
-    html = html_path.read_text(encoding="utf-8")
-    m_course = COURSE_RE.search(html)
-    m_audio = AUDIO_RE.search(html)
-    if not m_course or not m_audio:
-        raise ValueError("HTML não contém blocos #course-data e #audio-manifest válidos.")
-    course = json.loads(m_course.group(2))
-    audio_map = json.loads(m_audio.group(2))
-    m_read = READINGS_RE.search(html)
-    course['_readings'] = json.loads(m_read.group(2)) if m_read else []
-    return html, course, audio_map
+def load_data(course_path: Path, readings_path: Path, manifest_path: Path):
+    if not course_path.exists():
+        raise FileNotFoundError(f"Arquivo de curso não encontrado: {course_path}")
+    course = json.loads(course_path.read_text(encoding="utf-8"))
+    readings = json.loads(readings_path.read_text(encoding="utf-8")) if readings_path.exists() else []
+    audio_map = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    return course, readings, audio_map
 
 
-def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_filter=None):
-    """Mapeia cobertura por fase e retorna dict ordenado: key -> {spoken, phase, lesson, filename}."""
+def collect_referenced_keys(course: dict, readings: list) -> set:
+    refs = set()
+
+    def add_ref(val):
+        c = str(val or "").replace("＿", "").strip()
+        if not c:
+            return
+        refs.add(c)
+        sents = re.findall(r"[^。]+。?", c)
+        if len(sents) > 1:
+            for s in sents:
+                if s.strip():
+                    refs.add(s.strip())
+
+    for lic in course.get("lessons", []):
+        for it in lic.get("items", []) + lic.get("words", []):
+            add_ref(it.get("audio"))
+            add_ref(to_plain(it.get("text")))
+            add_ref(it.get("reading") or to_reading(it.get("text")))
+        for s in lic.get("sentences", []):
+            add_ref(to_plain(s.get("text")))
+            add_ref(to_reading(s.get("text")))
+
+    for doc in readings:
+        for s in doc.get("sentences", []):
+            plain = "".join(t[0] for t in s.get("tokens", [])).strip()
+            add_ref(plain)
+    return refs
+
+
+def prune_manifest(course: dict, readings: list, audio_map: dict, audio_dir: Path):
+    """Remove chaves órfãs que não são referenciadas pelo curso/leituras nem existem no disco."""
+    refs = collect_referenced_keys(course, readings)
+    kept = {}
+    removed = []
+    for k, v in audio_map.items():
+        if k in refs or file_is_valid(audio_dir, v):
+            kept[k] = v
+        else:
+            removed.append(k)
+    return kept, removed
+
+
+def collect_missing(
+    course: dict,
+    readings: list,
+    audio_map: dict,
+    audio_dir: Path,
+    phases_filter=None,
+    levels_filter=None,
+):
+    """Mapeia cobertura REAL em disco por fase e retorna dict ordenado: key -> meta."""
     missing = {}
     stats_by_phase = {}
     total = 0
     covered = 0
 
-    for lic in course["lessons"]:
+    for lic in course.get("lessons", []):
         ph = lic["phase"]
         if phases_filter and ph not in phases_filter:
             continue
@@ -140,19 +186,20 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_fi
             plain = to_plain(it["text"]).strip()
             read = it.get("audio") or it.get("reading") or to_reading(it["text"])
             cands = [it.get("audio"), plain, read]
-            if has_recorded(cands, audio_map):
+            if resolve_recorded_file(cands, audio_map, audio_dir):
                 covered += 1
                 st["covered"] += 1
             else:
                 st["missing"] += 1
                 key = (it.get("audio") or plain).strip()
                 if key and key not in missing:
+                    fname = audio_map.get(key) or sha1_filename(key)
                     missing[key] = {
                         "spoken": choose_tts_text(it, lic["id"]),
                         "phase": ph,
                         "lesson": lic["id"],
                         "kind": it.get("kind", "item"),
-                        "filename": sha1_filename(key),
+                        "filename": fname,
                     }
 
         for s in lic.get("sentences", []):
@@ -160,22 +207,23 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_fi
             st["total"] += 1
             plain = to_plain(s["text"]).strip()
             read = to_reading(s["text"]).strip()
-            if has_recorded([plain, read], audio_map):
+            if resolve_recorded_file([plain, read], audio_map, audio_dir):
                 covered += 1
                 st["covered"] += 1
             else:
                 st["missing"] += 1
                 if plain and plain not in missing:
+                    fname = audio_map.get(plain) or sha1_filename(plain)
                     missing[plain] = {
                         "spoken": clean_spoken(plain),
                         "phase": ph,
                         "lesson": lic["id"],
                         "kind": "sentence",
-                        "filename": sha1_filename(plain),
+                        "filename": fname,
                     }
 
     if not phases_filter:
-        for doc in course.get("_readings", []):
+        for doc in readings:
             if levels_filter and doc.get("level") not in levels_filter:
                 continue
             st = stats_by_phase.setdefault(99, {"total": 0, "covered": 0, "missing": 0})
@@ -185,18 +233,19 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_fi
                     continue
                 total += 1
                 st["total"] += 1
-                if has_recorded([plain], audio_map):
+                if resolve_recorded_file([plain], audio_map, audio_dir):
                     covered += 1
                     st["covered"] += 1
                 else:
                     st["missing"] += 1
                     if plain not in missing:
+                        fname = audio_map.get(plain) or sha1_filename(plain)
                         missing[plain] = {
                             "spoken": clean_spoken(plain),
                             "phase": 99,
                             "lesson": doc["id"],
                             "kind": "reading",
-                            "filename": sha1_filename(plain),
+                            "filename": fname,
                         }
 
     return missing, stats_by_phase, total, covered
@@ -204,20 +253,23 @@ def collect_missing(course: dict, audio_map: dict, phases_filter=None, levels_fi
 
 def print_report(missing, stats_by_phase, total, covered):
     pct = (covered / total * 100.0) if total else 100.0
-    print(f"Cobertura atual no manifesto: {covered}/{total} ({pct:.1f}%) | MP3s únicos faltantes: {len(missing)}")
+    print(f"Cobertura real em disco: {covered}/{total} ({pct:.1f}%) | MP3s únicos faltantes: {len(missing)}")
     for ph in sorted(stats_by_phase):
         s = stats_by_phase[ph]
         lbl = "Leituras" if ph == 99 else f"Fase {ph}"
         print(f"  {lbl:<8}: {s['covered']:>3}/{s['total']:<3} cobertos | {s['missing']:>3} faltando")
 
 
-def patch_html_and_sw(html_path: Path, sw_path: Path, html: str, audio_map: dict):
-    backup = html_path.with_suffix(html_path.suffix + ".bak")
-    shutil.copy2(html_path, backup)
-    new_json = json.dumps(audio_map, ensure_ascii=False)
-    patched = AUDIO_RE.sub(lambda m: m.group(1) + new_json + m.group(3), html, count=1)
-    html_path.write_text(patched, encoding="utf-8")
-    print(f"Manifesto atualizado em {html_path} ({len(audio_map)} entradas). Backup salvo em {backup.name}.")
+def write_manifest_and_bump_sw(manifest_path: Path, sw_path: Path, audio_map: dict):
+    if manifest_path.exists():
+        backup = manifest_path.with_suffix(manifest_path.suffix + ".bak")
+        shutil.copy2(manifest_path, backup)
+        backup_msg = f" Backup salvo em {backup.name}."
+    else:
+        backup_msg = ""
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(audio_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Manifesto atualizado em {manifest_path} ({len(audio_map)} entradas).{backup_msg}")
 
     if sw_path.exists():
         sw_txt = sw_path.read_text(encoding="utf-8")
@@ -246,7 +298,7 @@ async def synthesize_all(missing: dict, audio_dir: Path, voice: str, concurrency
     async def worker(key: str, meta: dict):
         nonlocal done
         out_path = audio_dir / meta["filename"]
-        if out_path.exists() and out_path.stat().st_size > 200:
+        if file_is_valid(audio_dir, meta["filename"]):
             ok_map[key] = meta["filename"]
             done += 1
             return
@@ -257,7 +309,7 @@ async def synthesize_all(missing: dict, audio_dir: Path, voice: str, concurrency
                 try:
                     comm = edge_tts.Communicate(meta["spoken"], voice=voice, rate=rate)
                     await comm.save(str(out_path))
-                    if out_path.exists() and out_path.stat().st_size > 200:
+                    if file_is_valid(audio_dir, meta["filename"]):
                         ok_map[key] = meta["filename"]
                         done += 1
                         if done % 25 == 0 or done == len(items):
@@ -282,7 +334,7 @@ def verify_disk(audio_map: dict, audio_dir: Path):
         p = audio_dir / fname
         if not p.exists():
             missing_files.append(fname)
-        elif p.stat().st_size <= 200:
+        elif p.stat().st_size <= MIN_MP3_BYTES:
             empty_files.append(fname)
         else:
             present += 1
@@ -303,6 +355,8 @@ def serve_local(port: int, host: str):
             ".json": "application/json; charset=utf-8",
             ".webmanifest": "application/manifest+json; charset=utf-8",
             ".js": "application/javascript; charset=utf-8",
+            ".mjs": "application/javascript; charset=utf-8",
+            ".css": "text/css; charset=utf-8",
             ".html": "text/html; charset=utf-8",
             ".svg": "image/svg+xml",
         }
@@ -313,9 +367,9 @@ def serve_local(port: int, host: str):
 
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer((host, port), NihongoHandler) as httpd:
-        print(f"Servidor Nihongo ativo em: http://localhost:{port}/{DEFAULT_HTML}")
+        print(f"Servidor Nihongo v5.0 ativo em: http://localhost:{port}/{DEFAULT_INDEX}")
         if host == "0.0.0.0":
-            print(f"Acesso na rede local (celular): http://<IP-DO-SEU-PC>:{port}/{DEFAULT_HTML}")
+            print(f"Acesso na rede local (celular): http://<IP-DO-SEU-PC>:{port}/{DEFAULT_INDEX}")
         print("Pressione Ctrl+C para encerrar.")
         try:
             httpd.serve_forever()
@@ -324,16 +378,19 @@ def serve_local(port: int, host: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Pipeline de áudio neural (edge-tts) e servidor local do Nihongo v3.2")
-    parser.add_argument("--html", default=DEFAULT_HTML, help=f"Arquivo HTML fonte (padrão: {DEFAULT_HTML})")
+    parser = argparse.ArgumentParser(description="Pipeline de áudio neural (edge-tts) e servidor local do Nihongo v5.0")
+    parser.add_argument("--course", default=DEFAULT_COURSE, help=f"JSON do curso (padrão: {DEFAULT_COURSE})")
+    parser.add_argument("--readings", default=DEFAULT_READINGS, help=f"JSON das leituras (padrão: {DEFAULT_READINGS})")
+    parser.add_argument("--manifest", default=DEFAULT_MANIFEST, help=f"JSON do manifesto de áudio (padrão: {DEFAULT_MANIFEST})")
     parser.add_argument("--sw", default=DEFAULT_SW, help=f"Service Worker para bump de cache (padrão: {DEFAULT_SW})")
     parser.add_argument("--audio-dir", default=DEFAULT_AUDIO_DIR, help=f"Pasta dos MP3s (padrão: {DEFAULT_AUDIO_DIR})")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help=f"Voz neural edge-tts (padrão: {DEFAULT_VOICE})")
     parser.add_argument("--rate", default="-5%", help="Velocidade da voz neural (padrão: -5% para clareza didática)")
     parser.add_argument("--concurrency", type=int, default=4, help="Downloads simultâneos (padrão: 4)")
     parser.add_argument("--phases", type=int, nargs="+", help="Filtrar fases específicas (ex.: --phases 1 2 3 4 5)")
-    parser.add_argument("--level", nargs="+", choices=["N5", "N4", "N3", "N2", "N1"], help="Filtrar por nível JLPT (ex.: --level N5 N4 ou --level N3 N2 N1)")
-    parser.add_argument("--dry-run", action="store_true", help="Mostra cobertura e itens faltantes sem gerar arquivos")
+    parser.add_argument("--level", nargs="+", choices=["N5", "N4", "N3", "N2", "N1"], help="Filtrar por nível JLPT")
+    parser.add_argument("--prune", action="store_true", help="Remove chaves órfãs não referenciadas do manifesto")
+    parser.add_argument("--dry-run", action="store_true", help="Mostra cobertura real em disco sem gerar arquivos")
     parser.add_argument("--verify", action="store_true", help="Verifica se os MP3s do manifesto existem no disco")
     parser.add_argument("--serve", action="store_true", help="Inicia servidor HTTP local para testar PWA, SW e MP3s")
     parser.add_argument("--host", default="127.0.0.1", help="Host do servidor local (use 0.0.0.0 para abrir no celular)")
@@ -344,13 +401,30 @@ def main():
         serve_local(args.port, args.host)
         return
 
-    html_path = Path(args.html)
+    course_path = Path(args.course)
+    readings_path = Path(args.readings)
+    manifest_path = Path(args.manifest)
     sw_path = Path(args.sw)
     audio_dir = Path(args.audio_dir)
 
-    html, course, audio_map = load_html_data(html_path)
+    course, readings, audio_map = load_data(course_path, readings_path, manifest_path)
+
+    if args.prune:
+        kept, removed = prune_manifest(course, readings, audio_map, audio_dir)
+        print(f"Limpeza de manifesto: {len(removed)} chave(s) órfã(s) removida(s), {len(kept)} mantida(s).")
+        if removed and not args.dry_run:
+            write_manifest_and_bump_sw(manifest_path, sw_path, kept)
+        audio_map = kept
+        if args.dry_run:
+            return
+
     missing, stats_by_phase, total, covered = collect_missing(
-        course, audio_map, set(args.phases) if args.phases else None, set(args.level) if args.level else None
+        course,
+        readings,
+        audio_map,
+        audio_dir,
+        set(args.phases) if args.phases else None,
+        set(args.level) if args.level else None,
     )
 
     if args.verify:
@@ -361,7 +435,7 @@ def main():
     print_report(missing, stats_by_phase, total, covered)
     if args.dry_run:
         if missing:
-            print("\nAmostra dos primeiros 12 itens a gerar (chave -> texto falado -> arquivo):")
+            print("\nAmostra dos primeiros 12 itens faltando no disco (chave -> texto falado -> arquivo):")
             for key, meta in list(missing.items())[:12]:
                 print(f"  [F{meta['phase']}/{meta['lesson']}] {key} -> {meta['spoken']} ({meta['filename']})")
         return
@@ -376,7 +450,7 @@ def main():
     )
     if ok_map:
         audio_map.update(ok_map)
-        patch_html_and_sw(html_path, sw_path, html, audio_map)
+        write_manifest_and_bump_sw(manifest_path, sw_path, audio_map)
 
     if failed:
         print(f"\nATENÇÃO: {len(failed)} item(ns) falharam (rode o script de novo para tentar apenas eles):")

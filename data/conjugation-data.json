@@ -1,0 +1,706 @@
+[
+  {
+    "id": "cj:kau",
+    "level": "N5",
+    "family": "godan",
+    "dict": "買う",
+    "reading": "かう",
+    "ruby": "{買|か}う",
+    "meaning": "comprar",
+    "hint": "Termina em う → っ + て / わ + ない"
+  },
+  {
+    "id": "cj:au",
+    "level": "N5",
+    "family": "godan",
+    "dict": "会う",
+    "reading": "あう",
+    "ruby": "{会|あ}う",
+    "meaning": "encontrar-se",
+    "hint": "Godan em う"
+  },
+  {
+    "id": "cj:utau",
+    "level": "N5",
+    "family": "godan",
+    "dict": "歌う",
+    "reading": "うたう",
+    "ruby": "{歌|うた}う",
+    "meaning": "cantar",
+    "hint": "Godan em う"
+  },
+  {
+    "id": "cj:matsu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "待つ",
+    "reading": "まつ",
+    "ruby": "{待|ま}つ",
+    "meaning": "esperar",
+    "hint": "Termina em つ → っ + て / た + ない"
+  },
+  {
+    "id": "cj:motsu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "持つ",
+    "reading": "もつ",
+    "ruby": "{持|も}つ",
+    "meaning": "segurar / ter",
+    "hint": "Godan em つ"
+  },
+  {
+    "id": "cj:tatsu",
+    "level": "N4",
+    "family": "godan",
+    "dict": "立つ",
+    "reading": "たつ",
+    "ruby": "{立|た}つ",
+    "meaning": "ficar de pé",
+    "hint": "Godan em つ"
+  },
+  {
+    "id": "cj:toru",
+    "level": "N5",
+    "family": "godan",
+    "dict": "取る",
+    "reading": "とる",
+    "ruby": "{取|と}る",
+    "meaning": "pegar / tirar",
+    "hint": "Godan em る"
+  },
+  {
+    "id": "cj:wakaru",
+    "level": "N5",
+    "family": "godan",
+    "dict": "分かる",
+    "reading": "わかる",
+    "ruby": "{分|わ}かる",
+    "meaning": "entender",
+    "hint": "Godan em る"
+  },
+  {
+    "id": "cj:tsukuru",
+    "level": "N5",
+    "family": "godan",
+    "dict": "作る",
+    "reading": "つくる",
+    "ruby": "{作|つく}る",
+    "meaning": "fazer / fabricar",
+    "hint": "Godan em る"
+  },
+  {
+    "id": "cj:aru",
+    "level": "N5",
+    "family": "godan",
+    "special": "aru",
+    "dict": "ある",
+    "reading": "ある",
+    "ruby": "ある",
+    "meaning": "existir (objetos)",
+    "hint": "Atenção: negativo simples é ない (sem あらない)!"
+  },
+  {
+    "id": "cj:kaeru",
+    "level": "N5",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "帰る",
+    "reading": "かえる",
+    "ruby": "{帰|かえ}る",
+    "meaning": "voltar para casa",
+    "hint": "Armadilha clássica: termina em -eru mas é Godan!"
+  },
+  {
+    "id": "cj:hashiru",
+    "level": "N5",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "走る",
+    "reading": "はしる",
+    "ruby": "{走|はし}る",
+    "meaning": "correr",
+    "hint": "Armadilha: termina em -iru mas é Godan!"
+  },
+  {
+    "id": "cj:hairu",
+    "level": "N5",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "入る",
+    "reading": "はいる",
+    "ruby": "{入|はい}る",
+    "meaning": "entrar",
+    "hint": "Armadilha: termina em -iru mas é Godan!"
+  },
+  {
+    "id": "cj:kiru",
+    "level": "N5",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "切る",
+    "reading": "きる",
+    "ruby": "{切|き}る",
+    "meaning": "cortar",
+    "hint": "Armadilha: diferente de 着る (vestir, Ichidan)!"
+  },
+  {
+    "id": "cj:shiru",
+    "level": "N5",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "知る",
+    "reading": "しる",
+    "ruby": "{知|し}る",
+    "meaning": "saber / conhecer",
+    "hint": "Armadilha: termina em -iru mas é Godan!"
+  },
+  {
+    "id": "cj:shaberu",
+    "level": "N4",
+    "family": "godan",
+    "special": "godan-iru-eru",
+    "dict": "喋る",
+    "reading": "しゃべる",
+    "ruby": "{喋|しゃべ}る",
+    "meaning": "tagarelar / conversar",
+    "hint": "Armadilha: termina em -eru mas é Godan!"
+  },
+  {
+    "id": "cj:yomu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "読む",
+    "reading": "よむ",
+    "ruby": "{読|よ}む",
+    "meaning": "ler",
+    "hint": "Termina em む → んで / んだ"
+  },
+  {
+    "id": "cj:nomu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "飲む",
+    "reading": "のむ",
+    "ruby": "{飲|の}む",
+    "meaning": "beber",
+    "hint": "Godan em む"
+  },
+  {
+    "id": "cj:yasumu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "休む",
+    "reading": "やすむ",
+    "ruby": "{休|やす}む",
+    "meaning": "descansar / faltar",
+    "hint": "Godan em む"
+  },
+  {
+    "id": "cj:asobu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "遊ぶ",
+    "reading": "あそぶ",
+    "ruby": "{遊|あそ}ぶ",
+    "meaning": "brincar / passear",
+    "hint": "Termina em ぶ → んで / んだ"
+  },
+  {
+    "id": "cj:erabu",
+    "level": "N4",
+    "family": "godan",
+    "dict": "選ぶ",
+    "reading": "えらぶ",
+    "ruby": "{選|えら}ぶ",
+    "meaning": "escolher",
+    "hint": "Godan em ぶ"
+  },
+  {
+    "id": "cj:yobu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "呼ぶ",
+    "reading": "よぶ",
+    "ruby": "{呼|よ}ぶ",
+    "meaning": "chamar",
+    "hint": "Godan em ぶ"
+  },
+  {
+    "id": "cj:shinu",
+    "level": "N4",
+    "family": "godan",
+    "dict": "死ぬ",
+    "reading": "しぬ",
+    "ruby": "{死|し}ぬ",
+    "meaning": "morrer",
+    "hint": "Único verbo Godan em ぬ → んで / んだ"
+  },
+  {
+    "id": "cj:kaku",
+    "level": "N5",
+    "family": "godan",
+    "dict": "書く",
+    "reading": "かく",
+    "ruby": "{書|か}く",
+    "meaning": "escrever",
+    "hint": "Termina em く → いて / いた"
+  },
+  {
+    "id": "cj:kiku",
+    "level": "N5",
+    "family": "godan",
+    "dict": "聞く",
+    "reading": "きく",
+    "ruby": "{聞|き}く",
+    "meaning": "ouvir / perguntar",
+    "hint": "Godan em く"
+  },
+  {
+    "id": "cj:iku",
+    "level": "N5",
+    "family": "godan",
+    "special": "iku",
+    "dict": "行く",
+    "reading": "いく",
+    "ruby": "{行|い}く",
+    "meaning": "ir",
+    "hint": "Exceção na forma て/た: 行って / 行った!"
+  },
+  {
+    "id": "cj:aruku",
+    "level": "N5",
+    "family": "godan",
+    "dict": "歩く",
+    "reading": "あるく",
+    "ruby": "{歩|ある}く",
+    "meaning": "caminhar",
+    "hint": "Godan em く"
+  },
+  {
+    "id": "cj:oyogu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "泳ぐ",
+    "reading": "およぐ",
+    "ruby": "{泳|およ}ぐ",
+    "meaning": "nadar",
+    "hint": "Termina em ぐ → いで / いだ"
+  },
+  {
+    "id": "cj:isogu",
+    "level": "N4",
+    "family": "godan",
+    "dict": "急ぐ",
+    "reading": "いそぐ",
+    "ruby": "{急|いそ}ぐ",
+    "meaning": "apressar-se",
+    "hint": "Godan em ぐ"
+  },
+  {
+    "id": "cj:hanasu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "話す",
+    "reading": "はなす",
+    "ruby": "{話|はな}す",
+    "meaning": "falar",
+    "hint": "Termina em す → して / した"
+  },
+  {
+    "id": "cj:kasu",
+    "level": "N5",
+    "family": "godan",
+    "dict": "貸す",
+    "reading": "かす",
+    "ruby": "{貸|か}す",
+    "meaning": "emprestar",
+    "hint": "Godan em す"
+  },
+  {
+    "id": "cj:naosu",
+    "level": "N4",
+    "family": "godan",
+    "dict": "直す",
+    "reading": "なおす",
+    "ruby": "{直|なお}す",
+    "meaning": "consertar / corrigir",
+    "hint": "Godan em す"
+  },
+  {
+    "id": "cj:mayou",
+    "level": "N3",
+    "family": "godan",
+    "dict": "迷う",
+    "reading": "まよう",
+    "ruby": "{迷|まよ}う",
+    "meaning": "perder-se / hesitar",
+    "hint": "Godan em う"
+  },
+  {
+    "id": "cj:mayowazu_omou",
+    "level": "N3",
+    "family": "godan",
+    "dict": "思う",
+    "reading": "おもう",
+    "ruby": "{思|おも}う",
+    "meaning": "pensar / achar",
+    "hint": "Godan em う"
+  },
+  {
+    "id": "cj:tsuzuku",
+    "level": "N3",
+    "family": "godan",
+    "dict": "続く",
+    "reading": "つづく",
+    "ruby": "{続|つづ}く",
+    "meaning": "continuar (intransitivo)",
+    "hint": "Godan em く"
+  },
+  {
+    "id": "cj:taberu",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "食べる",
+    "reading": "たべる",
+    "ruby": "{食|た}べる",
+    "meaning": "comer",
+    "hint": "Ichidan: basta remover る"
+  },
+  {
+    "id": "cj:miru",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "見る",
+    "reading": "みる",
+    "ruby": "{見|み}る",
+    "meaning": "ver / assistir",
+    "hint": "Ichidan em -iru"
+  },
+  {
+    "id": "cj:okiru",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "起きる",
+    "reading": "おきる",
+    "ruby": "{起|お}きる",
+    "meaning": "acordar / levantar",
+    "hint": "Ichidan em -iru"
+  },
+  {
+    "id": "cj:neru",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "寝る",
+    "reading": "ねる",
+    "ruby": "{寝|ね}る",
+    "meaning": "dormir",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:oshieru",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "教える",
+    "reading": "おしえる",
+    "ruby": "{教|おし}える",
+    "meaning": "ensinar / informar",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:oboeru",
+    "level": "N4",
+    "family": "ichidan",
+    "dict": "覚える",
+    "reading": "おぼえる",
+    "ruby": "{覚|おぼ}える",
+    "meaning": "memorizar / lembrar",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:wasureru",
+    "level": "N4",
+    "family": "ichidan",
+    "dict": "忘れる",
+    "reading": "わすれる",
+    "ruby": "{忘|わす}れる",
+    "meaning": "esquecer",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:shiraberu",
+    "level": "N4",
+    "family": "ichidan",
+    "dict": "調べる",
+    "reading": "しらべる",
+    "ruby": "{調|しら}べる",
+    "meaning": "pesquisar / checar",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:akeru",
+    "level": "N5",
+    "family": "ichidan",
+    "dict": "開ける",
+    "reading": "あける",
+    "ruby": "{開|あ}ける",
+    "meaning": "abrir",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:tsuzukeru",
+    "level": "N3",
+    "family": "ichidan",
+    "dict": "続ける",
+    "reading": "つづける",
+    "ruby": "{続|つづ}ける",
+    "meaning": "continuar (transitivo)",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:kimeru",
+    "level": "N3",
+    "family": "ichidan",
+    "dict": "決める",
+    "reading": "きめる",
+    "ruby": "{決|き}める",
+    "meaning": "decidir",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:shinjiru",
+    "level": "N3",
+    "family": "ichidan",
+    "dict": "信じる",
+    "reading": "しんじる",
+    "ruby": "{信|しん}じる",
+    "meaning": "acreditar / confiar",
+    "hint": "Ichidan em -iru"
+  },
+  {
+    "id": "cj:tsutaeru",
+    "level": "N3",
+    "family": "ichidan",
+    "dict": "伝える",
+    "reading": "つたえる",
+    "ruby": "{伝|つた}える",
+    "meaning": "transmitir / avisar",
+    "hint": "Ichidan em -eru"
+  },
+  {
+    "id": "cj:kaeru_change",
+    "level": "N3",
+    "family": "ichidan",
+    "dict": "変える",
+    "reading": "かえる",
+    "ruby": "{変|か}える",
+    "meaning": "mudar / alterar",
+    "hint": "Ichidan (diferente de 帰る voltar = Godan!)"
+  },
+  {
+    "id": "cj:suru",
+    "level": "N5",
+    "family": "irregular",
+    "special": "suru",
+    "dict": "する",
+    "reading": "する",
+    "ruby": "する",
+    "meaning": "fazer",
+    "hint": "Irregular fundamental!"
+  },
+  {
+    "id": "cj:kuru",
+    "level": "N5",
+    "family": "irregular",
+    "special": "kuru",
+    "dict": "来る",
+    "reading": "くる",
+    "ruby": "{来|く}る",
+    "meaning": "vir",
+    "hint": "Irregular: muda leitura き / こ / く!"
+  },
+  {
+    "id": "cj:benkyousuru",
+    "level": "N5",
+    "family": "irregular",
+    "special": "suru",
+    "dict": "勉強する",
+    "reading": "べんきょうする",
+    "ruby": "{勉|べん}{強|きょう}する",
+    "meaning": "estudar",
+    "hint": "Verbo composto com する"
+  },
+  {
+    "id": "cj:annaisuru",
+    "level": "N4",
+    "family": "irregular",
+    "special": "suru",
+    "dict": "案内する",
+    "reading": "あんないする",
+    "ruby": "{案|あん}{内|ない}する",
+    "meaning": "guiar / mostrar",
+    "hint": "Verbo composto com する"
+  },
+  {
+    "id": "cj:renrakusuru",
+    "level": "N3",
+    "family": "irregular",
+    "special": "suru",
+    "dict": "連絡する",
+    "reading": "れんらくする",
+    "ruby": "{連|れん}{絡|らく}する",
+    "meaning": "entrar em contato",
+    "hint": "Verbo composto com する"
+  },
+  {
+    "id": "cj:takai",
+    "level": "N5",
+    "family": "i-adj",
+    "dict": "高い",
+    "reading": "たかい",
+    "ruby": "{高|たか}い",
+    "meaning": "alto / caro",
+    "hint": "Adjetivo い: troca い por くない / かった / くて"
+  },
+  {
+    "id": "cj:yasui",
+    "level": "N5",
+    "family": "i-adj",
+    "dict": "安い",
+    "reading": "やすい",
+    "ruby": "{安|やす}い",
+    "meaning": "barato",
+    "hint": "Adjetivo い"
+  },
+  {
+    "id": "cj:oishii",
+    "level": "N5",
+    "family": "i-adj",
+    "dict": "おいしい",
+    "reading": "おいしい",
+    "ruby": "おいしい",
+    "meaning": "gostoso / delicioso",
+    "hint": "Adjetivo い"
+  },
+  {
+    "id": "cj:samui",
+    "level": "N5",
+    "family": "i-adj",
+    "dict": "寒い",
+    "reading": "さむい",
+    "ruby": "{寒|さむ}い",
+    "meaning": "frio (clima)",
+    "hint": "Adjetivo い"
+  },
+  {
+    "id": "cj:ii",
+    "level": "N5",
+    "family": "i-adj",
+    "special": "ii",
+    "dict": "いい",
+    "reading": "いい",
+    "ruby": "いい",
+    "meaning": "bom",
+    "hint": "Irregular! Usa o radical よ (よくない / よかった / よくて)"
+  },
+  {
+    "id": "cj:muzukashii",
+    "level": "N4",
+    "family": "i-adj",
+    "dict": "難しい",
+    "reading": "むずかしい",
+    "ruby": "{難|むずか}しい",
+    "meaning": "difícil",
+    "hint": "Adjetivo い"
+  },
+  {
+    "id": "cj:atarashii",
+    "level": "N5",
+    "family": "i-adj",
+    "dict": "新しい",
+    "reading": "あたらしい",
+    "ruby": "{新|あたら}しい",
+    "meaning": "novo",
+    "hint": "Adjetivo い"
+  },
+  {
+    "id": "cj:shizuka",
+    "level": "N5",
+    "family": "na-adj",
+    "dict": "静か",
+    "reading": "しずか",
+    "ruby": "{静|しず}か",
+    "meaning": "silencioso / calmo",
+    "hint": "Adjetivo な: usa です / じゃない / だった / で"
+  },
+  {
+    "id": "cj:benri",
+    "level": "N5",
+    "family": "na-adj",
+    "dict": "便利",
+    "reading": "べんり",
+    "ruby": "{便|べん}{利|り}",
+    "meaning": "prático / conveniente",
+    "hint": "Adjetivo な"
+  },
+  {
+    "id": "cj:yuumei",
+    "level": "N5",
+    "family": "na-adj",
+    "dict": "有名",
+    "reading": "ゆうめい",
+    "ruby": "{有|ゆう}{名|めい}",
+    "meaning": "famoso",
+    "hint": "Adjetivo な (cuidado: termina em い mas NÃO é i-adj!)"
+  },
+  {
+    "id": "cj:genki",
+    "level": "N5",
+    "family": "na-adj",
+    "dict": "元気",
+    "reading": "げんき",
+    "ruby": "{元|げん}{気|き}",
+    "meaning": "saudável / animado",
+    "hint": "Adjetivo な"
+  },
+  {
+    "id": "cj:suki",
+    "level": "N5",
+    "family": "na-adj",
+    "dict": "好き",
+    "reading": "すき",
+    "ruby": "{好|す}き",
+    "meaning": "gostar / querido",
+    "hint": "Adjetivo な"
+  },
+  {
+    "id": "cj:shinsetsu",
+    "level": "N4",
+    "family": "na-adj",
+    "dict": "親切",
+    "reading": "しんせつ",
+    "ruby": "{親|しん}{切|せつ}",
+    "meaning": "gentil / atencioso",
+    "hint": "Adjetivo な"
+  },
+  {
+    "id": "cj:hitsuyou",
+    "level": "N3",
+    "family": "na-adj",
+    "dict": "必要",
+    "reading": "ひつよう",
+    "ruby": "{必|ひつ}{要|よう}",
+    "meaning": "necessário",
+    "hint": "Adjetivo な"
+  },
+  {
+    "id": "cj:fukuzatsu",
+    "level": "N3",
+    "family": "na-adj",
+    "dict": "複雑",
+    "reading": "ふくざつ",
+    "ruby": "{複|ふく}{雑|ざつ}",
+    "meaning": "complexo",
+    "hint": "Adjetivo な"
+  }
+]

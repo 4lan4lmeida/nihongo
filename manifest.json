@@ -2,13 +2,13 @@
   "id": "./",
   "name": "Nihongo — Japonês N5 ao N1",
   "short_name": "Nihongo",
-  "description": "Curso de japonês N5 ao N1 (100 lições + 10 leituras graduadas) com Furigana dinâmico SRS, Voz/Shadowing, Mãos Livres, KanjiVG, Dicionário Fuzzy e Analytics offline.",
+  "description": "Curso offline-first de japonês N5 ao N1 (116 lições, 20 leituras graduadas, treinador adaptativo de conjugação, SRS inteligente, Voz/Shadowing, Mãos Livres, KanjiVG e Dicionário Fuzzy).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#191716",
-  "theme_color": "#c1272d",
+  "theme_color": "#b91c22",
   "lang": "pt-BR",
   "icons": [
     {
