@@ -1,5 +1,5 @@
 'use strict';
-const SHELL_CACHE = 'nihongo-shell-v9';
+const SHELL_CACHE = 'nihongo-shell-v10';
 const MEDIA_CACHE = 'nihongo-media-v1';
 
 const APP_SHELL = [
@@ -26,6 +26,7 @@ const APP_SHELL = [
   './js/stroke-eval.js',
   './js/roleplay.js',
   './js/jlpt-mock.js',
+  './js/reference-data.js',
   './js/views/home.js',
   './js/views/lessons.js',
   './js/views/practice.js',

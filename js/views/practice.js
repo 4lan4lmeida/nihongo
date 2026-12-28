@@ -53,6 +53,7 @@ import {
   todayISO,
 } from '../utils.js';
 import { renderJLPTMockTool, stopJLPTMockTimer } from './jlpt-mock.js';
+import { REFERENCE_GUIDES } from '../reference-data.js';
 import { renderRoleplayTool, stopRoleplaySpeech } from './roleplay.js';
 import { initTrace, refreshTraceTheme as refreshTraceOverlayTheme, stopTraceTimers } from './trace.js';
 
@@ -72,7 +73,7 @@ let hfRunning = false;
 let hfGen = 0;
 let readPlaying = false;
 let readPlayGen = 0;
-let dictFilterState = { q: '', level: 'all', kind: 'all' };
+let dictFilterState = { mode: 'search', guideId: 'particles', q: '', level: 'all', kind: 'all' };
 let readFilterState = { level: 'all', id: null };
 
 export function stopAllPracticeMedia() {
@@ -679,18 +680,33 @@ function renderConjugation(ctx, opts = {}) {
   area.appendChild(seg);
 
   const filters = el('div', 'tool-filters');
+  const gLvl = el('div', 'field-group');
+  const lLvl = el('label', 'field-label', 'Nível');
+  lLvl.setAttribute('for', 'conj-level-filter');
   const selLvl = el('select');
-  selLvl.setAttribute('aria-label', 'Filtrar conjugação por nível JLPT');
+  selLvl.id = 'conj-level-filter';
   [['all', 'Todos os níveis'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === level) o.selected = true; selLvl.appendChild(o);
   });
+  gLvl.appendChild(lLvl);
+  gLvl.appendChild(selLvl);
+
+  const gFam = el('div', 'field-group');
+  const lFam = el('label', 'field-label', 'Classe');
+  lFam.setAttribute('for', 'conj-family-filter');
   const selFam = el('select');
-  selFam.setAttribute('aria-label', 'Filtrar por classe gramatical');
+  selFam.id = 'conj-family-filter';
   [['all', 'Todas as classes'], ['godan', 'Godan (Grupo 1)'], ['ichidan', 'Ichidan (Grupo 2)'], ['irregular', 'Irregulares (する/来る)'], ['i-adj', 'Adjetivos い'], ['na-adj', 'Adjetivos な']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === family) o.selected = true; selFam.appendChild(o);
   });
+  gFam.appendChild(lFam);
+  gFam.appendChild(selFam);
+
+  const gForm = el('div', 'field-group');
+  const lForm = el('label', 'field-label', 'Forma');
+  lForm.setAttribute('for', 'conj-form-filter');
   const selForm = el('select');
-  selForm.setAttribute('aria-label', 'Filtrar por forma verbal ou adjetival');
+  selForm.id = 'conj-form-filter';
   const adaptOpt = el('option', null, 'Adaptativo (foca nos seus erros)');
   adaptOpt.value = 'adaptive';
   selForm.appendChild(adaptOpt);
@@ -700,9 +716,12 @@ function renderConjugation(ctx, opts = {}) {
     if (f.id === formFilter) o.selected = true;
     selForm.appendChild(o);
   });
-  filters.appendChild(selLvl);
-  filters.appendChild(selFam);
-  filters.appendChild(selForm);
+  gForm.appendChild(lForm);
+  gForm.appendChild(selForm);
+
+  filters.appendChild(gLvl);
+  filters.appendChild(gFam);
+  filters.appendChild(gForm);
   area.appendChild(filters);
 
   const kpis = el('div', 'conj-kpis num');
@@ -744,6 +763,9 @@ function renderConjugation(ctx, opts = {}) {
     wEl.appendChild(renderRuby(prompt.entry.ruby || prompt.entry.dict, rubyOpts));
     card.appendChild(wEl);
     card.appendChild(el('div', 'muted small', `${prompt.entry.reading} · ${prompt.entry.meaning}`));
+    if (prompt.entry.hint) {
+      card.appendChild(el('p', 'small muted conj-hint-line', prompt.entry.hint));
+    }
     const ar = el('div', 'row center');
     ar.appendChild(makeAudioBtn(prompt.entry.dict, 'Ouvir forma base', false));
     card.appendChild(ar);
@@ -889,6 +911,47 @@ function renderConjugation(ctx, opts = {}) {
   selForm.addEventListener('change', () => { formFilter = selForm.value; nextPrompt(); });
 
   nextPrompt();
+
+  const refDetails = el('details', 'conj-ref-details');
+  const refSummary = el('summary');
+  refSummary.appendChild(el('span', null, 'Tabela rápida de conjugação (G1/G2/G3 e Adj. い/な)'));
+  refSummary.appendChild(el('span', 'phase-chev', '▾'));
+  refDetails.appendChild(refSummary);
+
+  const tableWrap = el('div', 'conj-table-wrap');
+  const table = el('table', 'conj-table');
+  const thead = el('thead');
+  const hRow = el('tr');
+  ['Forma', 'Godan (G1)', 'Ichidan (G2)', 'する / 来る (G3)', 'Adj. い (いい→よ-)', 'Adj. な'].forEach((h) => {
+    hRow.appendChild(el('th', null, h));
+  });
+  thead.appendChild(hRow);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  [
+    ['〜ます (polido)', '-i + ます', 'tira る + ます', 'します / 来ます (きます)', '〜いです', '〜です'],
+    ['〜て / 〜た', 'う/つ/る→って・む/ぶ/ぬ→んで・く→いて (行く→行って)・ぐ→いで・す→して', 'tira る + て / た', 'して・した / 来て・来た', 'くて / かった', 'で / だった・でした'],
+    ['〜ない (neg.)', '-a + ない (う→わ)', 'tira る + ない', 'しない / 来ない (こない)', 'くない / くなかった', 'じゃない / じゃなかった'],
+    ['Potencial', '-e + る', '+ られる / れる', 'できる / 来られる', '—', '—'],
+    ['Volitiva', '-o + う', '+ よう', 'しよう / 来よう', '—', '—'],
+    ['Passiva', '-a + れる', '+ られる', 'される / 来られる', '—', '—'],
+    ['Causativa', '-a + せる', '+ させる', 'させる / 来させる', '—', '—'],
+    ['Causativa-passiva', '-a + せられる / される (す→させられる)', '+ させられる', 'させられる / 来させられる', '—', '—'],
+    ['Condicional', '〜ば: -e + ば / 〜たら: た + ら', '+ れば / たら', 'すれば・したら / 来れば・来たら', 'ければ / かったら', 'なら / だったら'],
+  ].forEach((cols) => {
+    const tr = el('tr');
+    cols.forEach((txt, idx) => {
+      const td = el('td', idx === 0 ? null : 'jp', txt);
+      if (idx === 0) td.style.fontWeight = '700';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  tableWrap.appendChild(table);
+  refDetails.appendChild(tableWrap);
+  area.appendChild(refDetails);
 }
 
 /* =========================================================================
@@ -1452,16 +1515,36 @@ function renderReadTool(ctx, initialId = null) {
   const state = getState();
   area.textContent = '';
 
+  if (initialId && readFilterState.level !== 'all') {
+    const targetDoc = ctx.readings.find((r) => r.id === initialId);
+    if (targetDoc && targetDoc.level !== readFilterState.level) {
+      readFilterState.level = 'all';
+    }
+  }
+
+  const fRow = el('div', 'tool-filters');
+  const gLvl = el('div', 'field-group');
+  const lLvl = el('label', 'field-label', 'Nível');
+  lLvl.setAttribute('for', 'read-level-filter');
   const selLvl = el('select');
-  selLvl.setAttribute('aria-label', 'Filtrar leituras por nível JLPT');
+  selLvl.id = 'read-level-filter';
   [['all', 'Todos (20)'], ['N5', 'N5 (4)'], ['N4', 'N4 (4)'], ['N3', 'N3 (4)'], ['N2', 'N2 (4)'], ['N1', 'N1 (4)']].forEach(([v, l]) => {
     const o = el('option', null, l); o.value = v; if (v === readFilterState.level) o.selected = true; selLvl.appendChild(o);
   });
+  gLvl.appendChild(lLvl);
+  gLvl.appendChild(selLvl);
+
+  const gDoc = el('div', 'field-group');
+  gDoc.style.flex = '1.6 1 220px';
+  const lDoc = el('label', 'field-label', 'Texto');
+  lDoc.setAttribute('for', 'read-doc-filter');
   const selDoc = el('select');
-  selDoc.setAttribute('aria-label', 'Escolher texto de leitura graduada');
-  const fRow = el('div', 'tool-filters');
-  fRow.appendChild(selLvl);
-  fRow.appendChild(selDoc);
+  selDoc.id = 'read-doc-filter';
+  gDoc.appendChild(lDoc);
+  gDoc.appendChild(selDoc);
+
+  fRow.appendChild(gLvl);
+  fRow.appendChild(gDoc);
   area.appendChild(fRow);
 
   const body = el('div');
@@ -1608,13 +1691,17 @@ function renderReadTool(ctx, initialId = null) {
       const fb = el('div');
       fb.setAttribute('aria-live', 'polite');
       const btns = [];
-      qObj.options.forEach((opt, oi) => {
+      const correctOptText = qObj.options[qObj.answer];
+      const shuffledOpts = shuffle(qObj.options.slice());
+      shuffledOpts.forEach((opt) => {
         const b = el('button', 'small', opt);
         b.type = 'button';
         b.addEventListener('click', () => {
-          const ok = oi === qObj.answer;
+          const ok = opt === correctOptText;
           b.classList.add(ok ? 'correct' : 'wrong');
-          if (!ok && btns[qObj.answer]) btns[qObj.answer].classList.add('correct');
+          if (!ok) {
+            btns.forEach((bx) => { if (bx.textContent === correctOptText) bx.classList.add('correct'); });
+          }
           btns.forEach((bx) => { bx.disabled = true; });
           const qKey = `${doc.id}:${qi}`;
           if (!state.readingQuizDone[qKey]) {
@@ -1684,133 +1771,237 @@ function renderDictTool(ctx, preserveFilters = false) {
   const area = $('dict-area');
   const state = getState();
   if (!preserveFilters) {
-    dictFilterState = { q: '', level: 'all', kind: 'all' };
+    dictFilterState = { mode: 'search', guideId: 'particles', q: '', level: 'all', kind: 'all' };
   }
   area.textContent = '';
 
-  const fRow = el('div', 'tool-filters');
-  const gQ = el('div', 'field-group');
-  gQ.style.flex = '1.5 1 220px';
-  const lQ = el('label', 'field-label', 'Buscar termo');
-  lQ.setAttribute('for', 'dict-search-input');
-  const inp = el('input');
-  inp.id = 'dict-search-input';
-  inp.type = 'search';
-  inp.setAttribute('enterkeyhint', 'search');
-  inp.setAttribute('autocomplete', 'off');
-  inp.setAttribute('autocapitalize', 'none');
-  inp.value = dictFilterState.q;
-  inp.placeholder = 'Ex.: tabemasu, ko-hi-, obrigado, 山';
-  gQ.appendChild(lQ);
-  gQ.appendChild(inp);
+  const seg = el('div', 'segmented');
+  seg.setAttribute('role', 'group');
+  seg.setAttribute('aria-label', 'Alternar entre busca no dicionário e guias de referência');
+  const bSearch = el('button', dictFilterState.mode !== 'guides' ? 'active' : '', 'Busca Global');
+  bSearch.type = 'button';
+  bSearch.setAttribute('aria-pressed', String(dictFilterState.mode !== 'guides'));
+  const bGuides = el('button', dictFilterState.mode === 'guides' ? 'active' : '', 'Guias de Referência');
+  bGuides.type = 'button';
+  bGuides.setAttribute('aria-pressed', String(dictFilterState.mode === 'guides'));
+  seg.appendChild(bSearch);
+  seg.appendChild(bGuides);
+  area.appendChild(seg);
 
-  const gLvl = el('div', 'field-group');
-  const lLvl = el('label', 'field-label', 'Nível');
-  lLvl.setAttribute('for', 'dict-level-filter');
-  const selLvl = el('select');
-  selLvl.id = 'dict-level-filter';
-  [['all', 'Todos os níveis'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']].forEach(([v, l]) => {
-    const o = el('option', null, l); o.value = v; if (v === dictFilterState.level) o.selected = true; selLvl.appendChild(o);
-  });
-  gLvl.appendChild(lLvl);
-  gLvl.appendChild(selLvl);
+  const pane = el('div');
+  area.appendChild(pane);
 
-  const gKind = el('div', 'field-group');
-  const lKind = el('label', 'field-label', 'Tipo');
-  lKind.setAttribute('for', 'dict-kind-filter');
-  const selKind = el('select');
-  selKind.id = 'dict-kind-filter';
-  [['all', 'Todos os tipos'], ['vocab', 'Vocabulário'], ['kanji', 'Kanji'], ['grammar', 'Gramática'], ['kana', 'Kana']].forEach(([v, l]) => {
-    const o = el('option', null, l); o.value = v; if (v === dictFilterState.kind) o.selected = true; selKind.appendChild(o);
-  });
-  gKind.appendChild(lKind);
-  gKind.appendChild(selKind);
-
-  fRow.appendChild(gQ);
-  fRow.appendChild(gLvl);
-  fRow.appendChild(gKind);
-  area.appendChild(fRow);
-
-  const countLbl = el('p', 'small muted');
-  const list = el('div', 'dict-list');
-  area.appendChild(countLbl);
-  area.appendChild(list);
-
-  // Pre-indexed lesson map (eliminates O(N*L) LESSONS.find inside keystroke loop!)
-  const lessonById = new Map(ctx.course.lessons.map((l) => [l.id, l]));
-  const entries = Object.values(ctx.itemIndex).filter((it) => it && it.id && it.text);
-
-  const runSearch = () => {
-    dictFilterState.q = inp.value;
-    dictFilterState.level = selLvl.value;
-    dictFilterState.kind = selKind.value;
-
-    const rawQ = inp.value.trim().toLowerCase();
-    const kanaQ = rawQ ? kataToHira(convertRomaji(rawQ, 'hiragana', true)) : '';
-    const masteredWords = getMasteredWordsSet(state, ctx.itemIndex);
-    const fMode = state.furiganaMode || 'on';
-
-    const matches = entries.filter((it) => {
-      if (dictFilterState.level !== 'all' && it.level !== dictFilterState.level) return false;
-      if (dictFilterState.kind !== 'all' && it.kind !== dictFilterState.kind) return false;
-      if (!rawQ) return true;
-      const plain = toPlain(it.text).toLowerCase();
-      const read = kataToHira(toReading(it.reading || it.text)).toLowerCase();
-      const mean = String(it.meaning || it.sound || '').toLowerCase();
-      return plain.includes(rawQ) || read.includes(rawQ) || read.includes(kanaQ) || plain.includes(kanaQ) || mean.includes(rawQ);
-    });
-
-    countLbl.textContent = `${matches.length} resultado(s)${matches.length > 60 ? ' (exibindo os primeiros 60)' : ''}.`;
-    list.textContent = '';
-
-    if (!matches.length) {
-      const empty = el('div', 'empty-state');
-      empty.appendChild(el('p', 'muted small', 'Nenhum termo encontrado para esta busca e filtros.'));
-      const bClear = el('button', 'secondary', 'Limpar busca e filtros');
-      bClear.type = 'button';
-      bClear.addEventListener('click', () => {
-        inp.value = '';
-        selLvl.value = 'all';
-        selKind.value = 'all';
-        runSearch();
-        inp.focus();
-      });
-      empty.appendChild(bClear);
-      list.appendChild(empty);
-      return;
-    }
-
-    matches.slice(0, 60).forEach((it) => {
-      const row = el('div', 'dict-row');
-      const left = el('div');
-      const jp = el('strong', 'jp');
-      jp.setAttribute('lang', 'ja');
-      jp.appendChild(renderRuby(it.text, { mode: fMode, masteredWords }));
-      left.appendChild(jp);
-      if (it.reading && it.kind !== 'kana') left.appendChild(el('span', 'small muted', ` · ${it.reading}`));
-      left.appendChild(el('div', 'small', it.meaning || it.sound || ''));
-      row.appendChild(left);
-
-      const right = el('div', 'row');
-      right.style.margin = '0';
-      if (it.level) right.appendChild(el('span', 'badge info', it.level));
-      if (state.srs[it.id]) right.appendChild(el('span', 'badge ok', 'SRS'));
-      right.appendChild(makeAudioBtn(it, 'Ouvir', false));
-      const lic = lessonById.get(it.lessonId);
-      if (lic) {
-        const bJump = el('button', 'secondary', 'Lição');
-        bJump.type = 'button';
-        bJump.style.minHeight = '36px';
-        bJump.addEventListener('click', () => ctx.dispatchAction({ actionType: 'lesson', payload: { id: lic.id } }));
-        right.appendChild(bJump);
-      }
-      row.appendChild(right);
-      list.appendChild(row);
-    });
+  const setMode = (nextMode) => {
+    if (dictFilterState.mode === nextMode) return;
+    dictFilterState.mode = nextMode;
+    bSearch.classList.toggle('active', nextMode === 'search');
+    bSearch.setAttribute('aria-pressed', String(nextMode === 'search'));
+    bGuides.classList.toggle('active', nextMode === 'guides');
+    bGuides.setAttribute('aria-pressed', String(nextMode === 'guides'));
+    paintPane();
   };
 
-  inp.addEventListener('input', debounce(runSearch, 150));
-  selLvl.addEventListener('change', runSearch);
-  selKind.addEventListener('change', runSearch);
-  runSearch();
+  bSearch.addEventListener('click', () => setMode('search'));
+  bGuides.addEventListener('click', () => setMode('guides'));
+
+  const paintGuides = () => {
+    pane.textContent = '';
+    const fRow = el('div', 'tool-filters');
+    const gSel = el('div', 'field-group');
+    gSel.style.flex = '1 1 260px';
+    const lSel = el('label', 'field-label', 'Tema do guia');
+    lSel.setAttribute('for', 'ref-guide-select');
+    const sel = el('select');
+    sel.id = 'ref-guide-select';
+    REFERENCE_GUIDES.forEach((g) => {
+      const o = el('option', null, g.title);
+      o.value = g.id;
+      if (g.id === dictFilterState.guideId) o.selected = true;
+      sel.appendChild(o);
+    });
+    gSel.appendChild(lSel);
+    gSel.appendChild(sel);
+    fRow.appendChild(gSel);
+    pane.appendChild(fRow);
+
+    const content = el('div');
+    pane.appendChild(content);
+
+    const drawGuide = (gid) => {
+      const guide = REFERENCE_GUIDES.find((g) => g.id === gid) || REFERENCE_GUIDES[0];
+      if (!guide) return;
+      dictFilterState.guideId = guide.id;
+      content.textContent = '';
+
+      const masteredWords = getMasteredWordsSet(state, ctx.itemIndex);
+      const fMode = state.furiganaMode || 'on';
+
+      content.appendChild(el('p', 'muted small ref-guide-intro', guide.intro));
+      const list = el('div', 'ref-guide-list');
+      guide.entries.forEach((entry) => {
+        const card = el('article', 'ref-entry');
+        const head = el('div', 'ref-entry-head');
+        head.appendChild(el('strong', null, entry.label));
+        head.appendChild(makeAudioBtn(toPlain(entry.jp), 'Ouvir', false));
+        card.appendChild(head);
+
+        card.appendChild(el('p', 'small', entry.rule));
+
+        const jpEl = el('div', 'ref-entry-jp jp');
+        jpEl.setAttribute('lang', 'ja');
+        jpEl.appendChild(renderRuby(entry.jp, { mode: fMode, masteredWords }));
+        card.appendChild(jpEl);
+
+        if (entry.pt) {
+          card.appendChild(el('div', 'small muted', entry.pt));
+        }
+        if (entry.tip) {
+          const tipEl = el('p', 'ref-entry-tip small');
+          tipEl.appendChild(renderRuby(entry.tip, { mode: fMode, masteredWords }));
+          card.appendChild(tipEl);
+        }
+        list.appendChild(card);
+      });
+      content.appendChild(list);
+    };
+
+    sel.addEventListener('change', () => drawGuide(sel.value));
+    drawGuide(dictFilterState.guideId);
+  };
+
+  const paintSearch = () => {
+    pane.textContent = '';
+    const fRow = el('div', 'tool-filters');
+    const gQ = el('div', 'field-group');
+    gQ.style.flex = '1.5 1 220px';
+    const lQ = el('label', 'field-label', 'Buscar termo');
+    lQ.setAttribute('for', 'dict-search-input');
+    const inp = el('input');
+    inp.id = 'dict-search-input';
+    inp.type = 'search';
+    inp.setAttribute('enterkeyhint', 'search');
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('autocapitalize', 'none');
+    inp.value = dictFilterState.q;
+    inp.placeholder = 'Ex.: tabemasu, ko-hi-, obrigado, 山';
+    gQ.appendChild(lQ);
+    gQ.appendChild(inp);
+
+    const gLvl = el('div', 'field-group');
+    const lLvl = el('label', 'field-label', 'Nível');
+    lLvl.setAttribute('for', 'dict-level-filter');
+    const selLvl = el('select');
+    selLvl.id = 'dict-level-filter';
+    [['all', 'Todos os níveis'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']].forEach(([v, l]) => {
+      const o = el('option', null, l); o.value = v; if (v === dictFilterState.level) o.selected = true; selLvl.appendChild(o);
+    });
+    gLvl.appendChild(lLvl);
+    gLvl.appendChild(selLvl);
+
+    const gKind = el('div', 'field-group');
+    const lKind = el('label', 'field-label', 'Tipo');
+    lKind.setAttribute('for', 'dict-kind-filter');
+    const selKind = el('select');
+    selKind.id = 'dict-kind-filter';
+    [['all', 'Todos os tipos'], ['vocab', 'Vocabulário'], ['kanji', 'Kanji'], ['grammar', 'Gramática'], ['kana', 'Kana']].forEach(([v, l]) => {
+      const o = el('option', null, l); o.value = v; if (v === dictFilterState.kind) o.selected = true; selKind.appendChild(o);
+    });
+    gKind.appendChild(lKind);
+    gKind.appendChild(selKind);
+
+    fRow.appendChild(gQ);
+    fRow.appendChild(gLvl);
+    fRow.appendChild(gKind);
+    pane.appendChild(fRow);
+
+    const countLbl = el('p', 'small muted');
+    const list = el('div', 'dict-list');
+    pane.appendChild(countLbl);
+    pane.appendChild(list);
+
+    // Pre-indexed lesson map (eliminates O(N*L) LESSONS.find inside keystroke loop!)
+    const lessonById = new Map(ctx.course.lessons.map((l) => [l.id, l]));
+    const entries = Object.values(ctx.itemIndex).filter((it) => it && it.id && it.text);
+
+    const runSearch = () => {
+      dictFilterState.q = inp.value;
+      dictFilterState.level = selLvl.value;
+      dictFilterState.kind = selKind.value;
+
+      const rawQ = inp.value.trim().toLowerCase();
+      const kanaQ = rawQ ? kataToHira(convertRomaji(rawQ, 'hiragana', true)) : '';
+      const masteredWords = getMasteredWordsSet(state, ctx.itemIndex);
+      const fMode = state.furiganaMode || 'on';
+
+      const matches = entries.filter((it) => {
+        if (dictFilterState.level !== 'all' && it.level !== dictFilterState.level) return false;
+        if (dictFilterState.kind !== 'all' && it.kind !== dictFilterState.kind) return false;
+        if (!rawQ) return true;
+        const plain = toPlain(it.text).toLowerCase();
+        const read = kataToHira(toReading(it.reading || it.text)).toLowerCase();
+        const mean = String(it.meaning || it.sound || '').toLowerCase();
+        return plain.includes(rawQ) || read.includes(rawQ) || read.includes(kanaQ) || plain.includes(kanaQ) || mean.includes(rawQ);
+      });
+
+      countLbl.textContent = `${matches.length} resultado(s)${matches.length > 60 ? ' (exibindo os primeiros 60)' : ''}.`;
+      list.textContent = '';
+
+      if (!matches.length) {
+        const empty = el('div', 'empty-state');
+        empty.appendChild(el('p', 'muted small', 'Nenhum termo encontrado para esta busca e filtros.'));
+        const bClear = el('button', 'secondary', 'Limpar busca e filtros');
+        bClear.type = 'button';
+        bClear.addEventListener('click', () => {
+          inp.value = '';
+          selLvl.value = 'all';
+          selKind.value = 'all';
+          runSearch();
+          inp.focus();
+        });
+        empty.appendChild(bClear);
+        list.appendChild(empty);
+        return;
+      }
+
+      matches.slice(0, 60).forEach((it) => {
+        const row = el('div', 'dict-row');
+        const left = el('div');
+        const jp = el('strong', 'jp');
+        jp.setAttribute('lang', 'ja');
+        jp.appendChild(renderRuby(it.text, { mode: fMode, masteredWords }));
+        left.appendChild(jp);
+        if (it.reading && it.kind !== 'kana') left.appendChild(el('span', 'small muted', ` · ${it.reading}`));
+        left.appendChild(el('div', 'small', it.meaning || it.sound || ''));
+        row.appendChild(left);
+
+        const right = el('div', 'row');
+        right.style.margin = '0';
+        if (it.level) right.appendChild(el('span', 'badge info', it.level));
+        if (state.srs[it.id]) right.appendChild(el('span', 'badge ok', 'SRS'));
+        right.appendChild(makeAudioBtn(it, 'Ouvir', false));
+        const lic = lessonById.get(it.lessonId);
+        if (lic) {
+          const bJump = el('button', 'secondary', 'Lição');
+          bJump.type = 'button';
+          bJump.style.minHeight = '36px';
+          bJump.addEventListener('click', () => ctx.dispatchAction({ actionType: 'lesson', payload: { id: lic.id } }));
+          right.appendChild(bJump);
+        }
+        row.appendChild(right);
+        list.appendChild(row);
+      });
+    };
+
+    inp.addEventListener('input', debounce(runSearch, 150));
+    selLvl.addEventListener('change', runSearch);
+    selKind.addEventListener('change', runSearch);
+    runSearch();
+  };
+
+  const paintPane = () => {
+    if (dictFilterState.mode === 'guides') paintGuides();
+    else paintSearch();
+  };
+
+  paintPane();
 }

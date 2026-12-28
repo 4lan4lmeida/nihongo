@@ -205,7 +205,7 @@
     "topic": "Transporte · Estação",
     "sentences": [
       {
-        "pt": "Com licença, este trem vai para Asakusa?",
+        "pt": "Com licença, quero ir para Asakusa.",
         "tokens": [
           [
             "すみません",
@@ -220,46 +220,28 @@
             ""
           ],
           [
-            "この",
-            "この",
-            "este",
-            "pronome"
-          ],
-          [
-            "電車",
-            "でんしゃ",
-            "trem",
-            "substantivo"
-          ],
-          [
-            "は",
-            "は",
-            "partícula de tema",
-            "partícula"
-          ],
-          [
             "浅草",
             "あさくさ",
             "Asakusa (bairro de Tóquio)",
-            "lugar"
+            "substantivo"
           ],
           [
-            "に",
-            "に",
-            "para (destino)",
+            "へ",
+            "へ",
+            "para / direção (lê-se e)",
             "partícula"
           ],
           [
-            "行きます",
-            "いきます",
-            "ir",
+            "行きたい",
+            "いきたい",
+            "quero ir",
             "verbo"
           ],
           [
-            "か",
-            "か",
-            "pergunta",
-            "partícula"
+            "です",
+            "です",
+            "é (polido)",
+            "gramática"
           ],
           [
             "。",
@@ -270,13 +252,37 @@
         ]
       },
       {
-        "pt": "Não, faça baldeação na próxima estação. A saída norte fica à direita.",
+        "pt": "Na Estação de Tóquio, pegue a linha Yamanote até Kanda.",
         "tokens": [
           [
-            "いいえ",
-            "いいえ",
-            "não",
-            "expressão"
+            "東京駅",
+            "とうきょうえき",
+            "Estação de Tóquio",
+            "substantivo"
+          ],
+          [
+            "で",
+            "で",
+            "em / local",
+            "partícula"
+          ],
+          [
+            "山手線",
+            "やまのてせん",
+            "linha Yamanote",
+            "substantivo"
+          ],
+          [
+            "に",
+            "に",
+            "em (embarcar)",
+            "partícula"
+          ],
+          [
+            "乗って",
+            "のって",
+            "pegando / embarcando",
+            "verbo"
           ],
           [
             "、",
@@ -285,39 +291,103 @@
             ""
           ],
           [
-            "次",
-            "つぎ",
-            "próximo",
+            "神田",
+            "かんだ",
+            "Kanda (estação)",
             "substantivo"
           ],
           [
-            "の",
-            "の",
-            "de (posse/ligação)",
+            "まで",
+            "まで",
+            "até",
             "partícula"
           ],
           [
-            "駅",
-            "えき",
-            "estação",
+            "行ってください",
+            "いってください",
+            "vá, por favor",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Em Kanda, faça baldeação para a linha Ginza.",
+        "tokens": [
+          [
+            "神田",
+            "かんだ",
+            "Kanda (estação)",
             "substantivo"
           ],
           [
             "で",
             "で",
-            "em (local da ação)",
+            "em / local",
+            "partícula"
+          ],
+          [
+            "銀座線",
+            "ぎんざせん",
+            "linha Ginza",
+            "substantivo"
+          ],
+          [
+            "に",
+            "に",
+            "para (trocar de linha)",
             "partícula"
           ],
           [
             "乗り換え",
             "のりかえ",
-            "baldeação / transferência",
+            "fazer baldeação",
+            "verbo"
+          ],
+          [
+            "ます",
+            "ます",
+            "terminação polida",
+            "gramática"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Desça em Asakusa. Muito obrigado!",
+        "tokens": [
+          [
+            "浅草",
+            "あさくさ",
+            "Asakusa",
             "substantivo"
           ],
           [
-            "です",
-            "です",
-            "é",
+            "で",
+            "で",
+            "em / local",
+            "partícula"
+          ],
+          [
+            "降り",
+            "おり",
+            "descer",
+            "verbo"
+          ],
+          [
+            "ます",
+            "ます",
+            "terminação polida",
             "gramática"
           ],
           [
@@ -327,28 +397,16 @@
             ""
           ],
           [
-            "北口",
-            "きたぐち",
-            "saída norte",
-            "substantivo"
+            "どうも",
+            "どうも",
+            "muito / obrigado",
+            "expressão"
           ],
           [
-            "は",
-            "は",
-            "tema",
-            "partícula"
-          ],
-          [
-            "右",
-            "みぎ",
-            "direita",
-            "substantivo"
-          ],
-          [
-            "です",
-            "です",
-            "é",
-            "gramática"
+            "ありがとう",
+            "ありがとう",
+            "obrigado",
+            "expressão"
           ],
           [
             "。",
@@ -763,6 +821,148 @@
             "渡します",
             "わたします",
             "entregar",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Quando entro, o chapeiro pergunta qual o ponto do macarrão.",
+        "tokens": [
+          [
+            "入る",
+            "はいる",
+            "entrar",
+            "verbo"
+          ],
+          [
+            "と",
+            "と",
+            "quando / assim que",
+            "partícula"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "店員",
+            "てんいん",
+            "atendente",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "麺",
+            "めん",
+            "macarrão",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de (posse/ligação)",
+            "partícula"
+          ],
+          [
+            "硬さ",
+            "かたさ",
+            "firmeza / ponto",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "聞きます",
+            "ききます",
+            "perguntar",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "O caldo é encorpado, mas suave o bastante para beber tudo.",
+        "tokens": [
+          [
+            "スープ",
+            "すーぷ",
+            "caldo / sopa",
+            "substantivo"
+          ],
+          [
+            "は",
+            "は",
+            "partícula de tópico",
+            "partícula"
+          ],
+          [
+            "こってり",
+            "こってり",
+            "encorpado / sabor forte",
+            "onomatopeia"
+          ],
+          [
+            "です",
+            "です",
+            "é (polido)",
+            "gramática"
+          ],
+          [
+            "が",
+            "が",
+            "mas / porém",
+            "partícula"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "とても",
+            "とても",
+            "muito",
+            "advérbio"
+          ],
+          [
+            "おいしくて",
+            "おいしくて",
+            "gostoso e...",
+            "adjetivo-い"
+          ],
+          [
+            "全部",
+            "ぜんぶ",
+            "tudo",
+            "advérbio"
+          ],
+          [
+            "飲みました",
+            "のみました",
+            "bebi / tomei",
             "verbo"
           ],
           [
@@ -1217,6 +1417,148 @@
             ""
           ]
         ]
+      },
+      {
+        "pt": "Segundo o aviso da estação, parece que o próximo trem sai em vinte minutos.",
+        "tokens": [
+          [
+            "駅",
+            "えき",
+            "estação",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "案内",
+            "あんない",
+            "aviso / orientação",
+            "substantivo"
+          ],
+          [
+            "によると",
+            "によると",
+            "segundo / de acordo com",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "次",
+            "つぎ",
+            "próximo",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "電車",
+            "でんしゃ",
+            "trem",
+            "substantivo"
+          ],
+          [
+            "は",
+            "は",
+            "partícula de tópico",
+            "partícula"
+          ],
+          [
+            "二十分後",
+            "にじゅっぷんご",
+            "daqui a 20 minutos",
+            "substantivo"
+          ],
+          [
+            "に",
+            "に",
+            "em (tempo)",
+            "partícula"
+          ],
+          [
+            "出る",
+            "でる",
+            "partir / sair",
+            "verbo"
+          ],
+          [
+            "そうです",
+            "そうです",
+            "ouvi dizer que / consta que",
+            "gramática"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Cheguei em cima da hora, mas embarquei tranquilo.",
+        "tokens": [
+          [
+            "ぎりぎり",
+            "ぎりぎり",
+            "em cima da hora / por um triz",
+            "onomatopeia"
+          ],
+          [
+            "でした",
+            "でした",
+            "foi / estava (polido)",
+            "gramática"
+          ],
+          [
+            "が",
+            "が",
+            "mas",
+            "partícula"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "無事",
+            "ぶじ",
+            "em segurança / sem problemas",
+            "adjetivo-な"
+          ],
+          [
+            "に",
+            "に",
+            "de forma (advérbio)",
+            "partícula"
+          ],
+          [
+            "乗れました",
+            "のれました",
+            "consegui embarcar (potencial)",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
       }
     ],
     "questions": [
@@ -1354,6 +1696,154 @@
             "ごれんらくいたします",
             "entrarei em contato (humilde)",
             "keigo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Caso a data proposta não seja conveniente, por favor informe sua disponibilidade.",
+        "tokens": [
+          [
+            "ご提案",
+            "ごていあん",
+            "proposta (respeitoso)",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "日程",
+            "にってい",
+            "cronograma / data",
+            "substantivo"
+          ],
+          [
+            "で",
+            "で",
+            "com / em",
+            "partícula"
+          ],
+          [
+            "ご都合",
+            "ごつごう",
+            "conveniência / disponibilidade",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "つかない",
+            "つかない",
+            "não ser possível / não bater",
+            "verbo"
+          ],
+          [
+            "場合",
+            "ばあい",
+            "caso",
+            "substantivo"
+          ],
+          [
+            "は",
+            "は",
+            "partícula de tópico",
+            "partícula"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "お知らせ",
+            "おしらせ",
+            "aviso / informar (humilde)",
+            "substantivo"
+          ],
+          [
+            "ください",
+            "ください",
+            "por favor",
+            "expressão"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Sinto muito pelo transtorno e agradeço sua compreensão.",
+        "tokens": [
+          [
+            "お手数",
+            "おてすう",
+            "trabalho / transtorno",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "おかけ",
+            "おかけ",
+            "causar (humilde)",
+            "verbo"
+          ],
+          [
+            "して",
+            "して",
+            "fazendo",
+            "verbo"
+          ],
+          [
+            "申し訳ありません",
+            "もうしわけありません",
+            "sinto muito (formal)",
+            "expressão"
+          ],
+          [
+            "が",
+            "が",
+            "mas / e (suavizador)",
+            "partícula"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "よろしく",
+            "よろしく",
+            "conto com sua compreensão",
+            "expressão"
+          ],
+          [
+            "お願いいたします",
+            "おねがいいたします",
+            "por favor (humilde formal)",
+            "expressão"
           ],
           [
             "。",
@@ -1510,6 +2000,166 @@
             "つつある",
             "つつある",
             "estar em processo gradual",
+            "gramática"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "À medida que o trabalho remoto se difunde, cresce quem escolhe morar no interior.",
+        "tokens": [
+          [
+            "リモートワーク",
+            "りもーとわーく",
+            "trabalho remoto",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "広まる",
+            "ひろまる",
+            "espalhar-se / difundir-se",
+            "verbo"
+          ],
+          [
+            "につれて",
+            "につれて",
+            "à medida que",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "地方",
+            "ちほう",
+            "interior / regiões fora da capital",
+            "substantivo"
+          ],
+          [
+            "に",
+            "に",
+            "em (local de moradia)",
+            "partícula"
+          ],
+          [
+            "住む",
+            "すむ",
+            "morar",
+            "verbo"
+          ],
+          [
+            "人",
+            "ひと",
+            "pessoa",
+            "substantivo"
+          ],
+          [
+            "も",
+            "も",
+            "também",
+            "partícula"
+          ],
+          [
+            "増えています",
+            "ふえています",
+            "está aumentando",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Torna-se essencial ajustar o ambiente conforme a necessidade de cada equipe.",
+        "tokens": [
+          [
+            "チーム",
+            "ちーむ",
+            "equipe",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "ニーズ",
+            "にーず",
+            "necessidades",
+            "substantivo"
+          ],
+          [
+            "に応じて",
+            "におうじて",
+            "conforme / de acordo com",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "環境",
+            "かんきょう",
+            "ambiente",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "整える",
+            "ととのえる",
+            "organizar / preparar",
+            "verbo"
+          ],
+          [
+            "こと",
+            "こと",
+            "o ato de",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "重要",
+            "じゅうよう",
+            "importante / essencial",
+            "adjetivo-な"
+          ],
+          [
+            "です",
+            "です",
+            "é (polido)",
             "gramática"
           ],
           [
@@ -1685,6 +2335,172 @@
             "対応した",
             "たいおうした",
             "lidou / reagiu",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Foi justamente o espírito de ichigo ichie — cada encontro ser único e irrepetível — que guiou a equipe.",
+        "tokens": [
+          [
+            "一期一会",
+            "いちごいちえ",
+            "cada encontro é único e irrepetível",
+            "yojijukugo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "精神",
+            "せいしん",
+            "espírito / postura",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "大切",
+            "たいせつ",
+            "valorizado / importante",
+            "adjetivo-な"
+          ],
+          [
+            "に",
+            "に",
+            "como (advérbio)",
+            "partícula"
+          ],
+          [
+            "した",
+            "した",
+            "fez",
+            "verbo"
+          ],
+          [
+            "からこそ",
+            "からこそ",
+            "justamente porque",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "道",
+            "みち",
+            "caminho",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "開けた",
+            "ひらけた",
+            "abriu-se",
+            "verbo"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Embora o futuro seja incerto, vale valorizar profundamente cada diálogo presente.",
+        "tokens": [
+          [
+            "先",
+            "さき",
+            "futuro / adiante",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "こと",
+            "こと",
+            "coisa / assunto",
+            "substantivo"
+          ],
+          [
+            "は",
+            "は",
+            "partícula de tópico",
+            "partícula"
+          ],
+          [
+            "分からない",
+            "わからない",
+            "não saber",
+            "verbo"
+          ],
+          [
+            "ながらも",
+            "ながらも",
+            "embora / mesmo sendo",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "今",
+            "いま",
+            "agora / presente",
+            "substantivo"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "対話",
+            "たいわ",
+            "diálogo",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "重ねたい",
+            "かさねたい",
+            "quero acumular / cultivar",
             "verbo"
           ],
           [
@@ -1885,6 +2701,196 @@
             "のではないでしょうか",
             "não seria o caso? (tese educada)",
             "gramática"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "Não se trata apenas de velocidade, mas de aprofundar perguntas essenciais.",
+        "tokens": [
+          [
+            "単に",
+            "たんに",
+            "apenas / simplesmente",
+            "advérbio"
+          ],
+          [
+            "速度",
+            "そくど",
+            "velocidade",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "求める",
+            "もとめる",
+            "buscar / exigir",
+            "verbo"
+          ],
+          [
+            "のみならず",
+            "のみならず",
+            "não apenas (formal)",
+            "gramática"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "本質的",
+            "ほんしつてき",
+            "essencial",
+            "adjetivo-な"
+          ],
+          [
+            "な",
+            "な",
+            "ligação adj-な",
+            "partícula"
+          ],
+          [
+            "問い",
+            "とい",
+            "pergunta / questionamento",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "深める",
+            "ふかめる",
+            "aprofundar",
+            "verbo"
+          ],
+          [
+            "こと",
+            "こと",
+            "o ato de",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "鍵",
+            "かぎ",
+            "chave",
+            "substantivo"
+          ],
+          [
+            "だ",
+            "だ",
+            "é",
+            "gramática"
+          ],
+          [
+            "。",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "pt": "O verdadeiro valor humano surge quando unimos experiência e sensibilidade.",
+        "tokens": [
+          [
+            "経験",
+            "けいけん",
+            "experiência",
+            "substantivo"
+          ],
+          [
+            "と",
+            "と",
+            "e",
+            "partícula"
+          ],
+          [
+            "感性",
+            "かんせい",
+            "sensibilidade",
+            "substantivo"
+          ],
+          [
+            "を",
+            "を",
+            "partícula de objeto",
+            "partícula"
+          ],
+          [
+            "結びつける",
+            "むすびつける",
+            "unir / conectar",
+            "verbo"
+          ],
+          [
+            "とき",
+            "とき",
+            "quando",
+            "substantivo"
+          ],
+          [
+            "、",
+            "",
+            "",
+            ""
+          ],
+          [
+            "人間",
+            "にんげん",
+            "ser humano",
+            "substantivo"
+          ],
+          [
+            "ならでは",
+            "ならでは",
+            "exclusivo de / típico de",
+            "gramática"
+          ],
+          [
+            "の",
+            "の",
+            "de",
+            "partícula"
+          ],
+          [
+            "価値",
+            "かち",
+            "valor",
+            "substantivo"
+          ],
+          [
+            "が",
+            "が",
+            "partícula de sujeito",
+            "partícula"
+          ],
+          [
+            "生まれる",
+            "うまれる",
+            "nascer / surgir",
+            "verbo"
           ],
           [
             "。",
@@ -2417,7 +3423,7 @@
         ]
       },
       {
-        "pt": "Por avião ou por navio? De avião chega em cerca de duas semanas.",
+        "pt": "Por avião ou por navio, qual você prefere?",
         "tokens": [
           [
             "航空便",
@@ -3053,21 +4059,9 @@
         "pt": "Por sorte, comprei um guarda-chuva barato na konbini perto da saída.",
         "tokens": [
           [
-            "おかげで",
-            "おかげで",
-            "graças a / por sorte",
-            "gramática"
-          ],
-          [
-            "というより",
-            "というより",
-            "melhor dizendo",
-            "gramática"
-          ],
-          [
             "幸い",
             "さいわい",
-            "felizmente",
+            "felizmente / por sorte",
             "advérbio"
           ],
           [
@@ -3090,21 +4084,21 @@
           ],
           [
             "コンビニ",
-            "コンビニ",
+            "こんびに",
             "loja de conveniência",
             "substantivo"
           ],
           [
             "で",
             "で",
-            "em",
+            "em (local da ação)",
             "partícula"
           ],
           [
             "安い",
             "やすい",
             "barato",
-            "adjetivo"
+            "adjetivo-い"
           ],
           [
             "傘",
@@ -3115,7 +4109,7 @@
           [
             "を",
             "を",
-            "objeto",
+            "partícula de objeto",
             "partícula"
           ],
           [
@@ -4800,8 +5794,8 @@
             "advérbio"
           ],
           [
-            "問い直す",
-            "といなおす",
+            "問い直さ",
+            "といなおさ",
             "reavaliar / questionar",
             "verbo"
           ],

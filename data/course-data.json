@@ -91,7 +91,8 @@
         "points": [
           "う (u) é pronunciado sem arredondar demais os lábios.",
           "え (e) soa sempre como 'ê' fechado; お (o) soa como 'ô' fechado.",
-          "Repita cada letra em voz alta antes de avançar."
+          "Repita cada letra em voz alta antes de avançar.",
+          "Ritmo (mora): cada letra tem a mesma duração de tempo — sem sílaba tônica forte como no português."
         ]
       },
       "items": [
@@ -402,7 +403,8 @@
         "summary": "Não existe 'si' puro no japonês padrão: a segunda letra da família S é sempre し (shi).",
         "points": [
           "さ (sa) tem 1 travessão horizontal; き (ki) tem 2.",
-          "Em すし e です, o som 'u' final fica bem discreto na fala natural."
+          "Vogais surdas (無声化): 'i' e 'u' entre consoantes surdas ou no fim (すき, きっぷ, です, ます) quase desaparecem na fala natural.",
+          "Para falantes de português, し soa próximo de 'xi' (suave, com a língua mais recuada)."
         ]
       },
       "items": [
@@ -558,7 +560,8 @@
         "summary": "No lugar de 'ti' e 'tu', o japonês usa ち (chi, como em 'tchau') e つ (tsu, som de 'ts' rápido).",
         "points": [
           "ち (chi) lembra o número 5 aberto; cuidado para não trocar por さ (que vira para o outro lado).",
-          "つ (tsu) é uma onda curta; quando aparece pequeno (っ), dobra a consoante seguinte."
+          "つ (tsu) é uma onda curta; quando aparece pequeno (っ), dobra a consoante seguinte.",
+          "ち soa próximo de 'ti' do português brasileiro (como em 'tia'), e とけい (relógio) já mostra um segredo: えい costuma soar 'êê' longo."
         ]
       },
       "items": [
@@ -871,7 +874,8 @@
         "summary": "Dentro de palavras, は soa 'ha' (はな = flor). Quando liga o tema da frase, lê-se 'wa' (ねこはここです = o gato está aqui).",
         "points": [
           "ふ (fu) é soprado suavemente entre os lábios, meio caminho entre 'f' e 'h'.",
-          "は tem 1 travessão horizontal à direita; ほ tem 2 travessões (como um chapéu fechado)."
+          "は tem 1 travessão horizontal à direita; ほ tem 2 travessões (como um chapéu fechado).",
+          "Assim como は ('wa'), a letra へ (he) lê-se 'e' quando atua como partícula de direção (ex.: にほんへいきます)."
         ]
       },
       "items": [
@@ -1477,7 +1481,9 @@
         "summary": "を existe quase exclusivamente como partícula de objeto direto e pronuncia-se 'o'. ん é a única consoante que aparece sozinha fechando sílabas.",
         "points": [
           "わ (wa) lembra れ e ね, mas termina com uma barriga redonda e aberta para baixo.",
-          "ほんをください = 'Um livro, por favor' — ください serve para pedir qualquer objeto."
+          "ほんをください = 'Um livro, por favor' — ください serve para pedir qualquer objeto.",
+          "Assimilação do ん (Bunkacho): soa 'm' antes de b/p/m (こんばんは, えんぴつ, しんぶん), 'n' antes de t/d/n e 'ng' antes de k/g. Nenhuma palavra começa com ん.",
+          "お vs. を (Desvendando): ambos têm som 'o', mas を é usado exclusivamente como partícula de objeto."
         ]
       },
       "items": [
@@ -1635,7 +1641,9 @@
         "points": [
           "Dakuten (゛) torna a consoante sonora (か ka → が ga; さ sa → ざ za; た ta → だ da; は ha → ば ba).",
           "Handakuten (゜) só existe na família H e gera o som P (は ha → ぱ pa).",
-          "Yōon junta consoante + ゃ/ゅ/ょ pequenos em 1 sílaba (きょ = kyo). Sokuon (っ pequeno) faz uma micro-pausa antes da consoante seguinte (きっぷ = kippu)."
+          "Yōon junta consoante + ゃ/ゅ/ょ pequenos em 1 sílaba (きょ = kyo). Sokuon (っ pequeno) faz uma micro-pausa antes da consoante seguinte (きっぷ = kippu).",
+          "Vogais longas no Hiragana: おう soa 'ôô' ({東京|とうきょう}) e えい soa 'êê' ({先生|せんせい}, {時計|とけい}). Atenção ao par do Bunkacho: {許可証|きょかしょう} (permissão) vs. {教科書|きょうかしょ} (livro escolar).",
+          "Regra prática de 95% (Desvendando): para o som 'zu/ji', cerca de 95% das palavras usam ず e じ (em vez de づ e ぢ). No teclado IME, っ duplica a consoante seguinte (kk, tt, pp, ss)."
         ]
       },
       "items": [
@@ -1962,7 +1970,29 @@
             "hint": "ar (vogal longa)",
             "distractors": [
               "エア",
-              "アイ"
+              "アイ",
+              "アオ"
+            ]
+          }
+        },
+        {
+          "id": "sent:k1:2",
+          "text": "ここはエアーです。",
+          "meaning": "Aqui é ar / ventilação.",
+          "blocks": [
+            "ここは",
+            "エアー",
+            "です。"
+          ],
+          "cloze": {
+            "before": "ここは",
+            "answer": "エアー",
+            "after": "です。",
+            "hint": "ar (vogal longa)",
+            "distractors": [
+              "エア",
+              "アイ",
+              "イオ"
             ]
           }
         }
@@ -1983,7 +2013,7 @@
         "summary": "カ e キ são quase idênticos a か e き, apenas com quinas retas.",
         "points": [
           "コ lembra um canto de parede (corner) fechado à direita.",
-          "Todas as palavras desta lição são empréstimos reais usados no Japão."
+          "Use Katakana para empréstimos integrados, países e cidades estrangeiras (ex.: ブラジル, サンパウロ) e ênfase sonora."
         ]
       },
       "items": [
@@ -2479,7 +2509,8 @@
         "summary": "ニ são apenas dois traços horizontais (como o kanji de dois, 二), e ノ é um único traço diagonal.",
         "points": [
           "ノ (no) parece a parte interna de の.",
-          "Todas as palavras aqui são empréstimos reais: ノート, テニス, スニーカー, ネクタイ."
+          "Todas as palavras aqui são empréstimos reais: ノート, テニス, スニーカー, ネクタイ.",
+          "Nomes ocidentais adaptam a pronúncia em Katakana sem regra única (ex.: アナ・マリア, ジョアン・ペドロ, ホベルト ou ロベルト)."
         ]
       },
       "items": [
@@ -3430,7 +3461,8 @@
         "summary": "Além de dakuten/handakuten, o katakana usa vogais pequenas (ァィゥェォ) para aproximar sons estrangeiros como 'fe' (フェ em カフェ) e 'ti' (ティ).",
         "points": [
           "パン (pão) veio diretamente do português no século XVI.",
-          "ッ pequeno dobra a consoante seguinte (ex.: カップ = kappu, チケット = chiketto)."
+          "ッ pequeno dobra a consoante seguinte (ex.: カップ = kappu, チケット = chiketto).",
+          "Dígrafos modernos (Bunkacho): ファ/フィ/フェ/フォ, ティ/ディ, ウィ/ウェ/ウォ e ヴァ/ヴィ/ヴ permitem escrever quase qualquer nome brasileiro ou termo em inglês."
         ]
       },
       "items": [
@@ -3620,7 +3652,7 @@
       "script": "mixed",
       "title": "Base 1 — Saudações e educação",
       "subtitle": "As 6 expressões que abrem qualquer interação no Japão.",
-      "culture": "Cumprimentar com uma leve inclinação (ojigi) acompanha saudações e pedidos. すみません serve para chamar o atendente, pedir passagem e se desculpar.",
+      "culture": "Insights do Bunkacho: すみません significa literalmente 'estou ciente de que lhe causei transtorno' — por isso serve tanto para pedir desculpas quanto para agradecer um favor. Já a reverência (お辞儀, ojigi) dispensa toque físico e mantém cerca de meio passo a mais de distância.",
       "grammarCard": {
         "title": "Polidez padrão no dia a dia",
         "formula": "すみません + [pedido] + おねがいします",
@@ -3678,6 +3710,30 @@
           "text": "おねがいします",
           "reading": "おねがいします",
           "meaning": "por favor (ao pedir serviço)"
+        },
+        {
+          "id": "vocab:tadaima",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ただいま",
+          "reading": "ただいま",
+          "meaning": "cheguei (ao entrar em casa)"
+        },
+        {
+          "id": "vocab:okaerinasai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "お{帰|かえ}りなさい",
+          "reading": "おかえりなさい",
+          "meaning": "bem-vindo de volta"
+        },
+        {
+          "id": "vocab:ogenkidesuka",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "お{元気|げんき}ですか",
+          "reading": "おげんきですか",
+          "meaning": "como você está?"
         }
       ],
       "words": [
@@ -3775,12 +3831,14 @@
       "subtitle": "As peças que definem tema, objeto, destino e local na frase.",
       "culture": "O japonês omite o sujeito sempre que o contexto deixa claro quem fala; por isso as partículas carregam o sentido exato da frase.",
       "grammarCard": {
-        "title": "Posição fixa: Palavra + Partícula",
-        "formula": "[Tema] は · [Objeto] を · [Destino] に · [Local da ação] で · [Também] も · [Pergunta] か",
-        "summary": "Partículas vêm SEMPRE depois da palavra que modificam.",
+        "title": "Partículas pelo uso + KOSOADO",
+        "formula": "[Tópico] は · [Sujeito/Foco] が · [Posse] の · [Objeto] を · [Destino/Alvo] に/へ · [Meio/Ação] で · [Também] も · [Pergunta] か",
+        "summary": "Partículas vêm SEMPRE depois da palavra. Aprenda は vs. が, posse invertida com の, に ligada a cada verbo (Desvendando) e os demonstrativos KOSOADO (NHK).",
         "points": [
-          "は marca o tema ('wa'); を marca o objeto direto ('o'); へ indica direção ('e').",
-          "Contraste crítico — に vs. で: に indica destino (えきにいきます = vou para a estação); で indica onde a ação ocorre (ここでまちます = espero aqui)."
+          "は marca o tópico conhecido ('Quanto a X...'); が marca quem faz a ação, informação nova, existência (あります/います) e gostos/habilidades ({好|す}き・わかる).",
+          "の inverte a posse em relação ao português: o que vem depois pertence ao que vem antes (わたしの{本|ほん} = meu livro).",
+          "に depende do verbo (乗る = embarcar; 入る = entrar; ある/いる = estar; 書く = superfície). へ (lê-se 'e') indica direção. で marca local da ação ou ferramenta/transporte.",
+          "KOSOADO: これ/ここ (perto de mim) · それ/そこ (perto de você) · あれ/あそこ (longe dos dois) · どれ/どこ (qual/onde?)."
         ]
       },
       "items": [
@@ -3837,6 +3895,34 @@
           "reading": "か",
           "meaning": "transforma a frase em pergunta no final",
           "formula": "[Frase] + か"
+        },
+        {
+          "id": "gram:part_ga",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "が",
+          "reading": "が",
+          "meaning": "sujeito novo, existência (あります/います) e gostos/habilidades",
+          "formula": "[Sujeito/Alvo] が [Verbo/Adj]"
+        },
+        {
+          "id": "gram:part_no",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "の",
+          "reading": "の",
+          "meaning": "posse ou ligação entre substantivos ('de' — ordem invertida)",
+          "formula": "[Dono/Origem] の [Coisa]"
+        },
+        {
+          "id": "gram:part_e",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "へ",
+          "reading": "え",
+          "audio": "え",
+          "meaning": "direção do movimento ('para/rumo a' — escreve-se へ, lê-se e)",
+          "formula": "[Destino] へ {行|い}きます"
         }
       ],
       "words": [
@@ -3988,7 +4074,8 @@
         "summary": "A forma ます expressa presente habitual e futuro próximo e não muda por pessoa (eu/você/ele usam a mesma conjugação).",
         "points": [
           "Objeto direto usa を (すしをたべます). Destino de movimento usa に (えきにいきます).",
-          "O furigana inline mostra a leitura dos kanji sem precisar decorar tudo de uma vez."
+          "O furigana inline mostra a leitura dos kanji sem precisar decorar tudo de uma vez.",
+          "Existência: あります indica objetos, plantas e eventos; います indica pessoas e animais. O local de existência usa SEMPRE に ({駅|えき}にいます)."
         ]
       },
       "items": [
@@ -4039,6 +4126,22 @@
           "text": "{買|か}います",
           "reading": "かいます",
           "meaning": "comprar"
+        },
+        {
+          "id": "vocab:arimasu",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "あります",
+          "reading": "あります",
+          "meaning": "existir / haver / ter (objetos e eventos)"
+        },
+        {
+          "id": "vocab:imasu",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "います",
+          "reading": "います",
+          "meaning": "existir / estar (pessoas e animais)"
         }
       ],
       "words": [
@@ -4161,7 +4264,8 @@
         "formula": "ます (presente) · ません (negativo) · ました (passado) · ませんでした (passado neg.)",
         "summary": "Basta trocar a terminação ます para mudar tempo e polaridade — funciona igualmente para todos os verbos.",
         "points": [
-          "です (é) → じゃありません (não é) → でした (era/foi) → じゃありませんでした (não era).",
+          "Matriz completa do です: です (é) → ではありません / じゃないです (não é) → でした (foi/era) → ではありませんでした / じゃありませんでした (não era). Na fala informal usa-se だ / じゃない / だった / じゃなかった.",
+          "Convite educado (NHK): trocar ます por ませんか cria um convite suave ({一緒|いっしょ}に{行|い}きませんか = 'que tal irmos juntos?').",
           "Com advérbios de tempo como きのう (ontem) e あした (amanhã), não se usa a partícula に."
         ]
       },
@@ -4213,6 +4317,15 @@
           "reading": "じゃありません",
           "meaning": "não é (negativo educado de です)",
           "formula": "[Nome] + じゃありません"
+        },
+        {
+          "id": "gram:masenka",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜ませんか",
+          "reading": "ませんか",
+          "meaning": "convite educado ('que tal...? / vamos...?')",
+          "formula": "[Raiz ます] + ませんか"
         }
       ],
       "words": [
@@ -4336,8 +4449,9 @@
         "formula": "いち・に・さん (números) vs. ひとつ・ふたつ・みっつ (quantidades de objetos)",
         "summary": "Use いち, に, さん para preços, números e horários; use ひとつ, ふたつ, みっつ ao pedir unidades na mesa ou loja.",
         "points": [
-          "4 = よん (evita し), 7 = なな (evita しち), 9 = きゅう.",
-          "ひゃく = 100; せん = 1.000 (base para ler preços em ienes)."
+          "4 = よん (evita し), 7 = なな (evita しち), 9 = きゅう. {一万|いちまん} = 10.000 (base das notas de iene!).",
+          "Mutações fonéticas essenciais (Bunkacho): 300 さんびゃく · 600 ろっぴゃく · 800 はっぴゃく · 3.000 さんぜん · 8.000 はっせん.",
+          "Contador geral 〜つ (NHK): ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5)... とお (10)."
         ]
       },
       "items": [
@@ -4404,6 +4518,46 @@
           "text": "せん",
           "reading": "せん",
           "meaning": "1.000 (mil)"
+        },
+        {
+          "id": "vocab:num6",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{六|ろく}",
+          "reading": "ろく",
+          "meaning": "seis (6)"
+        },
+        {
+          "id": "vocab:num7",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{七|なな}",
+          "reading": "なな",
+          "meaning": "sete (7)"
+        },
+        {
+          "id": "vocab:num8",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{八|はち}",
+          "reading": "はち",
+          "meaning": "oito (8)"
+        },
+        {
+          "id": "vocab:num9",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{九|きゅう}",
+          "reading": "きゅう",
+          "meaning": "nove (9)"
+        },
+        {
+          "id": "vocab:num10000",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{一万|いちまん}",
+          "reading": "いちまん",
+          "meaning": "dez mil (10.000)"
         }
       ],
       "words": [
@@ -4529,7 +4683,8 @@
         "points": [
           "4 horas = よじ (nunca よんじ).",
           "7 horas = しちじ ou ななじ; 9 horas = くじ (nunca きゅうじ).",
-          "ごぜん = antes do meio-dia (AM); ごご = depois do meio-dia (PM)."
+          "ごぜん = antes do meio-dia (AM); ごご = depois do meio-dia (PM).",
+          "Minutos (〜分): 1, 3, 6, 8 e 10 usam ぷん (いっぷん, さんぷん, ろっぷん, はっぷん, じゅっぷん); 2, 4, 5, 7 e 9 usam ふん (にふん, よんふん, ごふん, ななふん, きゅうふん). 半 (はん) = meia hora."
         ]
       },
       "items": [
@@ -4998,15 +5153,16 @@
       "kind": "grammar",
       "script": "mixed",
       "title": "Base 9 — Adjetivos い e apresentação",
-      "subtitle": "Os 8 adjetivos mais usados em lojas/restaurantes + se apresentar.",
+      "subtitle": "Os dois tipos de adjetivos (い e な), irregular いい e autoapresentação básica.",
       "culture": "Ao conhecer alguém no Japão, fecha-se a apresentação com よろしくおねがいします ('conto com sua boa vontade / prazer em conhecer').",
       "grammarCard": {
-        "title": "Adjetivos terminados em い",
-        "formula": "[Coisa] は [Adjetivo い] です · [Adjetivo い] + [Substantivo]",
-        "summary": "Adjetivos em い podem vir antes do substantivo (おおきいまち = cidade grande) ou no fim da frase com です (まちはおおきいです).",
+        "title": "Adjetivos い vs. な + Apresentação",
+        "formula": "Adj-い: [Adj] + [Nome] · Adj-な: [Adj] + な + [Nome] · [País] から{来|き}ました",
+        "summary": "Existem dois grupos de adjetivos: os い (terminam em い e conjugam o próprio い) e os な (precisam de な antes de substantivo e conjugam como nomes).",
         "points": [
-          "おいしい (gostoso) é indispensável em qualquer restaurante no Japão.",
-          "たかい significa tanto 'caro' quanto 'alto' — o contexto decide."
+          "Exceção fundamental: いい (bom) sempre muda usando o radical よ (よくない, よかった, よくて).",
+          "Armadilha clássica: きれい (bonito/limpo) e {有名|ゆうめい} (famoso) terminam em som 'i', mas são adjetivos な (きれいな{人|ひと}, {有名|ゆうめい}な{店|みせ}).",
+          "{好|す}き (gostar) é adjetivo な e marca o alvo com が ({日本語|にほんご}が{好|す}きです). たかい significa tanto 'caro' quanto 'alto'."
         ]
       },
       "items": [
@@ -5073,6 +5229,30 @@
           "text": "たのしい",
           "reading": "たのしい",
           "meaning": "divertido"
+        },
+        {
+          "id": "vocab:genki",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{元気|げんき}",
+          "reading": "げんき",
+          "meaning": "saudável / animado (adj-な)"
+        },
+        {
+          "id": "vocab:shizuka",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{静|しず}か",
+          "reading": "しずか",
+          "meaning": "silencioso / calmo (adj-な)"
+        },
+        {
+          "id": "vocab:b9_suki_na",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{好|す}き",
+          "reading": "すき",
+          "meaning": "gostar de (adj-な · usa が)"
         }
       ],
       "words": [
@@ -5182,14 +5362,15 @@
       "script": "mixed",
       "title": "Viagem 1 — Trem e metrô",
       "subtitle": "Achar a estação, confirmar destino, plataforma e baldeação.",
-      "culture": "Cartões recarregáveis como Suica e Pasmo funcionam em trens, metrôs, ônibus e até em máquinas de bebida e lojas de conveniência.",
+      "culture": "Cartões IC (Suica/Pasmo) funcionam em trens, metrôs, ônibus e konbini. Nos ônibus de tarifa variável, pegue o bilhete numerado (整理券) ao entrar. Táxis livres exibem luz vermelha 空車 e a porta traseira abre automaticamente; em filas de caixa e ATM usa-se o フォーク並び (fila única bifurcada).",
       "grammarCard": {
         "title": "Padrões de estação",
         "formula": "[Lugar] はどこですか · このでんしゃは [Destino] にいきますか",
         "summary": "Memorize estas duas perguntas estruturais: trocando o nome da estação, você resolve 90% dos deslocamentos.",
         "points": [
           "なんばんせんですか = 'qual é o número da linha/plataforma?'.",
-          "のりかえ = baldeação/transferência; しんかんせん = trem-bala."
+          "のりかえ = baldeação/transferência; しんかんせん = trem-bala.",
+          "Contraste de partículas (Bunkacho): {電車|でんしゃ}に{乗|の}ります (embarcar) e に{乗|の}り{換|か}えます (baldear) usam に, mas {電車|でんしゃ}を{降|お}ります (descer do trem) usa を!"
         ]
       },
       "items": [
@@ -5337,14 +5518,15 @@
       "script": "mixed",
       "title": "Viagem 2 — Restaurante",
       "subtitle": "Pedir cardápio, recomendação, água e fechar a conta.",
-      "culture": "Muitas casas de lámen usam máquinas de tíquetes na entrada: você paga na máquina, pega o papel e entrega ao balcão.",
+      "culture": "Muitas casas de lámen usam máquinas de tíquetes na entrada. Na mesa, fazer barulho sorvendo soba ou lámen (ズズズー) é aceito e até elogia o prato — ao contrário de áudio alto no trem ou assoar o nariz em público.",
       "grammarCard": {
         "title": "Pedir e pagar no restaurante",
         "formula": "[Item] をください · おかいけいをおねがいします (a conta, por favor)",
         "summary": "Apontar no cardápio dizendo これとこれをください ('isto e isto, por favor') resolve qualquer barreira de idioma.",
         "points": [
           "おすすめはなんですか = 'qual é a recomendação da casa?'.",
-          "Não se dá gorjeta no Japão — o pagamento é sempre o valor exato da conta."
+          "Não se dá gorjeta no Japão — o pagamento é sempre o valor exato da conta.",
+          "Alergias/restrições (Bunkacho): [Alimento] は{食|た}べられません ('não posso comer...'). Em grupos: お{会計|かいけい}は{別々|べつべつ}に (separado) vs. まとめて (junto) / {割|わ}り{勘|かん} (rachar)."
         ]
       },
       "items": [
@@ -5775,14 +5957,15 @@
       "script": "mixed",
       "title": "Viagem 5 — Pedir ajuda",
       "subtitle": "Frases de segurança: perdido, inglês, hospital e dor.",
-      "culture": "Postos policiais de bairro (koban) ficam perto das estações e ajudam turistas com endereços, mapas e objetos perdidos.",
+      "culture": "Postos policiais de bairro (koban) ajudam com mapas e achados e perdidos. Em terremotos, o alerta oficial pede 落ち着いてください (calma), proteger a cabeça sob a mesa e fechar a válvula de gás (ガスの元栓) depois do tremor.",
       "grammarCard": {
         "title": "Emergências e ajuda rápida",
         "formula": "[Parte do corpo] がいたいです (dói...) · [Lugar] はどこですか",
         "summary": "Guardar 3 frases de socorro evita travar sob estresse: てつだってください (ajude), みちにまよいました (estou perdido), びょういんはどこですか (onde fica o hospital).",
         "points": [
           "えいごがはなせますか = 'você fala inglês?'.",
-          "あたまがいたいです = 'estou com dor de cabeça'."
+          "あたまがいたいです = 'estou com dor de cabeça'.",
+          "Telefones de emergência (Bunkacho): 110番 (ひゃくとおばん — Polícia; leia 'too', nunca 'jū'!) · 119番 (ひゃくじゅうきゅうばん — Bombeiros/Ambulância: '火事ですか、救急ですか' = incêndio ou ambulância?) · 171 (recados em desastres)."
         ]
       },
       "items": [
@@ -5817,6 +6000,22 @@
           "text": "びょういんはどこですか",
           "reading": "びょういんはどこですか",
           "meaning": "onde fica o hospital?"
+        },
+        {
+          "id": "vocab:tasukete",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{助|たす}けてください",
+          "reading": "たすけてください",
+          "meaning": "por favor, me ajude!"
+        },
+        {
+          "id": "vocab:ochitsuite",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{落|お}ち{着|つ}いてください",
+          "reading": "おちついてください",
+          "meaning": "por favor, mantenha a calma"
         }
       ],
       "words": [
@@ -5923,11 +6122,12 @@
       "culture": "Em estações japonesas, placas verdes com 出口 (saída) e 入口 (entrada) guiam todo o fluxo de passageiros.",
       "grammarCard": {
         "title": "Leitura prática de placas",
-        "formula": "入口 (いりぐち) · 出口 (でぐち) · 駅 (えき) · 円 (えん) · 男/女 · 大/小",
-        "summary": "Aqui os testes separam Significado e Leitura (sem furigana), garantindo que você reconheça a placa na rua de verdade.",
+        "formula": "入/出 · 口 · 駅 · 円 · 男/女 · 手 · 大 (+ {小|ちい}さい)",
+        "summary": "Aqui os testes separam Significado e Leitura (sem furigana) dos 8 kanji essenciais de placas. A dica do Bunkacho: para segurança, basta reconhecer visualmente {危険|きけん} (perigo) e {非常口|ひじょうぐち} (saída de emergência).",
         "points": [
           "男 (homem) e 女 (mulher) identificam banheiros e entradas de onsen.",
-          "大 (grande) e 小 (pequeno) aparecem em tamanhos de porções e armários (coin lockers)."
+          "大 (grande) aparece em porções e armários; o par oposto {小|ちい}さい (pequeno) está logo abaixo no vocabulário.",
+          "Leitura visual de segurança: reconheça {危険|きけん} (perigo) e {非常口|ひじょうぐち} (saída de emergência) mesmo antes de saber escrevê-los."
         ]
       },
       "items": [
@@ -6304,11 +6504,12 @@
       "culture": "Grandes estações como Shinjuku e Tokyo têm saídas nomeadas pelos pontos cardeais: 北口 (Saída Norte), 東口 (Saída Leste), 中央口 (Saída Central).",
       "grammarCard": {
         "title": "Orientação em mapas e estações",
-        "formula": "上/下 · 左/右 · 前/後 · 中/外 · 東/西/南/北",
-        "summary": "Reconhecer esses 12 kanji elimina a chance de sair do lado errado de uma estação gigante.",
+        "formula": "上/下 · 左/右 · 前 · 中 · 東/西/南/北",
+        "summary": "Reconhecer esses 10 kanji resolve mapas, saídas de metrô e elevadores, eliminando a chance de sair do lado errado de uma estação gigante.",
         "points": [
           "左 (esquerda) tem エ (trabalho) dentro; 右 (direita) tem 口 (boca) dentro.",
-          "北 (norte) parece duas pessoas de costas uma para a outra fugindo do frio."
+          "北 (norte) parece duas pessoas de costas uma para a outra fugindo do frio.",
+          "中央口 (chūōguchi) = saída central; 駅前 (ekimae) = em frente à estação."
         ]
       },
       "items": [
@@ -6807,7 +7008,7 @@
       "kind": "vocab",
       "script": "mixed",
       "title": "Prática 1 — Revisão de sobrevivência",
-      "subtitle": "As 6 frases-coringa que resolvem qualquer imprevisto no primeiro dia.",
+      "subtitle": "Kit imediato de sobrevivência + perguntas para aprender japonês conversando (Bunkacho).",
       "culture": "Ler frases em voz alta durante o treino transforma conhecimento passivo em resposta automática quando um atendente fala rápido.",
       "grammarCard": {
         "title": "Kit de sobrevivência imediato",
@@ -6815,7 +7016,8 @@
         "summary": "Revise as estruturas centrais de localização, preço e pedido antes de entrar nas cidades do roteiro.",
         "points": [
           "Sempre comece com すみません para chamar atenção educadamente.",
-          "Combine com gesto claro de apontar (これをください)."
+          "Combine com gesto claro de apontar (これをください).",
+          "Use o idioma como laboratório vivo (Bunkacho): pergunte sempre なんてよむんですか (como se lê?) e どういういみですか (o que significa?)."
         ]
       },
       "items": [
@@ -6850,6 +7052,38 @@
           "text": "ありがとうございました",
           "reading": "ありがとうございました",
           "meaning": "muito obrigado (pelo atendimento)"
+        },
+        {
+          "id": "vocab:p1_yomu",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "この{字|じ}は{何|なん}て{読|よ}むんですか",
+          "reading": "このじはなんてよむんですか",
+          "meaning": "como se lê esta letra/kanji?"
+        },
+        {
+          "id": "vocab:p1_imi",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "どういう{意味|いみ}ですか",
+          "reading": "どういういみですか",
+          "meaning": "o que significa?"
+        },
+        {
+          "id": "vocab:p1_iikata",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "この{言|い}い{方|かた}でいいですか",
+          "reading": "このいいかたでいいですか",
+          "meaning": "essa forma de dizer soa natural?"
+        },
+        {
+          "id": "vocab:p1_kakikata",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{漢字|かんじ}でどう{書|か}くんですか",
+          "reading": "かんじでどうかくんですか",
+          "meaning": "como se escreve em kanji?"
         }
       ],
       "words": [
@@ -7067,7 +7301,9 @@
         "formula": "バスののりばはどこですか (onde fica o ponto de ônibus?) · [Lugar] まであるきます (vou andando até...)",
         "summary": "のりば designa o ponto/local onde se embarca (ônibus, táxi ou barco).",
         "points": [
-          "おてら = templo budista; じんじゃ = santuário xintoísta (como Fushimi Inari)."
+          "おてら = templo budista; じんじゃ = santuário xintoísta (como Fushimi Inari).",
+          "Para fotos em templos, pergunte antes: {写真|しゃしん}を{撮|と}ってもいいですか ('posso tirar foto?').",
+          "Em salões internos de templos, tire os sapatos e fale {静|しず}かに (em voz baixa)."
         ]
       },
       "items": [
@@ -7747,8 +7983,9 @@
         "formula": "Estação (駅・切符) → Restaurante (メニュー・おかいけい) → Hotel (よやく・チェックイン)",
         "summary": "Tente concluir esta lição com Furigana OFF e digitando no IME para validar sua autonomia real no N5.",
         "points": [
-          "Se acertar mais de 80% sem olhar, você fechou a base prática do N5.",
-          "Os itens que errar continuam voltando automaticamente no SRS."
+          "Checklist N5: apresente-se (〜から{来|き}ました), descreva com adj-い e adj-な, use は/が/を/に/で/へ/の e os verbos あります/います.",
+          "Se acertar mais de 80% com Furigana OFF, você concluiu a base prática do N5 (NHK + Bunkacho).",
+          "Os itens com erro voltam automaticamente no SRS inteligente."
         ]
       },
       "items": [
@@ -7801,6 +8038,22 @@
           "text": "わかりました",
           "reading": "わかりました",
           "meaning": "entendi"
+        },
+        {
+          "id": "vocab:p8_fukushuu",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{復習|ふくしゅう}",
+          "reading": "ふくしゅう",
+          "meaning": "revisão de estudo"
+        },
+        {
+          "id": "vocab:p8_jishin",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{自信|じしん}",
+          "reading": "じしん",
+          "meaning": "autoconfiança"
         }
       ],
       "sentences": [
@@ -8020,7 +8273,8 @@
         "points": [
           "Com substantivo ou adjetivo な, ので e のに exigem な: {雨|あめ}なので (como está chovendo).",
           "けど = contraste neutro na fala. のに = resultado oposto ao esperado (frustração/surpresa).",
-          "ね busca concordância ('né?'); よ entrega informação nova ao ouvinte ('viu!')."
+          "ね busca concordância ('né?'); よ entrega informação nova ao ouvinte ('viu!').",
+          "から (mais direto/subjetivo, após です/だ) vs. ので (mais suave/educado, exige な com nomes e adj-な). や lista exemplos abertos só entre substantivos."
         ]
       },
       "items": [
@@ -8195,7 +8449,8 @@
         "points": [
           "G2 (ichidan): basta trocar る pela terminação desejada ({食|た}べる → {食|た}べます).",
           "G1 (godan): a vogal final muda na tabela a-i-u-e-o ({書|か}く → {書|か}きます).",
-          "{寝|ね}る{前|まえ}に{本|ほん}を{読|よ}む = Antes de dormir, leio um livro."
+          "{寝|ね}る{前|まえ}に{本|ほん}を{読|よ}む = Antes de dormir, leio um livro.",
+          "Armadilhas -iru/-eru que são Godan (Desvendando): {帰|かえ}る (voltar), {走|はし}る (correr), {入|はい}る (entrar), {切|き}る (cortar), {知|し}る (saber), {要|い}る (precisar) e しゃべる (conversar)."
         ]
       },
       "items": [
@@ -8349,7 +8604,8 @@
         "points": [
           "Ligando dois adjetivos: Adj-い troca い por くて ({大|おお}きくて、{便利|べんり}です); Adj-な usa で ({静|しず}かで、きれいです).",
           "{天気|てんき}がよくなりました = O tempo melhorou (いい muda sempre sobre よ〜).",
-          "コーヒーにします = Vou de café (decisão)."
+          "コーヒーにします = Vou de café (decisão).",
+          "Advérbios (NHK L22): Adj-い troca い por く ({遅|おそ}くなります = fiquei atrasado); Adj-な soma に ({上手|じょうず}になります = ficou habilidoso). Passado de Adj-な: だった / じゃなかった."
         ]
       },
       "items": [
@@ -8859,7 +9115,8 @@
         "points": [
           "G2: troca る por ない ({食|た}べる → {食|た}べない). G1: muda vogal う para あ + ない ({行|い}く → {行|い}かない; atenção: {買|か}う → {買|か}わない, nunca あない!).",
           "{忘|わす}れないでください = Não esqueça, por favor.",
-          "{靴|くつ}を{脱|ぬ}がなくてもいいです = Não precisa tirar os sapatos."
+          "{靴|くつ}を{脱|ぬ}がなくてもいいです = Não precisa tirar os sapatos.",
+          "Exceção clássica (Desvendando): o negativo simples de ある é apenas ない (nunca あらない!)."
         ]
       },
       "items": [
@@ -9196,7 +9453,8 @@
         "points": [
           "ましょうか? oferece ajuda ou sugere: {手伝|てつだ}いましょうか ('Quer que eu ajude?').",
           "Forma volitiva: G1 muda -u → -おう ({行|い}く→{行|い}こう); G2 troca る → よう ({食|た}べる→{食|た}べよう); する→しよう.",
-          "{夏|なつ}に{旅行|りょこう}するつもりです = Pretendo viajar no verão."
+          "{夏|なつ}に{旅行|りょこう}するつもりです = Pretendo viajar no verão.",
+          "Desejo de objeto: [Objeto] が{欲|ほ}しいです (quero um objeto). Para pedir sugestão sem impor, suspenda a frase com 〜たいんですが… (Bunkacho)."
         ]
       },
       "items": [
@@ -9249,6 +9507,15 @@
           "meaning": "está planejado / agendado",
           "formula": "[Forma dic. / Nome の] + 予定です",
           "audio": "よていです"
+        },
+        {
+          "id": "gram:hoshii",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜が{欲|ほ}しいです",
+          "reading": "がほしいです",
+          "meaning": "querer um objeto / coisa (desejo do falante)",
+          "formula": "[Objeto] が {欲|ほ}しいです"
         }
       ],
       "words": [
@@ -10292,7 +10559,8 @@
         "points": [
           "{先生|せんせい}はいらっしゃいますか = O professor está? (respeito pelo professor).",
           "わたしがまいります = Eu vou (humilde, falando de si).",
-          "どうぞめしあがってください = Por favor, sirva-se (respeito ao convidado)."
+          "どうぞめしあがってください = Por favor, sirva-se (respeito ao convidado).",
+          "Prefixos お vs. ご (NHK L31): お acompanha palavras nativas japonesas (お{仕事|しごと}, お{茶|ちゃ}, お{元気|げんき}); ご acompanha compostos de origem chinesa (ご{家族|かぞく}, ご{案内|あんない})."
         ]
       },
       "items": [
@@ -10349,6 +10617,14 @@
           "reading": "いただきます",
           "meaning": "receber / comer (humilde — falando de si)",
           "formula": "おいしくいただきます"
+        },
+        {
+          "id": "gram:kashikomarimashita",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "かしこまりました",
+          "reading": "かしこまりました",
+          "meaning": "compreendido / certamente (humilde formal em atendimento)"
         }
       ],
       "words": [
@@ -10610,7 +10886,8 @@
         "points": [
           "{雨|あめ}が{降|ふ}りそうです (parece que vai chover — olhando as nuvens) vs. {雨|あめ}が{降|ふ}るそうです (ouvi dizer que vai chover).",
           "〜ようだ / 〜みたいだ = impressão pessoal ou metáfora; 〜らしい = baseado em indícios confiáveis ou 'típico de'.",
-          "〜かもしれない (talvez) vs. 〜はずだ (deve ser — expectativa lógica forte). 〜ために = objetivo ('para...')."
+          "〜かもしれない (talvez) vs. 〜はずだ (deve ser — expectativa lógica forte). 〜ために = objetivo ('para...').",
+          "Exceções com そうだ (aparência): いい → よさそうです · ない → なさそうです. Para perguntar o significado de um termo: [Termo] って{何|なん}ですか (NHK L34)."
         ]
       },
       "items": [
@@ -10683,6 +10960,15 @@
           "meaning": "para (objetivo) / por causa de",
           "formula": "[Forma dic. / Nome の] + ために",
           "audio": "いくために"
+        },
+        {
+          "id": "gram:toomoimasu",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜と{思|おも}います",
+          "reading": "とおもいます",
+          "meaning": "acho que / penso que (opinião pessoal)",
+          "formula": "[Forma simples] + と{思|おも}います"
         }
       ],
       "words": [
@@ -10786,13 +11072,14 @@
       "subtitle": "Ser obrigado a fazer (させられる) + resolver baldeação na Yamanote e problema no hotel.",
       "culture": "Ao reportar um defeito em um hotel japonês, usar 〜んですが ('é que...') suaviza o pedido e ajuda o recepcionista a resolver o problema na hora.",
       "grammarCard": {
-        "title": "Causativa-Passiva + Estrutura 〜んですが",
-        "formula": "G2: 〜させられる · G1: 〜される (exceto す → さされる) · [Problema] んですが、〜てもらえませんか",
-        "summary": "A causativa-passiva expressa fazer algo contra a vontade ('sou obrigado a...'). Já 〜んですが abre pedidos de ajuda em viagem com naturalidade.",
+        "title": "Causativa-Passiva + 〜かどうか e 〜んですが",
+        "formula": "G2: raiz + させられる · G1: coluna -a + せられる (curta: -a + される, exceto す → させられる!) · 〜かどうか",
+        "summary": "A causativa-passiva expressa fazer algo contra a vontade ('sou obrigado a...'). Já 〜かどうか ('se... ou não') e 〜んですが abrem perguntas e pedidos naturais no dia a dia.",
         "points": [
+          "G1 (forma curta): {書|か}く → {書|か}かされる; exceção em す: {話|はな}す → {話|はな}させられる (nunca さされる!). Irregulares: する → させられる; {来|く}る → こさせられる.",
           "{毎日|まいにち}{残業|ざんぎょう}させられています = Sou obrigado a fazer hora extra todo dia.",
-          "{渋谷|しぶや}へ{行|い}きたいんですが、どの{電車|でんしゃ}に{乗|の}ればいいですか = Quero ir a Shibuya; qual trem devo pegar?",
-          "{エアコン|えあこん}がつかないんですが、{見|み}てもらえませんか = O ar-condicionado não liga; poderia dar uma olhada?"
+          "{行|い}くかどうか{分|わ}かりません = Não sei se vou ou não (forma simples + かどうか).",
+          "エアコンがつかないんですが、{見|み}てもらえませんか = O ar-condicionado não liga; poderia dar uma olhada?"
         ]
       },
       "items": [
@@ -10827,13 +11114,13 @@
           "audio": "みてもらえませんか"
         },
         {
-          "id": "gram:yamanote",
+          "id": "gram:kadouka",
           "kind": "grammar",
-          "script": "mixed",
-          "text": "{山手線|やまのてせん}",
-          "reading": "やまのてせん",
-          "meaning": "Linha Yamanote (linha circular de Tóquio)",
-          "formula": "山手線に乗って (pegue a linha Yamanote)"
+          "script": "hiragana",
+          "text": "〜かどうか",
+          "reading": "かどうか",
+          "meaning": "se... ou não (pergunta indireta)",
+          "formula": "[Forma simples] + かどうか"
         }
       ],
       "words": [
@@ -10934,6 +11221,27 @@
               "{見|み}たことがあります"
             ]
           }
+        },
+        {
+          "id": "sent:g19:4",
+          "text": "{行|い}くかどうかまだ{決|き}めていません。",
+          "meaning": "Ainda não decidi se vou ou não.",
+          "blocks": [
+            "行く",
+            "かどうか",
+            "まだ決めていません。"
+          ],
+          "cloze": {
+            "before": "{行|い}く",
+            "answer": "かどうか",
+            "after": "まだ{決|き}めていません。",
+            "hint": "se... ou não",
+            "distractors": [
+              "んですが",
+              "させられます",
+              "つもりです"
+            ]
+          }
         }
       ]
     },
@@ -10945,14 +11253,15 @@
       "script": "kanji",
       "title": "N4 Kanji 1 — Família e Pessoas",
       "subtitle": "10 kanji de família, ordem de nascimento e relações.",
-      "culture": "O japonês usa kanji distintos para irmão/irmã mais velhos (兄・姉) e mais novos (弟・妹), marcando a hierarquia etária dentro da família.",
+      "culture": "No Japão, -さん é o tratamento respeitoso cotidiano; -さま eleva a formalidade em cartas e atendimento. Hospitais chamam pacientes pelo número na sala de espera para proteger a privacidade.",
       "grammarCard": {
         "title": "Leitura kun (nativa) vs. on (compostos)",
         "formula": "父(ちち) · 母(はは) · 兄(あに) · 姉(あね) · 弟(おとうと) · 妹(いもうと) · 友(とも) · 親(おや) · 人(ひと) · 家(いえ)",
         "summary": "Isolados, esses kanji usam a leitura nativa (kun). Juntos em palavras de 2 kanji (como 兄弟 きょうだい, 家族 かぞく), usam a leitura on.",
         "points": [
           "兄弟 (irmãos) junta 兄 + 弟; 両親 (pais) junta 両 + 親.",
-          "Lembre: 大人 (adulto) lê-se おとな (leitura especial)."
+          "Lembre: 大人 (adulto) lê-se おとな (leitura especial).",
+          "Etiqueta uchi/soto (NHK/Bunkacho): use {父|ちち}/{母|はは} ao falar da própria família a terceiros, e お{父|とう}さん/お{母|かあ}さん ao chamar os pais ou falar da família do outro."
         ]
       },
       "items": [
@@ -12723,7 +13032,8 @@
         "summary": "A partir do dia 11, basta usar número + にち — exceto dia 14 (じゅうよっか), 20 (はつか) e 24 (にじゅうよっか).",
         "points": [
           "Cuidado com o par 四日 (よっか = dia 4) vs. 八日 (ようか = dia 8 — vogal longa!).",
-          "Perguntar a data: きょうは{何日|なんにち}ですか ('Que dia do mês é hoje?')."
+          "Perguntar a data: きょうは{何日|なんにち}ですか ('Que dia do mês é hoje?').",
+          "Meses com leitura especial: 4{月|がつ} (しがつ), 7{月|がつ} (しちがつ) e 9{月|がつ} (くがつ). Dias 14 (じゅうよっか) e 24 (にじゅうよっか) também são irregulares."
         ]
       },
       "items": [
@@ -12903,7 +13213,8 @@
         "points": [
           "本 (longos): lápis, guarda-chuva, garrafa, trem.",
           "枚 (planos): bilhete, papel, camisa, prato.",
-          "台 (máquinas): carro, PC, celular, bicicleta."
+          "台 (máquinas): carro, PC, celular, bicicleta.",
+          "Pessoas: {一人|ひとり} (1), {二人|ふたり} (2), {四人|よにん} (4 — nunca よんにん). Andares: 1{階|かい} (いっかい), 3{階|かい} (さんがい)."
         ]
       },
       "items": [
@@ -13064,14 +13375,15 @@
       "script": "mixed",
       "title": "N4 Vocabulário 4 — Casa, trabalho e qualidades humanas",
       "subtitle": "Palavras de alta recorrência na leitura e nos diálogos do dia a dia.",
-      "culture": "Dizer que algo ou alguém é 大切 (たいせつ = precioso/importante) carrega cuidado emocional — muito usado para saúde, tempo e pessoas queridas.",
+      "culture": "Ao se mudar no Japão, é costume fazer uma rápida visita aos vizinhos (引っ越しのあいさつ), ler e passar adiante o quadro circular (回覧板) e respeitar rigorosamente a separação do lixo (分別).",
       "grammarCard": {
         "title": "Substantivos e adjetivos な essenciais",
         "formula": "{部屋|へや}・{台所|だいどころ}・{玄関|げんかん} · {出張|しゅっちょう}・{残業|ざんぎょう} · {親切|しんせつ}・{大切|たいせつ}・{簡単|かんたん}",
         "summary": "Adjetivos な deste grupo (親切, 大切, 簡単, 静か) ligam-se a substantivos usando な ({親切|しんせつ}な{人|ひと}).",
         "points": [
           "玄関 (げんかん) é a entrada da casa japonesa onde ficam os sapatos.",
-          "心配しないでください = Não se preocupe, por favor."
+          "心配しないでください = Não se preocupe, por favor.",
+          "Verbos de vestir (Bunkacho Mapa 7): {着|き}ます para tronco (camisa/casaco) vs. はきます para cintura para baixo e calçados (calça/sapato)."
         ]
       },
       "items": [
@@ -13343,8 +13655,8 @@
       "kind": "vocab",
       "script": "mixed",
       "title": "N4 Prática 2 — Diálogo: Loja e Hospital",
-      "subtitle": "Provar roupas, pedir tamanho e explicar sintomas no consultório.",
-      "culture": "Em lojas japonesas, antes de entrar no provador, tiram-se os sapatos e usa-se uma cobertura facial descartável para não manchar a peça.",
+      "subtitle": "Frases essenciais de loja, hospital, prefeitura e comunicação escolar (Bunkacho).",
+      "culture": "Legislação atualizada (Bunkacho): estrangeiros residentes portam o 在留カード (Cartão de Residência — substituiu o antigo registro de estrangeiro em 2012) e o 保険証 (seguro de saúde, 30% de coparticipação; receita 処方箋 é aviada em farmácia separada). Em faltas escolares dos filhos, telefone dizendo turma e sintomas (今日、休みます。熱があります → お大事に).",
       "grammarCard": {
         "title": "Frases prontas de atendimento",
         "formula": "{試着|しちゃく}してもいいですか (posso provar?) · どうしましたか (o que houve?) · お{大事|だいじ}に (cuide-se)",
@@ -13386,6 +13698,30 @@
           "text": "お{大事|だいじ}に",
           "reading": "おだいじに",
           "meaning": "cuide-se / melhoras"
+        },
+        {
+          "id": "vocab:pr2_zairyuucard",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{在留|ざいりゅう}カード",
+          "reading": "ざいりゅうかーど",
+          "meaning": "cartão de residência no Japão"
+        },
+        {
+          "id": "vocab:pr2_hokenshou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{保険証|ほけんしょう}",
+          "reading": "ほけんしょう",
+          "meaning": "cartão do seguro de saúde"
+        },
+        {
+          "id": "vocab:pr2_dousureba",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "どうすればいいですか",
+          "reading": "どうすればいいですか",
+          "meaning": "o que devo fazer? / como proceder?"
         }
       ],
       "words": [
@@ -13475,7 +13811,9 @@
         "formula": "注意(ちゅうい) · 危険(きけん) · 禁止(きんし) · 無料(むりょう) · 有料(ゆうりょう) · 受付(うけつけ) · 予約(よやく) · 営業中(えいぎょうちゅう)",
         "summary": "Observe o par 無料 (sem taxa = grátis) vs. 有料 (com taxa = pago), usando o kanji 料 que você já aprendeu.",
         "points": [
-          "〜中 (ちゅう) no fim indica 'em andamento': {営業中|えいぎょうちゅう} (aberto/funcionando), {準備中|じゅんびちゅう} (em preparação / fechado)."
+          "〜中 (ちゅう) no fim indica 'em andamento': {営業中|えいぎょうちゅう} (aberto/funcionando), {準備中|じゅんびちゅう} (em preparação / fechado).",
+          "Reconhecimento rápido: {非常口|ひじょうぐち} (saída de emergência verde) e {禁煙席|きんえんせき} (não-fumantes).",
+          "No trânsito e táxis: {空車|くうしゃ} em vermelho significa táxi livre."
         ]
       },
       "items": [
@@ -13552,6 +13890,30 @@
           "text": "{準備中|じゅんびちゅう}",
           "reading": "じゅんびちゅう",
           "meaning": "em preparação (fechado no momento)"
+        },
+        {
+          "id": "vocab:pr3_hijouguchi",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{非常口|ひじょうぐち}",
+          "reading": "ひじょうぐち",
+          "meaning": "saída de emergência"
+        },
+        {
+          "id": "vocab:pr3_kinenseki",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{禁煙席|きんえんせき}",
+          "reading": "きんえんせき",
+          "meaning": "assento para não-fumantes"
+        },
+        {
+          "id": "vocab:pr3_kuusha",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{空車|くうしゃ}",
+          "reading": "くうしゃ",
+          "meaning": "táxi livre"
         }
       ],
       "sentences": [
@@ -13664,6 +14026,22 @@
           "text": "{楽|たの}しい",
           "reading": "たのしい",
           "meaning": "divertido"
+        },
+        {
+          "id": "vocab:pr4_goukaku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{合格|ごうかく}",
+          "reading": "ごうかく",
+          "meaning": "aprovação em exame"
+        },
+        {
+          "id": "vocab:pr4_mokuhyou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{目標|もくひょう}",
+          "reading": "もくひょう",
+          "meaning": "meta / objetivo"
         }
       ],
       "sentences": [
@@ -14768,6 +15146,1203 @@
       ]
     },
     {
+      "id": "n3_7",
+      "level": "N3",
+      "phase": 10,
+      "kind": "kanji",
+      "script": "kanji",
+      "title": "N3 Lição 7 — Kanji N3 #2: Emoção, mente e decisão",
+      "subtitle": "10 kanji frequentes para expressar sentimentos, memória, confiança e desejos.",
+      "culture": "Em japonês, muitos kanji de emoção trazem o radical 心 (coração) embaixo ou 忄 (coração vertical) à esquerda — identificar esse radical ajuda a deduzir a ideia central mesmo em palavras novas.",
+      "grammarCard": {
+        "title": "O radical 心 / 忄 nos kanji de sentimento",
+        "formula": "感(かん) · 覚(おぼ)える · 忘(わす)れる · 怒(おこ)る · 笑(わら)う · 泣(な)く · 困(こま)る · 驚(おどろ)く · 信(しん)じる · 願(ねが)う",
+        "summary": "感, 忘 e 怒 carregam 心 na base; 覚 e 驚 aparecem em expressões de percepção e surpresa no dia a dia.",
+        "points": [
+          "{感|かん}{動|どう} (emoção profunda), {忘|わす}れ{物|もの} (objeto esquecido), {信|しん}{頼|らい} (confiança).",
+          "お{願|ねが}いします usa 願 (desejar/pedir).",
+          "Trace cada kanji no modo KanjiVG dentro de Prática → Escrita."
+        ]
+      },
+      "items": [
+        {
+          "id": "kj:n3_kan",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "感",
+          "reading": "かん",
+          "meaning": "sentir / emoção",
+          "strokes": 13,
+          "mnemonic": "Coração (心) ressoando ao receber um estímulo (咸)."
+        },
+        {
+          "id": "kj:n3_oboeru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "覚",
+          "reading": "おぼ（える） / かく",
+          "meaning": "lembrar / memorizar / acordar",
+          "strokes": 12,
+          "mnemonic": "Ver (見) algo com atenção até gravar na mente."
+        },
+        {
+          "id": "kj:n3_wasureru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "忘",
+          "reading": "わす（れる） / ぼう",
+          "meaning": "esquecer",
+          "strokes": 7,
+          "mnemonic": "Quando algo morre/desaparece (亡) do coração (心)."
+        },
+        {
+          "id": "kj:n3_okoru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "怒",
+          "reading": "おこ（る） / ど",
+          "meaning": "ficar bravo / raiva",
+          "strokes": 9,
+          "mnemonic": "Escravo/esforço tenso (奴) sobre o coração (心)."
+        },
+        {
+          "id": "kj:n3_warau",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "笑",
+          "reading": "わら（う） / しょう",
+          "meaning": "rir / sorrir",
+          "strokes": 10,
+          "mnemonic": "Bambu (竹) leve dobrando de tanto rir."
+        },
+        {
+          "id": "kj:n3_naku",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "泣",
+          "reading": "な（く） / きゅう",
+          "meaning": "chorar",
+          "strokes": 8,
+          "mnemonic": "Água (氵) escorrendo enquanto alguém está de pé (立)."
+        },
+        {
+          "id": "kj:n3_komaru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "困",
+          "reading": "こま（る） / こん",
+          "meaning": "ficar em apuros / ter problema",
+          "strokes": 7,
+          "mnemonic": "Uma árvore (木) presa dentro de uma caixa (囗)."
+        },
+        {
+          "id": "kj:n3_odoroku",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "驚",
+          "reading": "おどろ（く） / きょう",
+          "meaning": "surpreender-se / assustar-se",
+          "strokes": 22,
+          "mnemonic": "Cavalo (馬) que se assusta em estado de alerta (敬)."
+        },
+        {
+          "id": "kj:n3_shinjiru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "信",
+          "reading": "しん（じる）",
+          "meaning": "acreditar / confiar",
+          "strokes": 9,
+          "mnemonic": "Pessoa (亻) fiel à sua palavra (言)."
+        },
+        {
+          "id": "kj:n3_negau",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "願",
+          "reading": "ねが（う） / がん",
+          "meaning": "desejar / pedir",
+          "strokes": 19,
+          "mnemonic": "Fonte/origem (原) na mente/cabeça (頁) — desejo profundo."
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_kandou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{感|かん}{動|どう}",
+          "reading": "かんどう",
+          "meaning": "emoção / comoção"
+        },
+        {
+          "id": "vocab:n3_wasuremono",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{忘|わす}れ{物|もの}",
+          "reading": "わすれもの",
+          "meaning": "objeto esquecido"
+        },
+        {
+          "id": "vocab:n3_egao",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{笑|え}{顔|がお}",
+          "reading": "えがお",
+          "meaning": "rosto sorridente"
+        },
+        {
+          "id": "vocab:n3_shinpai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{心|しん}{配|ぱい}",
+          "reading": "しんぱい",
+          "meaning": "preocupação"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_7:1",
+          "text": "{彼|かれ}の{話|はなし}に{感|かん}{動|どう}しました。",
+          "meaning": "Fiquei emocionado com a história dele.",
+          "blocks": [
+            "彼の",
+            "話に",
+            "感動しました。"
+          ],
+          "cloze": {
+            "before": "{彼|かれ}の{話|はなし}に",
+            "answer": "{感|かん}{動|どう}",
+            "after": "しました。",
+            "hint": "emoção",
+            "distractors": [
+              "{忘|わす}れ{物|もの}",
+              "{笑|え}{顔|がお}",
+              "{心|しん}{配|ぱい}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_7:2",
+          "text": "{電|でん}{車|しゃ}に{忘|わす}れ{物|もの}をして{困|こま}った。",
+          "meaning": "Esqueci um objeto no trem e fiquei em apuros.",
+          "blocks": [
+            "電車に",
+            "忘れ物をして",
+            "困った。"
+          ],
+          "cloze": {
+            "before": "{電|でん}{車|しゃ}に{忘|わす}れ{物|もの}をして",
+            "answer": "{困|こま}った",
+            "after": "。",
+            "hint": "fiquei em apuros",
+            "distractors": [
+              "{笑|わら}った",
+              "{泣|な}いた",
+              "{願|ねが}った"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_7:3",
+          "text": "{友|とも}だちのことを{信|しん}じています。",
+          "meaning": "Eu confio no meu amigo.",
+          "blocks": [
+            "友だちの",
+            "ことを",
+            "信じています。"
+          ],
+          "cloze": {
+            "before": "{友|とも}だちのことを",
+            "answer": "{信|しん}じて",
+            "after": "います。",
+            "hint": "confiando / acreditando",
+            "distractors": [
+              "{忘|わす}れて",
+              "{怒|おこ}って",
+              "{困|こま}って"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3_8",
+      "level": "N3",
+      "phase": 10,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N3 Lição 8 — Aparência, tendência e julgamento",
+      "subtitle": "Nuances sutis muito cobradas no JLPT N3: 〜っぽい, 〜がち, 〜向け, 〜向き, 〜わけだ e 〜はずがない.",
+      "culture": "Na fala japonesa, afirmar coisas de forma suave usando tendências (〜がち) e deduções (〜わけだ) soa muito mais natural e educado do que julgamentos absolutos.",
+      "grammarCard": {
+        "title": "Tendências e conclusões lógicas",
+        "formula": "〜っぽい (parece / tende a) · 〜がち (costuma acontecer) · 〜向け (voltado para) · 〜向き (adequado a) · 〜わけだ (faz sentido que) · 〜はずがない (impossível que)",
+        "summary": "Repare na diferença: 〜向け indica público-alvo intencional (ex.: livro para crianças), enquanto 〜向き indica adequação natural (ex.: roupa boa para o verão).",
+        "points": [
+          "{忘|わす}れっぽい = esquecido (traço frequente); {怒|おこ}りっぽい = irritadiço.",
+          "{休|やす}みがち = costuma faltar (tendência negativa).",
+          "そんな{高|たか}いはずがない = não tem como ser tão caro."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n3_ppoi",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜っぽい",
+          "reading": "っぽい",
+          "meaning": "parece / com jeitão de / propenso a",
+          "formula": "[N / Adj-い / V-ます] + っぽい",
+          "audio": "わすれっぽい"
+        },
+        {
+          "id": "gram:n3_gachi",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜がち",
+          "reading": "がち",
+          "meaning": "tende a (geralmente algo indesejado)",
+          "formula": "[N / V-ます] + がちだ",
+          "audio": "やすみがちです"
+        },
+        {
+          "id": "gram:n3_muke",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜{向|む}け",
+          "reading": "むけ",
+          "meaning": "feito/planejado para (público-alvo)",
+          "formula": "[Substantivo] + 向け(だ/の)",
+          "audio": "こどもむけ"
+        },
+        {
+          "id": "gram:n3_muki",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜{向|む}き",
+          "reading": "むき",
+          "meaning": "adequado/apropriado para",
+          "formula": "[Substantivo] + 向き(だ/の)",
+          "audio": "なつむき"
+        },
+        {
+          "id": "gram:n3_wakeda",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜わけだ",
+          "reading": "わけだ",
+          "meaning": "não é à toa que / faz sentido que",
+          "formula": "[Forma simples] + わけだ",
+          "audio": "さむいわけだ"
+        },
+        {
+          "id": "gram:n3_hazuganai",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜はずがない",
+          "reading": "はずがない",
+          "meaning": "não há chance de / impossível que",
+          "formula": "[Forma simples] + はずがない",
+          "audio": "そんなはずがない"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_kaze_hiku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{風|か}{邪|ぜ}を{引|ひ}く",
+          "reading": "かぜをひく",
+          "meaning": "pegar um resfriado"
+        },
+        {
+          "id": "vocab:n3_kodomomuke",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{子|こ}ども{向|む}け",
+          "reading": "こどもむけ",
+          "meaning": "voltado para crianças"
+        },
+        {
+          "id": "vocab:n3_shoshinsha",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{初|しょ}{心|しん}{者|しゃ}",
+          "reading": "しょしんしゃ",
+          "meaning": "iniciante"
+        },
+        {
+          "id": "vocab:n3_rutto_nattoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{納|なっ}{得|とく}する",
+          "reading": "なっとくする",
+          "meaning": "compreender / aceitar com lógica"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_8:1",
+          "text": "この{本|ほん}は{初|しょ}{心|しん}{者|しゃ}{向|む}けに{書|か}かれています。",
+          "meaning": "Este livro foi escrito para iniciantes.",
+          "blocks": [
+            "この本は",
+            "初心者向けに",
+            "書かれています。"
+          ],
+          "cloze": {
+            "before": "この{本|ほん}は{初|しょ}{心|しん}{者|しゃ}",
+            "answer": "{向|む}け",
+            "after": "に{書|か}かれています。",
+            "hint": "voltado para",
+            "distractors": [
+              "がち",
+              "っぽい",
+              "わけ"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_8:2",
+          "text": "{冬|ふゆ}は{風|か}{邪|ぜ}を{引|ひ}きがちです。",
+          "meaning": "No inverno costumamos pegar resfriado.",
+          "blocks": [
+            "冬は",
+            "風邪を",
+            "引きがちです。"
+          ],
+          "cloze": {
+            "before": "{冬|ふゆ}は{風|か}{邪|ぜ}を{引|ひ}き",
+            "answer": "がち",
+            "after": "です。",
+            "hint": "tende a",
+            "distractors": [
+              "むけ",
+              "っぽい",
+              "わけ"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_8:3",
+          "text": "{雪|ゆき}が{降|ふ}っているから、{寒|さむ}いわけだ。",
+          "meaning": "Como está nevando, faz sentido estar frio.",
+          "blocks": [
+            "雪が降っているから、",
+            "寒い",
+            "わけだ。"
+          ],
+          "cloze": {
+            "before": "{雪|ゆき}が{降|ふ}っているから、{寒|さむ}い",
+            "answer": "わけだ",
+            "after": "。",
+            "hint": "faz sentido que",
+            "distractors": [
+              "はずがない",
+              "がちだ",
+              "むきだ"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3_9",
+      "level": "N3",
+      "phase": 10,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N3 Lição 9 — Condições, contraste e opinião",
+      "subtitle": "Estruturas argumentativas essenciais para o N3: 〜さえ〜ば, 〜たとえ〜ても, 〜といっても, 〜わりに e 〜くせに.",
+      "culture": "Usar 〜わりに para elogios relativos ('para um restaurante barato, é ótimo') e 〜といっても para suavizar expectativas é marca registrada de quem já conversa com fluência.",
+      "grammarCard": {
+        "title": "Condições fortes e contrastes naturais",
+        "formula": "〜さえ〜ば (bastando X) · たとえ〜ても (mesmo que) · 〜といっても (embora diga X) · 〜わりに (para/apesar de) · 〜くせに (apesar de — tom crítico)",
+        "summary": "Note o registro: 〜くせに tem forte tom de crítica ou reclamação entre conhecidos; evite usá-lo com superiores.",
+        "points": [
+          "お金さえあれば = basta ter dinheiro.",
+          "日本語が上手だといっても、まだN3です = embora digam que falo bem, ainda estou no N3.",
+          "値段のわりにおいしい = pelo preço, está muito gostoso."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n3_saeba",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜さえ〜ば",
+          "reading": "さえ〜ば",
+          "meaning": "desde que / bastando que",
+          "formula": "[N] さえ + [V-ば / い-ければ / なら]",
+          "audio": "じかんさえあれば"
+        },
+        {
+          "id": "gram:n3_tatoetemo",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "たとえ〜ても",
+          "reading": "たとえ〜ても",
+          "meaning": "mesmo que / ainda que",
+          "formula": "たとえ + [V-て / い-くて / N-で] + も",
+          "audio": "たとえあめでも"
+        },
+        {
+          "id": "gram:n3_toittemo",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜といっても",
+          "reading": "といっても",
+          "meaning": "embora se diga que / na prática",
+          "formula": "[Forma simples] + といっても",
+          "audio": "にほんごといっても"
+        },
+        {
+          "id": "gram:n3_warini",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜わりに",
+          "reading": "わりに",
+          "meaning": "para (considerando X) / relativamente",
+          "formula": "[N-の / V / Adj] + わりに",
+          "audio": "ねだんのわりにおいしい"
+        },
+        {
+          "id": "gram:n3_kuseni",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜くせに",
+          "reading": "くせに",
+          "meaning": "apesar de (crítica/irritação)",
+          "formula": "[N-の / V / Adj] + くせに",
+          "audio": "しっているくせに"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_nedan",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{値|ね}{段|だん}",
+          "reading": "ねだん",
+          "meaning": "preço"
+        },
+        {
+          "id": "vocab:n3_kenkou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{健|けん}{康|こう}",
+          "reading": "けんこう",
+          "meaning": "saúde"
+        },
+        {
+          "id": "vocab:n3_doryoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{努|ど}{力|りょく}",
+          "reading": "どりょく",
+          "meaning": "esforço"
+        },
+        {
+          "id": "vocab:n3_kekka",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{結|けっ}{果|か}",
+          "reading": "けっか",
+          "meaning": "resultado"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_9:1",
+          "text": "この{店|みせ}は{値|ね}{段|だん}のわりにとてもおいしいです。",
+          "meaning": "Este restaurante é muito gostoso pelo preço.",
+          "blocks": [
+            "この店は",
+            "値段のわりに",
+            "とてもおいしいです。"
+          ],
+          "cloze": {
+            "before": "この{店|みせ}は{値|ね}{段|だん}の",
+            "answer": "わりに",
+            "after": "とてもおいしいです。",
+            "hint": "relativamente / pelo preço",
+            "distractors": [
+              "くせに",
+              "さえ",
+              "といっても"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_9:2",
+          "text": "{健|けん}{康|こう}さえあれば、{何|なに}でもできます。",
+          "meaning": "Desde que se tenha saúde, é possível fazer qualquer coisa.",
+          "blocks": [
+            "健康さえ",
+            "あれば、",
+            "何でもできます。"
+          ],
+          "cloze": {
+            "before": "{健|けん}{康|こう}",
+            "answer": "さえ",
+            "after": "あれば、{何|なに}でもできます。",
+            "hint": "bastando / desde que",
+            "distractors": [
+              "わりに",
+              "くせに",
+              "ほど"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_9:3",
+          "text": "たとえ{難|むずか}しくても、{諦|あきら}めません。",
+          "meaning": "Mesmo que seja difícil, não vou desistir.",
+          "blocks": [
+            "たとえ",
+            "難しくても、",
+            "諦めません。"
+          ],
+          "cloze": {
+            "before": "",
+            "answer": "たとえ",
+            "after": "{難|むずか}しくても、{諦|あきら}めません。",
+            "hint": "mesmo que",
+            "distractors": [
+              "わりに",
+              "もし",
+              "たぶん"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3_10",
+      "level": "N3",
+      "phase": 10,
+      "kind": "kanji",
+      "script": "kanji",
+      "title": "N3 Lição 10 — Kanji N3 #3: Sociedade, trabalho e comunicação",
+      "subtitle": "10 kanji essenciais para notícias, compromissos, trabalho e conversas do dia a dia.",
+      "culture": "No Japão, a combinação 連絡 (れんらく — entrar em contato) e 予約 (よやく — reserva/compromisso) aparece constantemente em aplicativos, hotéis, clínicas e ambientes de trabalho.",
+      "grammarCard": {
+        "title": "Compostos produtivos do N3",
+        "formula": "職(しょく) · 務(つと)める · 経(けい) · 済(す)む · 報(ほう) · 連(れん) · 絡(らく) · 予(よ) · 約(やく) · 議(ぎ)",
+        "summary": "Aprenda em pares: 経済 (economia), 連絡 (contato), 予約 (reserva), 会議 (reunião) e 情報 (informação).",
+        "points": [
+          "{連|れん}{絡|らく}する = entrar em contato; {予|よ}{約|やく}する = fazer reserva.",
+          "{会|かい}{議|ぎ} = reunião; {議|ぎ}{論|ろん} = debate.",
+          "{職|しょく}{場|ば} = local de trabalho; {経|けい}{験|けん} = experiência."
+        ]
+      },
+      "items": [
+        {
+          "id": "kj:n3_shoku",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "職",
+          "reading": "しょく",
+          "meaning": "emprego / profissão",
+          "strokes": 18,
+          "mnemonic": "Ouvido (耳) atento às instruções da função."
+        },
+        {
+          "id": "kj:n3_tsutomeru",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "務",
+          "reading": "つと（める） / む",
+          "meaning": "dever / tarefa / serviço",
+          "strokes": 11,
+          "mnemonic": "Esforço constante com força (力) no trabalho."
+        },
+        {
+          "id": "kj:n3_kei",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "経",
+          "reading": "へ（る） / けい",
+          "meaning": "passar por / experiência / economia",
+          "strokes": 11,
+          "mnemonic": "Fio (糸) que atravessa e tece uma trajetória."
+        },
+        {
+          "id": "kj:n3_sumu",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "済",
+          "reading": "す（む） / さい",
+          "meaning": "concluir / quitar / economia",
+          "strokes": 11,
+          "mnemonic": "Água (氵) limpa e ordenada após resolver."
+        },
+        {
+          "id": "kj:n3_hou",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "報",
+          "reading": "ほう / むく（いる）",
+          "meaning": "relatório / informar / notícia",
+          "strokes": 12,
+          "mnemonic": "Ação e resposta que geram retorno ou notícia."
+        },
+        {
+          "id": "kj:n3_ren",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "連",
+          "reading": "つ（れる） / れん",
+          "meaning": "ligar / conectar / levar junto",
+          "strokes": 10,
+          "mnemonic": "Veículo (車) seguindo pelo caminho (辶) em fila."
+        },
+        {
+          "id": "kj:n3_raku",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "絡",
+          "reading": "から（む） / らく",
+          "meaning": "enredar / conectar / contato",
+          "strokes": 12,
+          "mnemonic": "Fio (糸) que liga cada pessoa (各)."
+        },
+        {
+          "id": "kj:n3_yo",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "予",
+          "reading": "よ / あらかじ（め）",
+          "meaning": "previamente / antecipar",
+          "strokes": 4,
+          "mnemonic": "Sinal simples indicando algo marcado antes."
+        },
+        {
+          "id": "kj:n3_yaku",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "約",
+          "reading": "やく",
+          "meaning": "promessa / reserva / cerca de",
+          "strokes": 9,
+          "mnemonic": "Fio (糸) atando um compromisso firme."
+        },
+        {
+          "id": "kj:n3_gi",
+          "kind": "kanji",
+          "script": "kanji",
+          "text": "議",
+          "reading": "ぎ",
+          "meaning": "deliberar / reunião / discussão",
+          "strokes": 20,
+          "mnemonic": "Palavras (言) com justiça (義) em conselho."
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_keizai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{経|けい}{済|ざい}",
+          "reading": "けいざい",
+          "meaning": "economia"
+        },
+        {
+          "id": "vocab:n3_renraku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{連|れん}{絡|らく}",
+          "reading": "れんらく",
+          "meaning": "contato / aviso"
+        },
+        {
+          "id": "vocab:n3_yoyaku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{予|よ}{約|やく}",
+          "reading": "よやく",
+          "meaning": "reserva"
+        },
+        {
+          "id": "vocab:n3_kaigi",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{会|かい}{議|ぎ}",
+          "reading": "かいぎ",
+          "meaning": "reunião"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_10:1",
+          "text": "{明日|あした}の{会|かい}{議|ぎ}について{連|れん}{絡|らく}します。",
+          "meaning": "Entrarei em contato sobre a reunião de amanhã.",
+          "blocks": [
+            "明日の",
+            "会議について",
+            "連絡します。"
+          ],
+          "cloze": {
+            "before": "{明日|あした}の{会|かい}{議|ぎ}について",
+            "answer": "{連|れん}{絡|らく}",
+            "after": "します。",
+            "hint": "contato",
+            "distractors": [
+              "{予|よ}{約|やく}",
+              "{経|けい}{済|ざい}",
+              "{感|かん}{動|どう}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_10:2",
+          "text": "ホテルの{予|よ}{約|やく}はもう{済|す}みました。",
+          "meaning": "A reserva do hotel já está concluída.",
+          "blocks": [
+            "ホテルの",
+            "予約は",
+            "もう済みました。"
+          ],
+          "cloze": {
+            "before": "ホテルの",
+            "answer": "{予|よ}{約|やく}",
+            "after": "はもう{済|す}みました。",
+            "hint": "reserva",
+            "distractors": [
+              "{会|かい}{議|ぎ}",
+              "{連|れん}{絡|らく}",
+              "{経|けい}{験|けん}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_10:3",
+          "text": "{日|に}{本|ほん}の{経|けい}{済|ざい}ニュースを{毎|まい}{日|にち}{読|よ}みます。",
+          "meaning": "Leio notícias de economia do Japão todos os dias.",
+          "blocks": [
+            "日本の",
+            "経済ニュースを",
+            "毎日読みます。"
+          ],
+          "cloze": {
+            "before": "{日|に}{本|ほん}の",
+            "answer": "{経|けい}{済|ざい}",
+            "after": "ニュースを{毎|まい}{日|にち}{読|よ}みます。",
+            "hint": "economia",
+            "distractors": [
+              "{笑|え}{顔|がお}",
+              "{予|よ}{約|やく}",
+              "{心|しん}{配|ぱい}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3_11",
+      "level": "N3",
+      "phase": 10,
+      "kind": "vocab",
+      "script": "hiragana",
+      "title": "N3 Lição 11 — Onomatopeias essenciais (オノマトペ)",
+      "subtitle": "As 8 expressões de som e sensação mais usadas na conversa japonesa real.",
+      "culture": "O japonês possui milhares de onomatopeias de estado (gitaigo) que substituem adjetivos inteiros. Elas são onipresentes em mangás, séries, esportes e conversas entre amigos.",
+      "grammarCard": {
+        "title": "Como usar onomatopeias na frase",
+        "formula": "[Onomatopeia] + する / と / に / だ",
+        "summary": "As 3 famílias (Desvendando): 擬声語 (Giseigo — vozes/animais), 擬音語 (Giongo — sons físicos) e 擬態語 (Gitaigo — estados, sensações e texturas). Consoantes surdas soam leves (すっきり); sonoras soam intensas (ざあざあ, ぎりぎり).",
+        "points": [
+          "わくわく (empolgado) vs. どきどき (coração disparado / nervoso).",
+          "ぎりぎり (por um triz / em cima da hora) vs. ぴったり (encaixe perfeito).",
+          "のんびり (relaxado, sem pressa) vs. すっきり (revigorado / mente clara).",
+          "Saúde e mesa (NHK): {頭|あたま}がずきずきします (dor latejante), {お腹|なか}がぺこぺこ (faminto), あっさり (sabor leve) vs. こってり (encorpado)."
+        ]
+      },
+      "items": [
+        {
+          "id": "vocab:n3_wakuwaku",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "わくわく",
+          "reading": "わくわく",
+          "meaning": "empolgado / animado de expectativa"
+        },
+        {
+          "id": "vocab:n3_dokidoki",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "どきどき",
+          "reading": "どきどき",
+          "meaning": "coração acelerado / nervoso"
+        },
+        {
+          "id": "vocab:n3_iraira",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "いらいら",
+          "reading": "いらいら",
+          "meaning": "irritado / impaciente"
+        },
+        {
+          "id": "vocab:n3_girigiri",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ぎりぎり",
+          "reading": "ぎりぎり",
+          "meaning": "em cima da hora / por um triz"
+        },
+        {
+          "id": "vocab:n3_pittari",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ぴったり",
+          "reading": "ぴったり",
+          "meaning": "exato / encaixe perfeito"
+        },
+        {
+          "id": "vocab:n3_shikkari",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "しっかり",
+          "reading": "しっかり",
+          "meaning": "com firmeza / direitinho"
+        },
+        {
+          "id": "vocab:n3_nonbiri",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "のんびり",
+          "reading": "のんびり",
+          "meaning": "tranquilo / sem pressa"
+        },
+        {
+          "id": "vocab:n3_sukkiri",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "すっきり",
+          "reading": "すっきり",
+          "meaning": "revigorado / aliviado / limpo"
+        },
+        {
+          "id": "vocab:n3_pekopeko",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ぺこぺこ",
+          "reading": "ぺこぺこ",
+          "meaning": "faminto / morrendo de fome"
+        },
+        {
+          "id": "vocab:n3_zukizuki",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ずきずき",
+          "reading": "ずきずき",
+          "meaning": "dor latejante (ex.: cabeça)"
+        },
+        {
+          "id": "vocab:n3_perapera",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ぺらぺら",
+          "reading": "ぺらぺら",
+          "meaning": "fluente / falando sem travar"
+        },
+        {
+          "id": "vocab:n3_assari",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "あっさり",
+          "reading": "あっさり",
+          "meaning": "sabor leve e suave"
+        },
+        {
+          "id": "vocab:n3_kotteri",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "こってり",
+          "reading": "こってり",
+          "meaning": "sabor encorpado / oleoso"
+        },
+        {
+          "id": "vocab:n3_fuwafuwa",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ふわふわ",
+          "reading": "ふわふわ",
+          "meaning": "macio, fofo e leve"
+        },
+        {
+          "id": "vocab:n3_pikapika",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ぴかぴか",
+          "reading": "ぴかぴか",
+          "meaning": "brilhando de limpo / novinho"
+        },
+        {
+          "id": "vocab:n3_zaazaa",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "ざあざあ",
+          "reading": "ざあざあ",
+          "meaning": "chuva forte / torrencial"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_shuumatsu",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{週|しゅう}{末|まつ}",
+          "reading": "しゅうまつ",
+          "meaning": "fim de semana"
+        },
+        {
+          "id": "vocab:n3_maniau",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{間|ま}に{合|あ}う",
+          "reading": "まにあう",
+          "meaning": "chegar a tempo"
+        },
+        {
+          "id": "vocab:n3_kibun",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{気|き}{分|ぶん}",
+          "reading": "きぶん",
+          "meaning": "humor / sensação"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_11:1",
+          "text": "{電|でん}{車|しゃ}にぎりぎり{間|ま}に{合|あ}いました。",
+          "meaning": "Cheguei ao trem bem em cima da hora.",
+          "blocks": [
+            "電車に",
+            "ぎりぎり",
+            "間に合いました。"
+          ],
+          "cloze": {
+            "before": "{電|でん}{車|しゃ}に",
+            "answer": "ぎりぎり",
+            "after": "{間|ま}に{合|あ}いました。",
+            "hint": "por um triz / em cima da hora",
+            "distractors": [
+              "のんびり",
+              "ぴったり",
+              "わくわく"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_11:2",
+          "text": "{週|しゅう}{末|まつ}は{家|いえ}でのんびり{休|やす}みたいです。",
+          "meaning": "No fim de semana quero descansar tranquilamente em casa.",
+          "blocks": [
+            "週末は",
+            "家で",
+            "のんびり休みたいです。"
+          ],
+          "cloze": {
+            "before": "{週|しゅう}{末|まつ}は{家|いえ}で",
+            "answer": "のんびり",
+            "after": "{休|やす}みたいです。",
+            "hint": "tranquilamente",
+            "distractors": [
+              "いらいら",
+              "ぎりぎり",
+              "どきどき"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_11:3",
+          "text": "{日|に}{本|ほん}{旅|りょ}{行|こう}が{楽|たの}しみでわくわくしています。",
+          "meaning": "Estou empolgado de expectativa para a viagem ao Japão.",
+          "blocks": [
+            "日本旅行が",
+            "楽しみで",
+            "わくわくしています。"
+          ],
+          "cloze": {
+            "before": "{日|に}{本|ほん}{旅|りょ}{行|こう}が{楽|たの}しみで",
+            "answer": "わくわく",
+            "after": "しています。",
+            "hint": "empolgado",
+            "distractors": [
+              "いらいら",
+              "ぴったり",
+              "しっかり"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n3_12",
+      "level": "N3",
+      "phase": 10,
+      "kind": "vocab",
+      "script": "mixed",
+      "title": "N3 Lição 12 — Diálogo real: saúde, farmácia e imprevistos",
+      "subtitle": "Vocabulário prático para explicar sintomas, pedir remédio e reagir a imprevistos em japonês natural.",
+      "culture": "Em farmácias japonesas (薬局 ou ドラッグストア), é comum existir um farmacêutico disponível para indicar remédios sem receita (市販薬) a partir dos seus sintomas.",
+      "grammarCard": {
+        "title": "Descrevendo sintomas de forma clara",
+        "formula": "[Parte do corpo] が {痛|いた}い / [Sintoma] が ある / いつから [症状]",
+        "summary": "Combine partes do corpo + が痛い / が重い e use 〜ようにしてください ('procure fazer X') para entender orientações médicas.",
+        "points": [
+          "{熱|ねつ}がある (estar com febre), {喉|のど}が{痛|いた}い (dor de garganta), {咳|せき}が{出|で}る (ter tosse).",
+          "{食|しょく}{後|ご}に{飲|の}んでください = tome após a refeição.",
+          "お{大|だい}{事|じ}に = melhoras! (expressão padrão de cuidado)."
+        ]
+      },
+      "items": [
+        {
+          "id": "vocab:n3_shoujou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{症|しょう}{状|じょう}",
+          "reading": "しょうじょう",
+          "meaning": "sintoma"
+        },
+        {
+          "id": "vocab:n3_netsu",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{熱|ねつ}がある",
+          "reading": "ねつがある",
+          "meaning": "estar com febre"
+        },
+        {
+          "id": "vocab:n3_nodo_itai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{喉|のど}が{痛|いた}い",
+          "reading": "のどがいたい",
+          "meaning": "estar com dor de garganta"
+        },
+        {
+          "id": "vocab:n3_yakkyoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{薬|やっ}{局|きょく}",
+          "reading": "やっきょく",
+          "meaning": "farmácia"
+        },
+        {
+          "id": "vocab:n3_shokugo",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{食|しょく}{後|ご}",
+          "reading": "しょくご",
+          "meaning": "após a refeição"
+        },
+        {
+          "id": "vocab:n3_odaijini",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "お{大|だい}{事|じ}に",
+          "reading": "おだいじに",
+          "meaning": "melhoras / cuide-se bem"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n3_seki",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{咳|せき}",
+          "reading": "せき",
+          "meaning": "tosse"
+        },
+        {
+          "id": "vocab:n3_hoken",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{保|ほ}{険|けん}",
+          "reading": "ほけん",
+          "meaning": "seguro / plano de saúde"
+        },
+        {
+          "id": "vocab:n3_guai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{具|ぐ}{合|あい}",
+          "reading": "ぐあい",
+          "meaning": "condição física / disposição"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n3_12:1",
+          "text": "{昨日|きのう}から{喉|のど}が{痛|いた}くて{熱|ねつ}があります。",
+          "meaning": "Desde ontem estou com dor de garganta e febre.",
+          "blocks": [
+            "昨日から",
+            "喉が痛くて",
+            "熱があります。"
+          ],
+          "cloze": {
+            "before": "{昨日|きのう}から{喉|のど}が{痛|いた}くて",
+            "answer": "{熱|ねつ}",
+            "after": "があります。",
+            "hint": "febre",
+            "distractors": [
+              "{薬|やっ}{局|きょく}",
+              "{食|しょく}{後|ご}",
+              "{保|ほ}{険|けん}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_12:2",
+          "text": "この{薬|くすり}は{食|しょく}{後|ご}に{飲|の}むようにしてください。",
+          "meaning": "Por favor, procure tomar este remédio após a refeição.",
+          "blocks": [
+            "この薬は",
+            "食後に",
+            "飲むようにしてください。"
+          ],
+          "cloze": {
+            "before": "この{薬|くすり}は",
+            "answer": "{食|しょく}{後|ご}",
+            "after": "に{飲|の}むようにしてください。",
+            "hint": "após a refeição",
+            "distractors": [
+              "{症|しょう}{状|じょう}",
+              "{薬|やっ}{局|きょく}",
+              "{週|しゅう}{末|まつ}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n3_12:3",
+          "text": "{無|む}{理|り}をしないで、どうぞお{大|だい}{事|じ}に。",
+          "meaning": "Não force demais, estimo suas melhoras.",
+          "blocks": [
+            "無理をしないで、",
+            "どうぞ",
+            "お大事に。"
+          ],
+          "cloze": {
+            "before": "{無|む}{理|り}をしないで、どうぞ",
+            "answer": "お{大|だい}{事|じ}に",
+            "after": "。",
+            "hint": "melhoras",
+            "distractors": [
+              "よろしく",
+              "ごめん",
+              "おつかれ"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "n2_1",
       "level": "N2",
       "phase": 11,
@@ -15593,7 +17168,7 @@
       "sentences": [
         {
           "id": "sent:n2_5:1",
-          "text": "スケジュールの{点|てん}だけ、もう少し{調整|ちょうせい}していただけますか。",
+          "text": "スケジュールの{点|てん}だけ、もう{少|すこ}し{調整|ちょうせい}していただけますか。",
           "meaning": "Poderia ajustar um pouco mais apenas a questão do cronograma?",
           "blocks": [
             "スケジュールの点だけ、",
@@ -15602,7 +17177,7 @@
             "いただけますか。"
           ],
           "cloze": {
-            "before": "スケジュールの{点|てん}だけ、もう少し",
+            "before": "スケジュールの{点|てん}だけ、もう{少|すこ}し",
             "answer": "{調整|ちょうせい}して",
             "after": "いただけますか。",
             "hint": "ajustar",
@@ -15632,1961 +17207,6 @@
               "むしろ",
               "ところが",
               "{結局|けっきょく}"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n1_1",
-      "level": "N1",
-      "phase": 12,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N1 Lição 1 — Grau extremo, limite e causa formal",
-      "subtitle": "Alta precisão do N1: 極まりない, の至り, に至る, をもって, ゆえに e からして.",
-      "culture": "Em comunicados oficiais de encerramento de lojas ou cerimônias de premiação no Japão, {本日|ほんじつ}をもって ('a partir de hoje') e {光栄|こうえい}の{至|いた}り ('a maior honra') são padrão clássico.",
-      "grammarCard": {
-        "title": "Nuances formais e literárias de intensidade",
-        "formula": "{極|きわ}まりない (extremamente) · の{至|いた}り (auge) · に{至|いた}る (chegar ao ponto) · をもって (com / a partir de) · ゆえに (devido a) · からして (a começar por)",
-        "summary": "Estas estruturas elevam o registro para discurso formal, jornalismo, literatura e ensaios.",
-        "points": [
-          "{彼|かれ}の{態度|たいど}は{失礼|しつれい}{極|きわ}まりない = A atitude dele é extremamente grosseira.",
-          "{光栄|こうえい}の{至|いた}りです = É a maior honra possível.",
-          "{本日|ほんじつ}をもって、{閉店|へいてん}させていただきます = A partir de hoje, encerramos nossas atividades.",
-          "{彼|かれ}は{服装|ふくそう}からして{普通|ふつう}ではない = Já a começar pela roupa, ele não é comum."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n1_kiwamarinai",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "〜{極|きわ}まりない",
-          "reading": "きわまりない",
-          "meaning": "extremamente / no limite máximo",
-          "formula": "[Adj な / い] + 極まりない",
-          "audio": "しつれいきわまりない"
-        },
-        {
-          "id": "gram:n1_noitari",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "〜の{至|いた}り",
-          "reading": "のいたり",
-          "meaning": "o auge de (emoções formais: honra, gratidão)",
-          "formula": "[Nome] + の至りです",
-          "audio": "こうえいのいたりです"
-        },
-        {
-          "id": "gram:n1_niitaru",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "〜に{至|いた}る",
-          "reading": "にいたる",
-          "meaning": "chegar ao ponto extremo de",
-          "formula": "[Forma dic. / Nome] + に至る",
-          "audio": "けつまつにいたった"
-        },
-        {
-          "id": "gram:n1_womotte",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜をもって",
-          "reading": "をもって",
-          "meaning": "por meio de / a partir de (encerramento formal)",
-          "formula": "[Data / Meio] + をもって",
-          "audio": "ほんじつをもって"
-        },
-        {
-          "id": "gram:n1_yueni",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜ゆえに",
-          "reading": "ゆえに",
-          "meaning": "devido a / por causa de (literário/formal)",
-          "formula": "[Forma simples / Nome] + ゆえに",
-          "audio": "わかさゆえに"
-        },
-        {
-          "id": "gram:n1_karashite",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜からして",
-          "reading": "からして",
-          "meaning": "já a começar por (primeiro indício revelador)",
-          "formula": "[Nome] + からして",
-          "audio": "ふくそうからして"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n1_taido",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{態度|たいど}",
-          "reading": "たいど",
-          "meaning": "atitude / postura"
-        },
-        {
-          "id": "vocab:n1_kouei",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{光栄|こうえい}",
-          "reading": "こうえい",
-          "meaning": "honra / privilégio"
-        },
-        {
-          "id": "vocab:n1_heiten",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{閉店|へいてん}",
-          "reading": "へいてん",
-          "meaning": "fechamento definitivo de loja"
-        },
-        {
-          "id": "vocab:n1_fukusou",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{服装|ふくそう}",
-          "reading": "ふくそう",
-          "meaning": "vestimenta / roupa"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n1_1:1",
-          "text": "{彼|かれ}の{態度|たいど}は{失礼|しつれい}{極|きわ}まりない。",
-          "meaning": "A atitude dele é extremamente grosseira.",
-          "blocks": [
-            "彼の態度は",
-            "失礼",
-            "極まりない。"
-          ],
-          "cloze": {
-            "before": "{彼|かれ}の{態度|たいど}は{失礼|しつれい}",
-            "answer": "{極|きわ}まりない",
-            "after": "。",
-            "hint": "extremamente",
-            "distractors": [
-              "の{至|いた}り",
-              "をもって",
-              "からして"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_1:2",
-          "text": "{本日|ほんじつ}をもって、{閉店|へいてん}させていただきます。",
-          "meaning": "Com o dia de hoje, encerramos nossas atividades.",
-          "blocks": [
-            "本日をもって、",
-            "閉店",
-            "させていただきます。"
-          ],
-          "cloze": {
-            "before": "{本日|ほんじつ}",
-            "answer": "をもって",
-            "after": "、{閉店|へいてん}させていただきます。",
-            "hint": "a partir de (formal)",
-            "distractors": [
-              "ゆえに",
-              "からして",
-              "の{至|いた}り"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_1:3",
-          "text": "{彼|かれ}は{服装|ふくそう}からして{普通|ふつう}ではない。",
-          "meaning": "Já a começar pela roupa, ele não é comum.",
-          "blocks": [
-            "彼は",
-            "服装からして",
-            "普通ではない。"
-          ],
-          "cloze": {
-            "before": "{彼|かれ}は{服装|ふくそう}",
-            "answer": "からして",
-            "after": "{普通|ふつう}ではない。",
-            "hint": "a começar por",
-            "distractors": [
-              "をもって",
-              "ゆえに",
-              "に{至|いた}る"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n1_2",
-      "level": "N1",
-      "phase": 12,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N1 Lição 2 — Concessão, contraste e negação enfática",
-      "subtitle": "Expressar ressalvas e firmeza com とはいえ, ながらも, ものを, ならまだしも, をよそに, までもない e べくもない.",
-      "culture": "O N1 diferencia com precisão cirúrgica o que não é necessário (〜までもない) do que é totalmente impossível (〜べくもない).",
-      "grammarCard": {
-        "title": "Concessão refinada e negação absoluta",
-        "formula": "とはいえ (embora seja verdade) · ながらも (apesar de) · をよそに (indiferente a) · までもない (nem precisa) · べくもない (impossível)",
-        "summary": "Repare no contraste direto: {行|い}くまでもない (nem precisa ir) vs. {知|し}るべくもない (não há a menor possibilidade de saber).",
-        "points": [
-          "{春|はる}になったとはいえ、{朝晩|あさばん}はまだ{寒|さむ}い = Embora já seja primavera, manhãs e noites ainda são frias.",
-          "{狭|せま}いながらも、{住|す}みやすい{部屋|へや}だ = Embora seja pequeno, é um quarto confortável.",
-          "{周囲|しゅうい}の{反対|はんたい}をよそに、{独自|どくじ}の{道|みち}を{進|すす}んだ = Indiferente à oposição ao redor, seguiu seu próprio caminho.",
-          "{五分|ごふん}の{遅刻|ちこく}ならまだしも = Cinco minutos de atraso ainda vá lá, mas..."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n1_towaie",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜とはいえ",
-          "reading": "とはいえ",
-          "meaning": "embora seja verdade que (ressalva ponderada)",
-          "formula": "[Forma simples / Nome] + とはいえ",
-          "audio": "はるになったとはいえ"
-        },
-        {
-          "id": "gram:n1_nagaramo",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜ながらも",
-          "reading": "ながらも",
-          "meaning": "embora / apesar de (mesmo sujeito)",
-          "formula": "[Raiz ます / Adj / Nome] + ながらも",
-          "audio": "せまいながらも"
-        },
-        {
-          "id": "gram:n1_naramadashimo",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜ならまだしも",
-          "reading": "ならまだしも",
-          "meaning": "se fosse apenas X ainda vá lá, mas Y é demais",
-          "formula": "[Nome / Forma simples] + ならまだしも",
-          "audio": "ごふんのちこくならまだしも"
-        },
-        {
-          "id": "gram:n1_woyosoni",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜をよそに",
-          "reading": "をよそに",
-          "meaning": "ignorando completamente / indiferente a",
-          "formula": "[Nome] + をよそに",
-          "audio": "はんたいをよそに"
-        },
-        {
-          "id": "gram:n1_mademonai",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜までもない",
-          "reading": "までもない",
-          "meaning": "não há nem necessidade de se dar ao trabalho de",
-          "formula": "[Forma dic.] + までもない",
-          "audio": "いくまでもない"
-        },
-        {
-          "id": "gram:n1_bekumonai",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜べくもない",
-          "reading": "べくもない",
-          "meaning": "não há a menor possibilidade de",
-          "formula": "[Forma dic.] + べくもない",
-          "audio": "しるべくもない"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n1_asaban",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{朝晩|あさばん}",
-          "reading": "あさばん",
-          "meaning": "manhãs e noites"
-        },
-        {
-          "id": "vocab:n1_hantai",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{反対|はんたい}",
-          "reading": "はんたい",
-          "meaning": "oposição / contrário"
-        },
-        {
-          "id": "vocab:n1_wazawaza",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "わざわざ",
-          "reading": "わざわざ",
-          "meaning": "de propósito / dando-se ao trabalho"
-        },
-        {
-          "id": "vocab:n1_shingi",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{真偽|しんぎ}",
-          "reading": "しんぎ",
-          "meaning": "veracidade (verdade ou mentira)"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n1_2:1",
-          "text": "{春|はる}になったとはいえ、{朝晩|あさばん}はまだ{寒|さむ}い。",
-          "meaning": "Embora já seja primavera, as manhãs e noites ainda são frias.",
-          "blocks": [
-            "春になった",
-            "とはいえ、",
-            "朝晩はまだ",
-            "寒い。"
-          ],
-          "cloze": {
-            "before": "{春|はる}になった",
-            "answer": "とはいえ",
-            "after": "、{朝晩|あさばん}はまだ{寒|さむ}い。",
-            "hint": "embora seja verdade",
-            "distractors": [
-              "までもない",
-              "べくもない",
-              "をよそに"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_2:2",
-          "text": "わざわざ{行|い}くまでもない。{電話|でんわ}で{十分|じゅうぶん}だ。",
-          "meaning": "Nem precisa se dar ao trabalho de ir. Um telefonema basta.",
-          "blocks": [
-            "わざわざ",
-            "行くまでもない。",
-            "電話で",
-            "十分だ。"
-          ],
-          "cloze": {
-            "before": "わざわざ{行|い}く",
-            "answer": "までもない",
-            "after": "。{電話|でんわ}で{十分|じゅうぶん}だ。",
-            "hint": "nem precisa",
-            "distractors": [
-              "べくもない",
-              "とはいえ",
-              "ながらも"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_2:3",
-          "text": "{周囲|しゅうい}の{反対|はんたい}をよそに、{独自|どくじ}の{道|みち}を{進|すす}んだ。",
-          "meaning": "Indiferente à oposição ao redor, seguiu seu próprio caminho.",
-          "blocks": [
-            "周囲の反対を",
-            "よそに、",
-            "独自の道を",
-            "進んだ。"
-          ],
-          "cloze": {
-            "before": "{周囲|しゅうい}の{反対|はんたい}",
-            "answer": "をよそに",
-            "after": "、{独自|どくじ}の{道|みち}を{進|すす}んだ。",
-            "hint": "indiferente a",
-            "distractors": [
-              "とはいえ",
-              "までもない",
-              "ならまだしも"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n1_3",
-      "level": "N1",
-      "phase": 12,
-      "kind": "vocab",
-      "script": "mixed",
-      "title": "N1 Lição 3 — Yojijukugo (四字熟語) e Provérbios (ことわざ)",
-      "subtitle": "Os 8 compostos de 4 kanji e 3 provérbios clássicos da fala culta japonesa.",
-      "culture": "Os Yojijukugo condensam filosofias inteiras em apenas 4 kanji: {一期一会|いちごいちえ} nasceu na cerimônia do chá para lembrar que cada encontro na vida é irrepetível.",
-      "grammarCard": {
-        "title": "Condensando ideias em 4 kanji",
-        "formula": "{一期一会|いちごいちえ} · {一石二鳥|いっせきにちょう} · {試行錯誤|しこうさくご} · {臨機応変|りんきおうへん} · {温故知新|おんこちしん} · {七転八起|しちてんはっき}",
-        "summary": "Em vez de decorar letras soltas, leia o par de ideias dentro dos 4 kanji (ex.: 一石 uma pedra + 二鳥 dois pássaros).",
-        "points": [
-          "{試行錯誤|しこうさくご} (tentativa e erro) e {臨機応変|りんきおうへん} (flexibilidade conforme a situação) são muito comuns no trabalho.",
-          "{猿|さる}も{木|き}から{落|お}ちる = 'Até macacos caem das árvores' (até especialistas erram).",
-          "{郷|ごう}に{入|い}っては{郷|ごう}に{従|したが}え = 'Onde fores, segue os costumes locais'."
-        ]
-      },
-      "items": [
-        {
-          "id": "vocab:n1_ichigoichie",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{一期一会|いちごいちえ}",
-          "reading": "いちごいちえ",
-          "meaning": "um encontro, uma oportunidade única na vida"
-        },
-        {
-          "id": "vocab:n1_issekinichou",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{一石二鳥|いっせきにちょう}",
-          "reading": "いっせきにちょう",
-          "meaning": "matar dois coelhos com uma cajadada só"
-        },
-        {
-          "id": "vocab:n1_shikousakugo",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{試行錯誤|しこうさくご}",
-          "reading": "しこうさくご",
-          "meaning": "tentativa e erro"
-        },
-        {
-          "id": "vocab:n1_rinkiouhen",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{臨機応変|りんきおうへん}",
-          "reading": "りんきおうへん",
-          "meaning": "agir com flexibilidade conforme a situação"
-        },
-        {
-          "id": "vocab:n1_ishindenshin",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{以心伝心|いしんでんしん}",
-          "reading": "いしんでんしん",
-          "meaning": "comunicação tácita de mente para mente"
-        },
-        {
-          "id": "vocab:n1_jigoujitoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{自業自得|じごうじとく}",
-          "reading": "じごうじとく",
-          "meaning": "colher o que plantou (sentido negativo)"
-        },
-        {
-          "id": "vocab:n1_onkochishin",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{温故知新|おんこちしん}",
-          "reading": "おんこちしん",
-          "meaning": "estudar o passado para compreender o novo"
-        },
-        {
-          "id": "vocab:n1_shichitenhakki",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{七転八起|しちてんはっき}",
-          "reading": "しちてんはっき",
-          "meaning": "cair sete vezes, levantar oito (resiliência)"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n1_saru",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{猿|さる}も{木|き}から{落|お}ちる",
-          "reading": "さるもきからおちる",
-          "meaning": "até especialistas erram (lit. até macacos caem)"
-        },
-        {
-          "id": "vocab:n1_ishi",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{石|いし}の{上|うえ}にも{三年|さんねん}",
-          "reading": "いしのうえにもさんねん",
-          "meaning": "a perseverança traz resultados (3 anos numa pedra)"
-        },
-        {
-          "id": "vocab:n1_gouni",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{郷|ごう}に{入|い}っては{郷|ごう}に{従|したが}え",
-          "reading": "ごうにいってはごうにしたがえ",
-          "meaning": "onde fores, segue os costumes locais"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n1_3:1",
-          "text": "{試行錯誤|しこうさくご}を{繰|く}り{返|かえ}して、{解決|かいけつ}しました。",
-          "meaning": "Repeti tentativa e erro até resolver.",
-          "blocks": [
-            "試行錯誤を",
-            "繰り返して、",
-            "解決しました。"
-          ],
-          "cloze": {
-            "before": "",
-            "answer": "{試行錯誤|しこうさくご}",
-            "after": "を{繰|く}り{返|かえ}して、{解決|かいけつ}しました。",
-            "hint": "tentativa e erro",
-            "distractors": [
-              "{一期一会|いちごいちえ}",
-              "{一石二鳥|いっせきにちょう}",
-              "{以心伝心|いしんでんしん}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_3:2",
-          "text": "{状況|じょうきょう}に{合|あ}わせて{臨機応変|りんきおうへん}に{対応|たいおう}します。",
-          "meaning": "Reajo com flexibilidade de acordo com a situação.",
-          "blocks": [
-            "状況に合わせて",
-            "臨機応変に",
-            "対応します。"
-          ],
-          "cloze": {
-            "before": "{状況|じょうきょう}に{合|あ}わせて",
-            "answer": "{臨機応変|りんきおうへん}",
-            "after": "に{対応|たいおう}します。",
-            "hint": "com flexibilidade",
-            "distractors": [
-              "{自業自得|じごうじとく}",
-              "{温故知新|おんこちしん}",
-              "{一期一会|いちごいちえ}"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n1_4",
-      "level": "N1",
-      "phase": 12,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N1 Lição 4 — Pitch Accent (高低アクセント) e Entonação Nativa",
-      "subtitle": "Os 4 padrões tonais do japonês de Tóquio e pares mínimos clássicos (雨 vs 飴 · 箸 vs 橋).",
-      "culture": "O japonês não usa sílaba tônica forte como o português, e sim altura tonal (alto vs. baixo). Ouvir e repetir pares mínimos com o botão Devagar refina a pronúncia rapidamente.",
-      "grammarCard": {
-        "title": "Regra de ouro + Os 4 padrões tonais",
-        "formula": "1ª ≠ 2ª mora · {平板|へいばん} (L-H-H-H) · {頭高|あたまだか} (H-L-L) · {中高|なかだか} (L-H-L) · {尾高|おだか} (L-H + partícula L)",
-        "summary": "A 1ª e a 2ª mora têm sempre tons diferentes, e depois que o tom cai ele nunca sobe de novo dentro da mesma palavra.",
-        "points": [
-          "{平板|へいばん} (Plano): começa baixo, sobe na 2ª mora e segue alto inclusive na partícula (さ-ク-ラ-ガ).",
-          "{頭高|あたまだか} (Alto no início): começa alto e cai já na 2ª mora (ハ-し-が = hashi / palitinhos; ア-め = chuva).",
-          "{中高|なかだか} (Alto no meio): sobe na 2ª e cai antes do fim (こ-コ-ロ-が = coração).",
-          "{尾高|おだか} (Alto no final): cai apenas na partícula seguinte (は-シ-が = ponte)."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n1_heiban",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "{平板|へいばん}",
-          "reading": "へいばん",
-          "meaning": "padrão plano (sobe na 2ª mora e segue alto na partícula)",
-          "formula": "さ-ク-ラ-ガ (さくらが)",
-          "audio": "さくらが"
-        },
-        {
-          "id": "gram:n1_atamadaka",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "{頭高|あたまだか}",
-          "reading": "あたまだか",
-          "meaning": "alto na 1ª mora, cai logo na 2ª",
-          "formula": "ハ-し-が (箸 = hashi)",
-          "audio": "はしが"
-        },
-        {
-          "id": "gram:n1_nakadaka",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "{中高|なかだか}",
-          "reading": "なかだか",
-          "meaning": "sobe na 2ª mora e cai antes do fim da palavra",
-          "formula": "こ-コ-ロ-が (心が)",
-          "audio": "こころが"
-        },
-        {
-          "id": "gram:n1_odaka",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "{尾高|おだか}",
-          "reading": "おだか",
-          "meaning": "segue alto até o fim e cai na partícula seguinte",
-          "formula": "は-シ-が (橋 = ponte)",
-          "audio": "はしが"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n1_ame_rain",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{雨|あめ}が{降|ふ}る",
-          "reading": "あめがふる",
-          "meaning": "chuva (Atamadaka: A-me — cai na 2ª mora)"
-        },
-        {
-          "id": "vocab:n1_ame_candy",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{飴|あめ}を{食|た}べる",
-          "reading": "あめをたべる",
-          "meaning": "bala / doce (Heiban: a-ME — segue alto)"
-        },
-        {
-          "id": "vocab:n1_hashi_chop",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{箸|はし}で{食|た}べる",
-          "reading": "はしでたべる",
-          "meaning": "palitinhos / hashi (Atamadaka: HA-shi)"
-        },
-        {
-          "id": "vocab:n1_hashi_bridge",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{橋|はし}を{渡|わた}る",
-          "reading": "はしをわたる",
-          "meaning": "ponte (Odaka: ha-SHI-o — cai na partícula)"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n1_4:1",
-          "text": "{雨|あめ}は{頭高|あたまだか}で、{飴|あめ}は{平板|へいばん}です。",
-          "meaning": "Chuva (ame) é Atamadaka, e bala (ame) é Heiban.",
-          "blocks": [
-            "雨は",
-            "頭高で、",
-            "飴は",
-            "平板です。"
-          ],
-          "cloze": {
-            "before": "{雨|あめ}は",
-            "answer": "{頭高|あたまだか}",
-            "after": "で、{飴|あめ}は{平板|へいばん}です。",
-            "hint": "alto no início (A-me)",
-            "distractors": [
-              "{平板|へいばん}",
-              "{中高|なかだか}",
-              "{尾高|おだか}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_4:2",
-          "text": "{箸|はし}は{頭高|あたまだか}で、{橋|はし}は{尾高|おだか}です。",
-          "meaning": "Hashi (palitinhos) é Atamadaka, e ponte (hashi) é Odaka.",
-          "blocks": [
-            "箸は",
-            "頭高で、",
-            "橋は",
-            "尾高です。"
-          ],
-          "cloze": {
-            "before": "{箸|はし}は{頭高|あたまだか}で、{橋|はし}は",
-            "answer": "{尾高|おだか}",
-            "after": "です。",
-            "hint": "cai na partícula seguinte",
-            "distractors": [
-              "{平板|へいばん}",
-              "{頭高|あたまだか}",
-              "{中高|なかだか}"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n1_5",
-      "level": "N1",
-      "phase": 12,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N1 Lição 5 — Debate Cultural, Sinônimos e Fechamento N1",
-      "subtitle": "Expressar teses sofisticadas (〜わけではない・からこそ・のではないでしょうか) e diferenciar sinônimos sutis.",
-      "culture": "No nível N1, consultar definições em dicionário monolíngue (国語辞典) ajuda a sentir a nuance exata entre sinônimos como {見|み}る, {眺|なが}める, {観察|かんさつ}する e {見|み}つめる.",
-      "grammarCard": {
-        "title": "Arquitetura de argumento avançado (Introdução → Virada → Tese)",
-        "formula": "〜とはいえ (concessão) · 〜わけではない (não significa que) · 〜からこそ (justamente porque) · 〜のではないでしょうか (não seria o caso?)",
-        "summary": "Desligue o Furigana no topo para testar leitura avançada real: o debate sobre IA e criatividade integra estruturas de N3, N2 e N1 em uma única linha lógica.",
-        "points": [
-          "{眺|なが}める = contemplar paisagem/horizonte; {観察|かんさつ}する = observar analiticamente; {見|み}つめる = encarar fixamente.",
-          "〜わけではない evita generalizações absolutas ('não quer dizer que...').",
-          "〜からこそ dá foco causal forte ('justamente por causa de X...')."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n1_wakedewanai",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜わけではない",
-          "reading": "わけではない",
-          "meaning": "não significa que / não é bem o caso que",
-          "formula": "[Forma simples] + わけではない",
-          "audio": "ふようになったわけではありません"
-        },
-        {
-          "id": "gram:n1_karakoso",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜からこそ",
-          "reading": "からこそ",
-          "meaning": "justamente porque (ênfase na razão principal)",
-          "formula": "[Forma simples] + からこそ",
-          "audio": "かいほうされたからこそ"
-        },
-        {
-          "id": "gram:n1_dewanaideshouka",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜のではないでしょうか",
-          "reading": "のではないでしょうか",
-          "meaning": "não seria o caso de...? (tese educada em debate)",
-          "formula": "[Forma simples] + のではないでしょうか",
-          "audio": "なりつつあるのではないでしょうか"
-        },
-        {
-          "id": "vocab:n1_nagameru",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{眺|なが}める",
-          "reading": "ながめる",
-          "meaning": "contemplar (paisagem, vista ampla)"
-        },
-        {
-          "id": "vocab:n1_kansatsu",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{観察|かんさつ}する",
-          "reading": "かんさつする",
-          "meaning": "observar cuidadosamente / analisar"
-        },
-        {
-          "id": "vocab:n1_mitsumeru",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{見|み}つめる",
-          "reading": "みつめる",
-          "meaning": "olhar fixamente / encarar"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n1_kouritsuka",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{効率化|こうりつか}",
-          "reading": "こうりつか",
-          "meaning": "aumento de eficiência"
-        },
-        {
-          "id": "vocab:n1_handanryoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{判断力|はんだんりょく}",
-          "reading": "はんだんりょく",
-          "meaning": "capacidade de julgamento"
-        },
-        {
-          "id": "vocab:n1_kyoukanryoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{共感力|きょうかんりょく}",
-          "reading": "きょうかんりょく",
-          "meaning": "empatia / capacidade empática"
-        },
-        {
-          "id": "vocab:n1_souzousei",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{創造性|そうぞうせい}",
-          "reading": "そうぞうせい",
-          "meaning": "criatividade"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n1_5:1",
-          "text": "{業務|ぎょうむ}が{効率化|こうりつか}されたとはいえ、{人間|にんげん}の{判断力|はんだんりょく}が{不要|ふよう}になったわけではありません。",
-          "meaning": "Embora o trabalho tenha ficado mais eficiente, não significa que o julgamento humano se tornou desnecessário.",
-          "blocks": [
-            "業務が効率化された",
-            "とはいえ、",
-            "人間の判断力が",
-            "不要になった",
-            "わけではありません。"
-          ],
-          "cloze": {
-            "before": "{業務|ぎょうむ}が{効率化|こうりつか}されたとはいえ、{人間|にんげん}の{判断力|はんだんりょく}が{不要|ふよう}になった",
-            "answer": "わけではありません",
-            "after": "。",
-            "hint": "não significa que",
-            "distractors": [
-              "からこそ",
-              "までもない",
-              "べくもない"
-            ]
-          }
-        },
-        {
-          "id": "sent:n1_5:2",
-          "text": "{単純作業|たんじゅんさぎょう}から{解放|かいほう}されたからこそ、{創造性|そうぞうせい}が{問|と}われる{時代|じだい}になりつつあるのではないでしょうか。",
-          "meaning": "Justamente por sermos liberados de tarefas repetitivas, não estamos entrando em uma era em que a criatividade é exigida?",
-          "blocks": [
-            "単純作業から",
-            "解放されたからこそ、",
-            "創造性が問われる時代に",
-            "なりつつあるのではないでしょうか。"
-          ],
-          "cloze": {
-            "before": "{単純作業|たんじゅんさぎょう}から{解放|かいほう}された",
-            "answer": "からこそ",
-            "after": "、{創造性|そうぞうせい}が{問|と}われる{時代|じだい}になりつつあるのではないでしょうか。",
-            "hint": "justamente porque",
-            "distractors": [
-              "とはいえ",
-              "をよそに",
-              "までもない"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_7",
-      "level": "N3",
-      "phase": 10,
-      "kind": "kanji",
-      "script": "kanji",
-      "title": "N3 Lição 7 — Kanji N3 #2: Emoção, mente e decisão",
-      "subtitle": "10 kanji frequentes para expressar sentimentos, memória, confiança e desejos.",
-      "culture": "Em japonês, muitos kanji de emoção trazem o radical 心 (coração) embaixo ou 忄 (coração vertical) à esquerda — identificar esse radical ajuda a deduzir a ideia central mesmo em palavras novas.",
-      "grammarCard": {
-        "title": "O radical 心 / 忄 nos kanji de sentimento",
-        "formula": "感(かん) · 覚(おぼ)える · 忘(わす)れる · 怒(おこ)る · 笑(わら)う · 泣(な)く · 困(こま)る · 驚(おどろ)く · 信(しん)じる · 願(ねが)う",
-        "summary": "感, 忘 e 怒 carregam 心 na base; 覚 e 驚 aparecem em expressões de percepção e surpresa no dia a dia.",
-        "points": [
-          "{感|かん}{動|どう} (emoção profunda), {忘|わす}れ{物|もの} (objeto esquecido), {信|しん}{頼|らい} (confiança).",
-          "お{願|ねが}いします usa 願 (desejar/pedir).",
-          "Trace cada kanji no modo KanjiVG dentro de Prática → Escrita."
-        ]
-      },
-      "items": [
-        {
-          "id": "kj:n3_kan",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "感",
-          "reading": "かん",
-          "meaning": "sentir / emoção",
-          "strokes": 13,
-          "mnemonic": "Coração (心) ressoando ao receber um estímulo (咸)."
-        },
-        {
-          "id": "kj:n3_oboeru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "覚",
-          "reading": "おぼ（える） / かく",
-          "meaning": "lembrar / memorizar / acordar",
-          "strokes": 12,
-          "mnemonic": "Ver (見) algo com atenção até gravar na mente."
-        },
-        {
-          "id": "kj:n3_wasureru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "忘",
-          "reading": "わす（れる） / ぼう",
-          "meaning": "esquecer",
-          "strokes": 7,
-          "mnemonic": "Quando algo morre/desaparece (亡) do coração (心)."
-        },
-        {
-          "id": "kj:n3_okoru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "怒",
-          "reading": "おこ（る） / ど",
-          "meaning": "ficar bravo / raiva",
-          "strokes": 9,
-          "mnemonic": "Escravo/esforço tenso (奴) sobre o coração (心)."
-        },
-        {
-          "id": "kj:n3_warau",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "笑",
-          "reading": "わら（う） / しょう",
-          "meaning": "rir / sorrir",
-          "strokes": 10,
-          "mnemonic": "Bambu (竹) leve dobrando de tanto rir."
-        },
-        {
-          "id": "kj:n3_naku",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "泣",
-          "reading": "な（く） / きゅう",
-          "meaning": "chorar",
-          "strokes": 8,
-          "mnemonic": "Água (氵) escorrendo enquanto alguém está de pé (立)."
-        },
-        {
-          "id": "kj:n3_komaru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "困",
-          "reading": "こま（る） / こん",
-          "meaning": "ficar em apuros / ter problema",
-          "strokes": 7,
-          "mnemonic": "Uma árvore (木) presa dentro de uma caixa (囗)."
-        },
-        {
-          "id": "kj:n3_odoroku",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "驚",
-          "reading": "おどろ（く） / きょう",
-          "meaning": "surpreender-se / assustar-se",
-          "strokes": 22,
-          "mnemonic": "Cavalo (馬) que se assusta em estado de alerta (敬)."
-        },
-        {
-          "id": "kj:n3_shinjiru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "信",
-          "reading": "しん（じる）",
-          "meaning": "acreditar / confiar",
-          "strokes": 9,
-          "mnemonic": "Pessoa (亻) fiel à sua palavra (言)."
-        },
-        {
-          "id": "kj:n3_negau",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "願",
-          "reading": "ねが（う） / がん",
-          "meaning": "desejar / pedir",
-          "strokes": 19,
-          "mnemonic": "Fonte/origem (原) na mente/cabeça (頁) — desejo profundo."
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_kandou",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{感|かん}{動|どう}",
-          "reading": "かんどう",
-          "meaning": "emoção / comoção"
-        },
-        {
-          "id": "vocab:n3_wasuremono",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{忘|わす}れ{物|もの}",
-          "reading": "わすれもの",
-          "meaning": "objeto esquecido"
-        },
-        {
-          "id": "vocab:n3_egao",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{笑|え}{顔|がお}",
-          "reading": "えがお",
-          "meaning": "rosto sorridente"
-        },
-        {
-          "id": "vocab:n3_shinpai",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{心|しん}{配|ぱい}",
-          "reading": "しんぱい",
-          "meaning": "preocupação"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_7:1",
-          "text": "{彼|かれ}の{話|はなし}に{感|かん}{動|どう}しました。",
-          "meaning": "Fiquei emocionado com a história dele.",
-          "blocks": [
-            "彼の",
-            "話に",
-            "感動しました。"
-          ],
-          "cloze": {
-            "before": "{彼|かれ}の{話|はなし}に",
-            "answer": "{感|かん}{動|どう}",
-            "after": "しました。",
-            "hint": "emoção",
-            "distractors": [
-              "{忘|わす}れ{物|もの}",
-              "{笑|え}{顔|がお}",
-              "{心|しん}{配|ぱい}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_7:2",
-          "text": "{電|でん}{車|しゃ}に{忘|わす}れ{物|もの}をして{困|こま}った。",
-          "meaning": "Esqueci um objeto no trem e fiquei em apuros.",
-          "blocks": [
-            "電車に",
-            "忘れ物をして",
-            "困った。"
-          ],
-          "cloze": {
-            "before": "{電|でん}{車|しゃ}に{忘|わす}れ{物|もの}をして",
-            "answer": "{困|こま}った",
-            "after": "。",
-            "hint": "fiquei em apuros",
-            "distractors": [
-              "{笑|わら}った",
-              "{泣|な}いた",
-              "{願|ねが}った"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_7:3",
-          "text": "{友|とも}だちのことを{信|しん}じています。",
-          "meaning": "Eu confio no meu amigo.",
-          "blocks": [
-            "友だちの",
-            "ことを",
-            "信じています。"
-          ],
-          "cloze": {
-            "before": "{友|とも}だちのことを",
-            "answer": "{信|しん}じて",
-            "after": "います。",
-            "hint": "confiando / acreditando",
-            "distractors": [
-              "{忘|わす}れて",
-              "{怒|おこ}って",
-              "{困|こま}って"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_8",
-      "level": "N3",
-      "phase": 10,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N3 Lição 8 — Aparência, tendência e julgamento",
-      "subtitle": "Nuances sutis muito cobradas no JLPT N3: 〜っぽい, 〜がち, 〜向け, 〜向き, 〜わけだ e 〜はずがない.",
-      "culture": "Na fala japonesa, afirmar coisas de forma suave usando tendências (〜がち) e deduções (〜わけだ) soa muito mais natural e educado do que julgamentos absolutos.",
-      "grammarCard": {
-        "title": "Tendências e conclusões lógicas",
-        "formula": "〜っぽい (parece / tende a) · 〜がち (costuma acontecer) · 〜向け (voltado para) · 〜向き (adequado a) · 〜わけだ (faz sentido que) · 〜はずがない (impossível que)",
-        "summary": "Repare na diferença: 〜向け indica público-alvo intencional (ex.: livro para crianças), enquanto 〜向き indica adequação natural (ex.: roupa boa para o verão).",
-        "points": [
-          "{忘|わす}れっぽい = esquecido (traço frequente); {怒|おこ}りっぽい = irritadiço.",
-          "{休|やす}みがち = costuma faltar (tendência negativa).",
-          "そんな{高|たか}いはずがない = não tem como ser tão caro."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n3_ppoi",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜っぽい",
-          "reading": "っぽい",
-          "meaning": "parece / com jeitão de / propenso a",
-          "formula": "[N / Adj-い / V-ます] + っぽい",
-          "audio": "わすれっぽい"
-        },
-        {
-          "id": "gram:n3_gachi",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜がち",
-          "reading": "がち",
-          "meaning": "tende a (geralmente algo indesejado)",
-          "formula": "[N / V-ます] + がちだ",
-          "audio": "やすみがちです"
-        },
-        {
-          "id": "gram:n3_muke",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "〜{向|む}け",
-          "reading": "むけ",
-          "meaning": "feito/planejado para (público-alvo)",
-          "formula": "[Substantivo] + 向け(だ/の)",
-          "audio": "こどもむけ"
-        },
-        {
-          "id": "gram:n3_muki",
-          "kind": "grammar",
-          "script": "mixed",
-          "text": "〜{向|む}き",
-          "reading": "むき",
-          "meaning": "adequado/apropriado para",
-          "formula": "[Substantivo] + 向き(だ/の)",
-          "audio": "なつむき"
-        },
-        {
-          "id": "gram:n3_wakeda",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜わけだ",
-          "reading": "わけだ",
-          "meaning": "não é à toa que / faz sentido que",
-          "formula": "[Forma simples] + わけだ",
-          "audio": "さむいわけだ"
-        },
-        {
-          "id": "gram:n3_hazuganai",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜はずがない",
-          "reading": "はずがない",
-          "meaning": "não há chance de / impossível que",
-          "formula": "[Forma simples] + はずがない",
-          "audio": "そんなはずがない"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_kaze_hiku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{風|か}{邪|ぜ}を{引|ひ}く",
-          "reading": "かぜをひく",
-          "meaning": "pegar um resfriado"
-        },
-        {
-          "id": "vocab:n3_kodomomuke",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{子|こ}ども{向|む}け",
-          "reading": "こどもむけ",
-          "meaning": "voltado para crianças"
-        },
-        {
-          "id": "vocab:n3_shoshinsha",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{初|しょ}{心|しん}{者|しゃ}",
-          "reading": "しょしんしゃ",
-          "meaning": "iniciante"
-        },
-        {
-          "id": "vocab:n3_rutto_nattoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{納|なっ}{得|とく}する",
-          "reading": "なっとくする",
-          "meaning": "compreender / aceitar com lógica"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_8:1",
-          "text": "この{本|ほん}は{初|しょ}{心|しん}{者|しゃ}{向|む}けに{書|か}かれています。",
-          "meaning": "Este livro foi escrito para iniciantes.",
-          "blocks": [
-            "この本は",
-            "初心者向けに",
-            "書かれています。"
-          ],
-          "cloze": {
-            "before": "この{本|ほん}は{初|しょ}{心|しん}{者|しゃ}",
-            "answer": "{向|む}け",
-            "after": "に{書|か}かれています。",
-            "hint": "voltado para",
-            "distractors": [
-              "がち",
-              "っぽい",
-              "わけ"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_8:2",
-          "text": "{冬|ふゆ}は{風|か}{邪|ぜ}を{引|ひ}きがちです。",
-          "meaning": "No inverno costumamos pegar resfriado.",
-          "blocks": [
-            "冬は",
-            "風邪を",
-            "引きがちです。"
-          ],
-          "cloze": {
-            "before": "{冬|ふゆ}は{風|か}{邪|ぜ}を{引|ひ}き",
-            "answer": "がち",
-            "after": "です。",
-            "hint": "tende a",
-            "distractors": [
-              "むけ",
-              "っぽい",
-              "わけ"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_8:3",
-          "text": "{雪|ゆき}が{降|ふ}っているから、{寒|さむ}いわけだ。",
-          "meaning": "Como está nevando, faz sentido estar frio.",
-          "blocks": [
-            "雪が降っているから、",
-            "寒い",
-            "わけだ。"
-          ],
-          "cloze": {
-            "before": "{雪|ゆき}が{降|ふ}っているから、{寒|さむ}い",
-            "answer": "わけだ",
-            "after": "。",
-            "hint": "faz sentido que",
-            "distractors": [
-              "はずがない",
-              "がちだ",
-              "むきだ"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_9",
-      "level": "N3",
-      "phase": 10,
-      "kind": "grammar",
-      "script": "mixed",
-      "title": "N3 Lição 9 — Condições, contraste e opinião",
-      "subtitle": "Estruturas argumentativas essenciais para o N3: 〜さえ〜ば, 〜たとえ〜ても, 〜といっても, 〜わりに e 〜くせに.",
-      "culture": "Usar 〜わりに para elogios relativos ('para um restaurante barato, é ótimo') e 〜といっても para suavizar expectativas é marca registrada de quem já conversa com fluência.",
-      "grammarCard": {
-        "title": "Condições fortes e contrastes naturais",
-        "formula": "〜さえ〜ば (bastando X) · たとえ〜ても (mesmo que) · 〜といっても (embora diga X) · 〜わりに (para/apesar de) · 〜くせに (apesar de — tom crítico)",
-        "summary": "Note o registro: 〜くせに tem forte tom de crítica ou reclamação entre conhecidos; evite usá-lo com superiores.",
-        "points": [
-          "お金さえあれば = basta ter dinheiro.",
-          "日本語が上手だといっても、まだN3です = embora digam que falo bem, ainda estou no N3.",
-          "値段のわりにおいしい = pelo preço, está muito gostoso."
-        ]
-      },
-      "items": [
-        {
-          "id": "gram:n3_saeba",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜さえ〜ば",
-          "reading": "さえ〜ば",
-          "meaning": "desde que / bastando que",
-          "formula": "[N] さえ + [V-ば / い-ければ / なら]",
-          "audio": "じかんさえあれば"
-        },
-        {
-          "id": "gram:n3_tatoetemo",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "たとえ〜ても",
-          "reading": "たとえ〜ても",
-          "meaning": "mesmo que / ainda que",
-          "formula": "たとえ + [V-て / い-くて / N-で] + も",
-          "audio": "たとえあめでも"
-        },
-        {
-          "id": "gram:n3_toittemo",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜といっても",
-          "reading": "といっても",
-          "meaning": "embora se diga que / na prática",
-          "formula": "[Forma simples] + といっても",
-          "audio": "にほんごといっても"
-        },
-        {
-          "id": "gram:n3_warini",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜わりに",
-          "reading": "わりに",
-          "meaning": "para (considerando X) / relativamente",
-          "formula": "[N-の / V / Adj] + わりに",
-          "audio": "ねだんのわりにおいしい"
-        },
-        {
-          "id": "gram:n3_kuseni",
-          "kind": "grammar",
-          "script": "hiragana",
-          "text": "〜くせに",
-          "reading": "くせに",
-          "meaning": "apesar de (crítica/irritação)",
-          "formula": "[N-の / V / Adj] + くせに",
-          "audio": "しっているくせに"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_nedan",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{値|ね}{段|だん}",
-          "reading": "ねだん",
-          "meaning": "preço"
-        },
-        {
-          "id": "vocab:n3_kenkou",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{健|けん}{康|こう}",
-          "reading": "けんこう",
-          "meaning": "saúde"
-        },
-        {
-          "id": "vocab:n3_doryoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{努|ど}{力|りょく}",
-          "reading": "どりょく",
-          "meaning": "esforço"
-        },
-        {
-          "id": "vocab:n3_kekka",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{結|けっ}{果|か}",
-          "reading": "けっか",
-          "meaning": "resultado"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_9:1",
-          "text": "この{店|みせ}は{値|ね}{段|だん}のわりにとてもおいしいです。",
-          "meaning": "Este restaurante é muito gostoso pelo preço.",
-          "blocks": [
-            "この店は",
-            "値段のわりに",
-            "とてもおいしいです。"
-          ],
-          "cloze": {
-            "before": "この{店|みせ}は{値|ね}{段|だん}の",
-            "answer": "わりに",
-            "after": "とてもおいしいです。",
-            "hint": "relativamente / pelo preço",
-            "distractors": [
-              "くせに",
-              "さえ",
-              "といっても"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_9:2",
-          "text": "{健|けん}{康|こう}さえあれば、{何|なに}でもできます。",
-          "meaning": "Desde que se tenha saúde, é possível fazer qualquer coisa.",
-          "blocks": [
-            "健康さえ",
-            "あれば、",
-            "何でもできます。"
-          ],
-          "cloze": {
-            "before": "{健|けん}{康|こう}",
-            "answer": "さえ",
-            "after": "あれば、{何|なに}でもできます。",
-            "hint": "bastando / desde que",
-            "distractors": [
-              "わりに",
-              "くせに",
-              "ほど"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_9:3",
-          "text": "たとえ{難|むずか}しくても、{諦|あきら}めません。",
-          "meaning": "Mesmo que seja difícil, não vou desistir.",
-          "blocks": [
-            "たとえ",
-            "難しくても、",
-            "諦めません。"
-          ],
-          "cloze": {
-            "before": "",
-            "answer": "たとえ",
-            "after": "{難|むずか}しくても、{諦|あきら}めません。",
-            "hint": "mesmo que",
-            "distractors": [
-              "わりに",
-              "もし",
-              "たぶん"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_10",
-      "level": "N3",
-      "phase": 10,
-      "kind": "kanji",
-      "script": "kanji",
-      "title": "N3 Lição 10 — Kanji N3 #3: Sociedade, trabalho e comunicação",
-      "subtitle": "10 kanji essenciais para notícias, compromissos, trabalho e conversas do dia a dia.",
-      "culture": "No Japão, a combinação 連絡 (れんらく — entrar em contato) e 予約 (よやく — reserva/compromisso) aparece constantemente em aplicativos, hotéis, clínicas e ambientes de trabalho.",
-      "grammarCard": {
-        "title": "Compostos produtivos do N3",
-        "formula": "職(しょく) · 務(つと)める · 経(けい) · 済(す)む · 報(ほう) · 連(れん) · 絡(らく) · 予(よ) · 約(やく) · 議(ぎ)",
-        "summary": "Aprenda em pares: 経済 (economia), 連絡 (contato), 予約 (reserva), 会議 (reunião) e 情報 (informação).",
-        "points": [
-          "{連|れん}{絡|らく}する = entrar em contato; {予|よ}{約|やく}する = fazer reserva.",
-          "{会|かい}{議|ぎ} = reunião; {議|ぎ}{論|ろん} = debate.",
-          "{職|しょく}{場|ば} = local de trabalho; {経|けい}{験|けん} = experiência."
-        ]
-      },
-      "items": [
-        {
-          "id": "kj:n3_shoku",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "職",
-          "reading": "しょく",
-          "meaning": "emprego / profissão",
-          "strokes": 18,
-          "mnemonic": "Ouvido (耳) atento às instruções da função."
-        },
-        {
-          "id": "kj:n3_tsutomeru",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "務",
-          "reading": "つと（める） / む",
-          "meaning": "dever / tarefa / serviço",
-          "strokes": 11,
-          "mnemonic": "Esforço constante com força (力) no trabalho."
-        },
-        {
-          "id": "kj:n3_kei",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "経",
-          "reading": "へ（る） / けい",
-          "meaning": "passar por / experiência / economia",
-          "strokes": 11,
-          "mnemonic": "Fio (糸) que atravessa e tece uma trajetória."
-        },
-        {
-          "id": "kj:n3_sumu",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "済",
-          "reading": "す（む） / さい",
-          "meaning": "concluir / quitar / economia",
-          "strokes": 11,
-          "mnemonic": "Água (氵) limpa e ordenada após resolver."
-        },
-        {
-          "id": "kj:n3_hou",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "報",
-          "reading": "ほう / むく（いる）",
-          "meaning": "relatório / informar / notícia",
-          "strokes": 12,
-          "mnemonic": "Ação e resposta que geram retorno ou notícia."
-        },
-        {
-          "id": "kj:n3_ren",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "連",
-          "reading": "つ（れる） / れん",
-          "meaning": "ligar / conectar / levar junto",
-          "strokes": 10,
-          "mnemonic": "Veículo (車) seguindo pelo caminho (辶) em fila."
-        },
-        {
-          "id": "kj:n3_raku",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "絡",
-          "reading": "から（む） / らく",
-          "meaning": "enredar / conectar / contato",
-          "strokes": 12,
-          "mnemonic": "Fio (糸) que liga cada pessoa (各)."
-        },
-        {
-          "id": "kj:n3_yo",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "予",
-          "reading": "よ / あらかじ（め）",
-          "meaning": "previamente / antecipar",
-          "strokes": 4,
-          "mnemonic": "Sinal simples indicando algo marcado antes."
-        },
-        {
-          "id": "kj:n3_yaku",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "約",
-          "reading": "やく",
-          "meaning": "promessa / reserva / cerca de",
-          "strokes": 9,
-          "mnemonic": "Fio (糸) atando um compromisso firme."
-        },
-        {
-          "id": "kj:n3_gi",
-          "kind": "kanji",
-          "script": "kanji",
-          "text": "議",
-          "reading": "ぎ",
-          "meaning": "deliberar / reunião / discussão",
-          "strokes": 20,
-          "mnemonic": "Palavras (言) com justiça (義) em conselho."
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_keizai",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{経|けい}{済|ざい}",
-          "reading": "けいざい",
-          "meaning": "economia"
-        },
-        {
-          "id": "vocab:n3_renraku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{連|れん}{絡|らく}",
-          "reading": "れんらく",
-          "meaning": "contato / aviso"
-        },
-        {
-          "id": "vocab:n3_yoyaku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{予|よ}{約|やく}",
-          "reading": "よやく",
-          "meaning": "reserva"
-        },
-        {
-          "id": "vocab:n3_kaigi",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{会|かい}{議|ぎ}",
-          "reading": "かいぎ",
-          "meaning": "reunião"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_10:1",
-          "text": "{明日|あした}の{会|かい}{議|ぎ}について{連|れん}{絡|らく}します。",
-          "meaning": "Entrarei em contato sobre a reunião de amanhã.",
-          "blocks": [
-            "明日の",
-            "会議について",
-            "連絡します。"
-          ],
-          "cloze": {
-            "before": "{明日|あした}の{会|かい}{議|ぎ}について",
-            "answer": "{連|れん}{絡|らく}",
-            "after": "します。",
-            "hint": "contato",
-            "distractors": [
-              "{予|よ}{約|やく}",
-              "{経|けい}{済|ざい}",
-              "{感|かん}{動|どう}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_10:2",
-          "text": "ホテルの{予|よ}{約|やく}はもう{済|す}みました。",
-          "meaning": "A reserva do hotel já está concluída.",
-          "blocks": [
-            "ホテルの",
-            "予約は",
-            "もう済みました。"
-          ],
-          "cloze": {
-            "before": "ホテルの",
-            "answer": "{予|よ}{約|やく}",
-            "after": "はもう{済|す}みました。",
-            "hint": "reserva",
-            "distractors": [
-              "{会|かい}{議|ぎ}",
-              "{連|れん}{絡|らく}",
-              "{経|けい}{験|けん}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_10:3",
-          "text": "{日|に}{本|ほん}の{経|けい}{済|ざい}ニュースを{毎|まい}{日|にち}{読|よ}みます。",
-          "meaning": "Leio notícias de economia do Japão todos os dias.",
-          "blocks": [
-            "日本の",
-            "経済ニュースを",
-            "毎日読みます。"
-          ],
-          "cloze": {
-            "before": "{日|に}{本|ほん}の",
-            "answer": "{経|けい}{済|ざい}",
-            "after": "ニュースを{毎|まい}{日|にち}{読|よ}みます。",
-            "hint": "economia",
-            "distractors": [
-              "{笑|え}{顔|がお}",
-              "{予|よ}{約|やく}",
-              "{心|しん}{配|ぱい}"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_11",
-      "level": "N3",
-      "phase": 10,
-      "kind": "vocab",
-      "script": "hiragana",
-      "title": "N3 Lição 11 — Onomatopeias essenciais (オノマトペ)",
-      "subtitle": "As 8 expressões de som e sensação mais usadas na conversa japonesa real.",
-      "culture": "O japonês possui milhares de onomatopeias de estado (gitaigo) que substituem adjetivos inteiros. Elas são onipresentes em mangás, séries, esportes e conversas entre amigos.",
-      "grammarCard": {
-        "title": "Como usar onomatopeias na frase",
-        "formula": "[Onomatopeia] + する / と / に / だ",
-        "summary": "A sonoridade dá pistas: vogais leves ou consoantes surdas indicam agilidade (すっきり), enquanto vogais abertas ou sonoras transmitem intensidade (ぎりぎり, いらいら).",
-        "points": [
-          "わくわく (empolgado) vs. どきどき (coração disparado / nervoso).",
-          "ぎりぎり (por um triz / em cima da hora) vs. ぴったり (encaixe perfeito).",
-          "のんびり (relaxado, sem pressa) vs. すっきり (revigorado / mente clara)."
-        ]
-      },
-      "items": [
-        {
-          "id": "vocab:n3_wakuwaku",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "わくわく",
-          "reading": "わくわく",
-          "meaning": "empolgado / animado de expectativa"
-        },
-        {
-          "id": "vocab:n3_dokidoki",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "どきどき",
-          "reading": "どきどき",
-          "meaning": "coração acelerado / nervoso"
-        },
-        {
-          "id": "vocab:n3_iraira",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "いらいら",
-          "reading": "いらいら",
-          "meaning": "irritado / impaciente"
-        },
-        {
-          "id": "vocab:n3_girigiri",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "ぎりぎり",
-          "reading": "ぎりぎり",
-          "meaning": "em cima da hora / por um triz"
-        },
-        {
-          "id": "vocab:n3_pittari",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "ぴったり",
-          "reading": "ぴったり",
-          "meaning": "exato / encaixe perfeito"
-        },
-        {
-          "id": "vocab:n3_shikkari",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "しっかり",
-          "reading": "しっかり",
-          "meaning": "com firmeza / direitinho"
-        },
-        {
-          "id": "vocab:n3_nonbiri",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "のんびり",
-          "reading": "のんびり",
-          "meaning": "tranquilo / sem pressa"
-        },
-        {
-          "id": "vocab:n3_sukkiri",
-          "kind": "vocab",
-          "script": "hiragana",
-          "text": "すっきり",
-          "reading": "すっきり",
-          "meaning": "revigorado / aliviado / limpo"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_shuumatsu",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{週|しゅう}{末|まつ}",
-          "reading": "しゅうまつ",
-          "meaning": "fim de semana"
-        },
-        {
-          "id": "vocab:n3_maniau",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{間|ま}に{合|あ}う",
-          "reading": "まにあう",
-          "meaning": "chegar a tempo"
-        },
-        {
-          "id": "vocab:n3_kibun",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{気|き}{分|ぶん}",
-          "reading": "きぶん",
-          "meaning": "humor / sensação"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_11:1",
-          "text": "{電|でん}{車|しゃ}にぎりぎり{間|ま}に{合|あ}いました。",
-          "meaning": "Cheguei ao trem bem em cima da hora.",
-          "blocks": [
-            "電車に",
-            "ぎりぎり",
-            "間に合いました。"
-          ],
-          "cloze": {
-            "before": "{電|でん}{車|しゃ}に",
-            "answer": "ぎりぎり",
-            "after": "{間|ま}に{合|あ}いました。",
-            "hint": "por um triz / em cima da hora",
-            "distractors": [
-              "のんびり",
-              "ぴったり",
-              "わくわく"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_11:2",
-          "text": "{週|しゅう}{末|まつ}は{家|いえ}でのんびり{休|やす}みたいです。",
-          "meaning": "No fim de semana quero descansar tranquilamente em casa.",
-          "blocks": [
-            "週末は",
-            "家で",
-            "のんびり休みたいです。"
-          ],
-          "cloze": {
-            "before": "{週|しゅう}{末|まつ}は{家|いえ}で",
-            "answer": "のんびり",
-            "after": "{休|やす}みたいです。",
-            "hint": "tranquilamente",
-            "distractors": [
-              "いらいら",
-              "ぎりぎり",
-              "どきどき"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_11:3",
-          "text": "{日|に}{本|ほん}{旅|りょ}{行|こう}が{楽|たの}しみでわくわくしています。",
-          "meaning": "Estou empolgado de expectativa para a viagem ao Japão.",
-          "blocks": [
-            "日本旅行が",
-            "楽しみで",
-            "わくわくしています。"
-          ],
-          "cloze": {
-            "before": "{日|に}{本|ほん}{旅|りょ}{行|こう}が{楽|たの}しみで",
-            "answer": "わくわく",
-            "after": "しています。",
-            "hint": "empolgado",
-            "distractors": [
-              "いらいら",
-              "ぴったり",
-              "しっかり"
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "n3_12",
-      "level": "N3",
-      "phase": 10,
-      "kind": "vocab",
-      "script": "mixed",
-      "title": "N3 Lição 12 — Diálogo real: saúde, farmácia e imprevistos",
-      "subtitle": "Vocabulário prático para explicar sintomas, pedir remédio e reagir a imprevistos em japonês natural.",
-      "culture": "Em farmácias japonesas (薬局 ou ドラッグストア), é comum existir um farmacêutico disponível para indicar remédios sem receita (市販薬) a partir dos seus sintomas.",
-      "grammarCard": {
-        "title": "Descrevendo sintomas de forma clara",
-        "formula": "[Parte do corpo] が {痛|いた}い / [Sintoma] が ある / いつから [症状]",
-        "summary": "Combine partes do corpo + が痛い / が重い e use 〜ようにしてください ('procure fazer X') para entender orientações médicas.",
-        "points": [
-          "{熱|ねつ}がある (estar com febre), {喉|のど}が{痛|いた}い (dor de garganta), {咳|せき}が{出|で}る (ter tosse).",
-          "{食|しょく}{後|ご}に{飲|の}んでください = tome após a refeição.",
-          "お{大|だい}{事|じ}に = melhoras! (expressão padrão de cuidado)."
-        ]
-      },
-      "items": [
-        {
-          "id": "vocab:n3_shoujou",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{症|しょう}{状|じょう}",
-          "reading": "しょうじょう",
-          "meaning": "sintoma"
-        },
-        {
-          "id": "vocab:n3_netsu",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{熱|ねつ}がある",
-          "reading": "ねつがある",
-          "meaning": "estar com febre"
-        },
-        {
-          "id": "vocab:n3_nodo_itai",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{喉|のど}が{痛|いた}い",
-          "reading": "のどがいたい",
-          "meaning": "estar com dor de garganta"
-        },
-        {
-          "id": "vocab:n3_yakkyoku",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{薬|やっ}{局|きょく}",
-          "reading": "やっきょく",
-          "meaning": "farmácia"
-        },
-        {
-          "id": "vocab:n3_shokugo",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{食|しょく}{後|ご}",
-          "reading": "しょくご",
-          "meaning": "após a refeição"
-        },
-        {
-          "id": "vocab:n3_odaijini",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "お{大|だい}{事|じ}に",
-          "reading": "おだいじに",
-          "meaning": "melhoras / cuide-se bem"
-        }
-      ],
-      "words": [
-        {
-          "id": "vocab:n3_seki",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{咳|せき}",
-          "reading": "せき",
-          "meaning": "tosse"
-        },
-        {
-          "id": "vocab:n3_hoken",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{保|ほ}{険|けん}",
-          "reading": "ほけん",
-          "meaning": "seguro / plano de saúde"
-        },
-        {
-          "id": "vocab:n3_guai",
-          "kind": "vocab",
-          "script": "mixed",
-          "text": "{具|ぐ}{合|あい}",
-          "reading": "ぐあい",
-          "meaning": "condição física / disposição"
-        }
-      ],
-      "sentences": [
-        {
-          "id": "sent:n3_12:1",
-          "text": "{昨日|きのう}から{喉|のど}が{痛|いた}くて{熱|ねつ}があります。",
-          "meaning": "Desde ontem estou com dor de garganta e febre.",
-          "blocks": [
-            "昨日から",
-            "喉が痛くて",
-            "熱があります。"
-          ],
-          "cloze": {
-            "before": "{昨日|きのう}から{喉|のど}が{痛|いた}くて",
-            "answer": "{熱|ねつ}",
-            "after": "があります。",
-            "hint": "febre",
-            "distractors": [
-              "{薬|やっ}{局|きょく}",
-              "{食|しょく}{後|ご}",
-              "{保|ほ}{険|けん}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_12:2",
-          "text": "この{薬|くすり}は{食|しょく}{後|ご}に{飲|の}むようにしてください。",
-          "meaning": "Por favor, procure tomar este remédio após a refeição.",
-          "blocks": [
-            "この薬は",
-            "食後に",
-            "飲むようにしてください。"
-          ],
-          "cloze": {
-            "before": "この{薬|くすり}は",
-            "answer": "{食|しょく}{後|ご}",
-            "after": "に{飲|の}むようにしてください。",
-            "hint": "após a refeição",
-            "distractors": [
-              "{症|しょう}{状|じょう}",
-              "{薬|やっ}{局|きょく}",
-              "{週|しゅう}{末|まつ}"
-            ]
-          }
-        },
-        {
-          "id": "sent:n3_12:3",
-          "text": "{無|む}{理|り}をしないで、どうぞお{大|だい}{事|じ}に。",
-          "meaning": "Não force demais, estimo suas melhoras.",
-          "blocks": [
-            "無理をしないで、",
-            "どうぞ",
-            "お大事に。"
-          ],
-          "cloze": {
-            "before": "{無|む}{理|り}をしないで、どうぞ",
-            "answer": "お{大|だい}{事|じ}に",
-            "after": "。",
-            "hint": "melhoras",
-            "distractors": [
-              "よろしく",
-              "ごめん",
-              "おつかれ"
             ]
           }
         }
@@ -18542,6 +18162,829 @@
       ]
     },
     {
+      "id": "n1_1",
+      "level": "N1",
+      "phase": 12,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N1 Lição 1 — Grau extremo, limite e causa formal",
+      "subtitle": "Alta precisão do N1: 極まりない, の至り, に至る, をもって, ゆえに e からして.",
+      "culture": "Em comunicados oficiais de encerramento de lojas ou cerimônias de premiação no Japão, {本日|ほんじつ}をもって ('a partir de hoje') e {光栄|こうえい}の{至|いた}り ('a maior honra') são padrão clássico.",
+      "grammarCard": {
+        "title": "Nuances formais e literárias de intensidade",
+        "formula": "{極|きわ}まりない (extremamente) · の{至|いた}り (auge) · に{至|いた}る (chegar ao ponto) · をもって (com / a partir de) · ゆえに (devido a) · からして (a começar por)",
+        "summary": "Estas estruturas elevam o registro para discurso formal, jornalismo, literatura e ensaios.",
+        "points": [
+          "{彼|かれ}の{態度|たいど}は{失礼|しつれい}{極|きわ}まりない = A atitude dele é extremamente grosseira.",
+          "{光栄|こうえい}の{至|いた}りです = É a maior honra possível.",
+          "{本日|ほんじつ}をもって、{閉店|へいてん}させていただきます = A partir de hoje, encerramos nossas atividades.",
+          "{彼|かれ}は{服装|ふくそう}からして{普通|ふつう}ではない = Já a começar pela roupa, ele não é comum."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n1_kiwamarinai",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜{極|きわ}まりない",
+          "reading": "きわまりない",
+          "meaning": "extremamente / no limite máximo",
+          "formula": "[Adj な / い] + 極まりない",
+          "audio": "しつれいきわまりない"
+        },
+        {
+          "id": "gram:n1_noitari",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜の{至|いた}り",
+          "reading": "のいたり",
+          "meaning": "o auge de (emoções formais: honra, gratidão)",
+          "formula": "[Nome] + の至りです",
+          "audio": "こうえいのいたりです"
+        },
+        {
+          "id": "gram:n1_niitaru",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "〜に{至|いた}る",
+          "reading": "にいたる",
+          "meaning": "chegar ao ponto extremo de",
+          "formula": "[Forma dic. / Nome] + に至る",
+          "audio": "けつまつにいたった"
+        },
+        {
+          "id": "gram:n1_womotte",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜をもって",
+          "reading": "をもって",
+          "meaning": "por meio de / a partir de (encerramento formal)",
+          "formula": "[Data / Meio] + をもって",
+          "audio": "ほんじつをもって"
+        },
+        {
+          "id": "gram:n1_yueni",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜ゆえに",
+          "reading": "ゆえに",
+          "meaning": "devido a / por causa de (literário/formal)",
+          "formula": "[Forma simples / Nome] + ゆえに",
+          "audio": "わかさゆえに"
+        },
+        {
+          "id": "gram:n1_karashite",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜からして",
+          "reading": "からして",
+          "meaning": "já a começar por (primeiro indício revelador)",
+          "formula": "[Nome] + からして",
+          "audio": "ふくそうからして"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n1_taido",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{態度|たいど}",
+          "reading": "たいど",
+          "meaning": "atitude / postura"
+        },
+        {
+          "id": "vocab:n1_kouei",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{光栄|こうえい}",
+          "reading": "こうえい",
+          "meaning": "honra / privilégio"
+        },
+        {
+          "id": "vocab:n1_heiten",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{閉店|へいてん}",
+          "reading": "へいてん",
+          "meaning": "fechamento definitivo de loja"
+        },
+        {
+          "id": "vocab:n1_fukusou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{服装|ふくそう}",
+          "reading": "ふくそう",
+          "meaning": "vestimenta / roupa"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n1_1:1",
+          "text": "{彼|かれ}の{態度|たいど}は{失礼|しつれい}{極|きわ}まりない。",
+          "meaning": "A atitude dele é extremamente grosseira.",
+          "blocks": [
+            "彼の態度は",
+            "失礼",
+            "極まりない。"
+          ],
+          "cloze": {
+            "before": "{彼|かれ}の{態度|たいど}は{失礼|しつれい}",
+            "answer": "{極|きわ}まりない",
+            "after": "。",
+            "hint": "extremamente",
+            "distractors": [
+              "の{至|いた}り",
+              "をもって",
+              "からして"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_1:2",
+          "text": "{本日|ほんじつ}をもって、{閉店|へいてん}させていただきます。",
+          "meaning": "Com o dia de hoje, encerramos nossas atividades.",
+          "blocks": [
+            "本日をもって、",
+            "閉店",
+            "させていただきます。"
+          ],
+          "cloze": {
+            "before": "{本日|ほんじつ}",
+            "answer": "をもって",
+            "after": "、{閉店|へいてん}させていただきます。",
+            "hint": "a partir de (formal)",
+            "distractors": [
+              "ゆえに",
+              "からして",
+              "の{至|いた}り"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_1:3",
+          "text": "{彼|かれ}は{服装|ふくそう}からして{普通|ふつう}ではない。",
+          "meaning": "Já a começar pela roupa, ele não é comum.",
+          "blocks": [
+            "彼は",
+            "服装からして",
+            "普通ではない。"
+          ],
+          "cloze": {
+            "before": "{彼|かれ}は{服装|ふくそう}",
+            "answer": "からして",
+            "after": "{普通|ふつう}ではない。",
+            "hint": "a começar por",
+            "distractors": [
+              "をもって",
+              "ゆえに",
+              "に{至|いた}る"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1_2",
+      "level": "N1",
+      "phase": 12,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N1 Lição 2 — Concessão, contraste e negação enfática",
+      "subtitle": "Expressar ressalvas e firmeza com とはいえ, ながらも, ものを, ならまだしも, をよそに, までもない e べくもない.",
+      "culture": "O N1 diferencia com precisão cirúrgica o que não é necessário (〜までもない) do que é totalmente impossível (〜べくもない).",
+      "grammarCard": {
+        "title": "Concessão refinada e negação absoluta",
+        "formula": "とはいえ (embora seja verdade) · ながらも (apesar de) · をよそに (indiferente a) · までもない (nem precisa) · べくもない (impossível)",
+        "summary": "Repare no contraste direto: {行|い}くまでもない (nem precisa ir) vs. {知|し}るべくもない (não há a menor possibilidade de saber).",
+        "points": [
+          "{春|はる}になったとはいえ、{朝晩|あさばん}はまだ{寒|さむ}い = Embora já seja primavera, manhãs e noites ainda são frias.",
+          "{狭|せま}いながらも、{住|す}みやすい{部屋|へや}だ = Embora seja pequeno, é um quarto confortável.",
+          "{周囲|しゅうい}の{反対|はんたい}をよそに、{独自|どくじ}の{道|みち}を{進|すす}んだ = Indiferente à oposição ao redor, seguiu seu próprio caminho.",
+          "{五分|ごふん}の{遅刻|ちこく}ならまだしも = Cinco minutos de atraso ainda vá lá, mas..."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n1_towaie",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜とはいえ",
+          "reading": "とはいえ",
+          "meaning": "embora seja verdade que (ressalva ponderada)",
+          "formula": "[Forma simples / Nome] + とはいえ",
+          "audio": "はるになったとはいえ"
+        },
+        {
+          "id": "gram:n1_nagaramo",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜ながらも",
+          "reading": "ながらも",
+          "meaning": "embora / apesar de (mesmo sujeito)",
+          "formula": "[Raiz ます / Adj / Nome] + ながらも",
+          "audio": "せまいながらも"
+        },
+        {
+          "id": "gram:n1_naramadashimo",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜ならまだしも",
+          "reading": "ならまだしも",
+          "meaning": "se fosse apenas X ainda vá lá, mas Y é demais",
+          "formula": "[Nome / Forma simples] + ならまだしも",
+          "audio": "ごふんのちこくならまだしも"
+        },
+        {
+          "id": "gram:n1_woyosoni",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜をよそに",
+          "reading": "をよそに",
+          "meaning": "ignorando completamente / indiferente a",
+          "formula": "[Nome] + をよそに",
+          "audio": "はんたいをよそに"
+        },
+        {
+          "id": "gram:n1_mademonai",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜までもない",
+          "reading": "までもない",
+          "meaning": "não há nem necessidade de se dar ao trabalho de",
+          "formula": "[Forma dic.] + までもない",
+          "audio": "いくまでもない"
+        },
+        {
+          "id": "gram:n1_bekumonai",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜べくもない",
+          "reading": "べくもない",
+          "meaning": "não há a menor possibilidade de",
+          "formula": "[Forma dic.] + べくもない",
+          "audio": "しるべくもない"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n1_asaban",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{朝晩|あさばん}",
+          "reading": "あさばん",
+          "meaning": "manhãs e noites"
+        },
+        {
+          "id": "vocab:n1_hantai",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{反対|はんたい}",
+          "reading": "はんたい",
+          "meaning": "oposição / contrário"
+        },
+        {
+          "id": "vocab:n1_wazawaza",
+          "kind": "vocab",
+          "script": "hiragana",
+          "text": "わざわざ",
+          "reading": "わざわざ",
+          "meaning": "de propósito / dando-se ao trabalho"
+        },
+        {
+          "id": "vocab:n1_shingi",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{真偽|しんぎ}",
+          "reading": "しんぎ",
+          "meaning": "veracidade (verdade ou mentira)"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n1_2:1",
+          "text": "{春|はる}になったとはいえ、{朝晩|あさばん}はまだ{寒|さむ}い。",
+          "meaning": "Embora já seja primavera, as manhãs e noites ainda são frias.",
+          "blocks": [
+            "春になった",
+            "とはいえ、",
+            "朝晩はまだ",
+            "寒い。"
+          ],
+          "cloze": {
+            "before": "{春|はる}になった",
+            "answer": "とはいえ",
+            "after": "、{朝晩|あさばん}はまだ{寒|さむ}い。",
+            "hint": "embora seja verdade",
+            "distractors": [
+              "までもない",
+              "べくもない",
+              "をよそに"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_2:2",
+          "text": "わざわざ{行|い}くまでもない。{電話|でんわ}で{十分|じゅうぶん}だ。",
+          "meaning": "Nem precisa se dar ao trabalho de ir. Um telefonema basta.",
+          "blocks": [
+            "わざわざ",
+            "行くまでもない。",
+            "電話で",
+            "十分だ。"
+          ],
+          "cloze": {
+            "before": "わざわざ{行|い}く",
+            "answer": "までもない",
+            "after": "。{電話|でんわ}で{十分|じゅうぶん}だ。",
+            "hint": "nem precisa",
+            "distractors": [
+              "べくもない",
+              "とはいえ",
+              "ながらも"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_2:3",
+          "text": "{周囲|しゅうい}の{反対|はんたい}をよそに、{独自|どくじ}の{道|みち}を{進|すす}んだ。",
+          "meaning": "Indiferente à oposição ao redor, seguiu seu próprio caminho.",
+          "blocks": [
+            "周囲の反対を",
+            "よそに、",
+            "独自の道を",
+            "進んだ。"
+          ],
+          "cloze": {
+            "before": "{周囲|しゅうい}の{反対|はんたい}",
+            "answer": "をよそに",
+            "after": "、{独自|どくじ}の{道|みち}を{進|すす}んだ。",
+            "hint": "indiferente a",
+            "distractors": [
+              "とはいえ",
+              "までもない",
+              "ならまだしも"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1_3",
+      "level": "N1",
+      "phase": 12,
+      "kind": "vocab",
+      "script": "mixed",
+      "title": "N1 Lição 3 — Yojijukugo (四字熟語) e Provérbios (ことわざ)",
+      "subtitle": "Os 8 compostos de 4 kanji e 3 provérbios clássicos da fala culta japonesa.",
+      "culture": "Os Yojijukugo condensam filosofias inteiras em apenas 4 kanji: {一期一会|いちごいちえ} nasceu na cerimônia do chá para lembrar que cada encontro na vida é irrepetível.",
+      "grammarCard": {
+        "title": "Condensando ideias em 4 kanji",
+        "formula": "{一期一会|いちごいちえ} · {一石二鳥|いっせきにちょう} · {試行錯誤|しこうさくご} · {臨機応変|りんきおうへん} · {温故知新|おんこちしん} · {七転八起|しちてんはっき}",
+        "summary": "Em vez de decorar letras soltas, leia o par de ideias dentro dos 4 kanji (ex.: 一石 uma pedra + 二鳥 dois pássaros).",
+        "points": [
+          "{試行錯誤|しこうさくご} (tentativa e erro) e {臨機応変|りんきおうへん} (flexibilidade conforme a situação) são muito comuns no trabalho.",
+          "{猿|さる}も{木|き}から{落|お}ちる = 'Até macacos caem das árvores' (até especialistas erram).",
+          "{郷|ごう}に{入|い}っては{郷|ごう}に{従|したが}え = 'Onde fores, segue os costumes locais'."
+        ]
+      },
+      "items": [
+        {
+          "id": "vocab:n1_ichigoichie",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{一期一会|いちごいちえ}",
+          "reading": "いちごいちえ",
+          "meaning": "um encontro, uma oportunidade única na vida"
+        },
+        {
+          "id": "vocab:n1_issekinichou",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{一石二鳥|いっせきにちょう}",
+          "reading": "いっせきにちょう",
+          "meaning": "matar dois coelhos com uma cajadada só"
+        },
+        {
+          "id": "vocab:n1_shikousakugo",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{試行錯誤|しこうさくご}",
+          "reading": "しこうさくご",
+          "meaning": "tentativa e erro"
+        },
+        {
+          "id": "vocab:n1_rinkiouhen",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{臨機応変|りんきおうへん}",
+          "reading": "りんきおうへん",
+          "meaning": "agir com flexibilidade conforme a situação"
+        },
+        {
+          "id": "vocab:n1_ishindenshin",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{以心伝心|いしんでんしん}",
+          "reading": "いしんでんしん",
+          "meaning": "comunicação tácita de mente para mente"
+        },
+        {
+          "id": "vocab:n1_jigoujitoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{自業自得|じごうじとく}",
+          "reading": "じごうじとく",
+          "meaning": "colher o que plantou (sentido negativo)"
+        },
+        {
+          "id": "vocab:n1_onkochishin",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{温故知新|おんこちしん}",
+          "reading": "おんこちしん",
+          "meaning": "estudar o passado para compreender o novo"
+        },
+        {
+          "id": "vocab:n1_shichitenhakki",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{七転八起|しちてんはっき}",
+          "reading": "しちてんはっき",
+          "meaning": "cair sete vezes, levantar oito (resiliência)"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n1_saru",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{猿|さる}も{木|き}から{落|お}ちる",
+          "reading": "さるもきからおちる",
+          "meaning": "até especialistas erram (lit. até macacos caem)"
+        },
+        {
+          "id": "vocab:n1_ishi",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{石|いし}の{上|うえ}にも{三年|さんねん}",
+          "reading": "いしのうえにもさんねん",
+          "meaning": "a perseverança traz resultados (3 anos numa pedra)"
+        },
+        {
+          "id": "vocab:n1_gouni",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{郷|ごう}に{入|い}っては{郷|ごう}に{従|したが}え",
+          "reading": "ごうにいってはごうにしたがえ",
+          "meaning": "onde fores, segue os costumes locais"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n1_3:1",
+          "text": "{試行錯誤|しこうさくご}を{繰|く}り{返|かえ}して、{解決|かいけつ}しました。",
+          "meaning": "Repeti tentativa e erro até resolver.",
+          "blocks": [
+            "試行錯誤を",
+            "繰り返して、",
+            "解決しました。"
+          ],
+          "cloze": {
+            "before": "",
+            "answer": "{試行錯誤|しこうさくご}",
+            "after": "を{繰|く}り{返|かえ}して、{解決|かいけつ}しました。",
+            "hint": "tentativa e erro",
+            "distractors": [
+              "{一期一会|いちごいちえ}",
+              "{一石二鳥|いっせきにちょう}",
+              "{以心伝心|いしんでんしん}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_3:2",
+          "text": "{状況|じょうきょう}に{合|あ}わせて{臨機応変|りんきおうへん}に{対応|たいおう}します。",
+          "meaning": "Reajo com flexibilidade de acordo com a situação.",
+          "blocks": [
+            "状況に合わせて",
+            "臨機応変に",
+            "対応します。"
+          ],
+          "cloze": {
+            "before": "{状況|じょうきょう}に{合|あ}わせて",
+            "answer": "{臨機応変|りんきおうへん}",
+            "after": "に{対応|たいおう}します。",
+            "hint": "com flexibilidade",
+            "distractors": [
+              "{自業自得|じごうじとく}",
+              "{温故知新|おんこちしん}",
+              "{一期一会|いちごいちえ}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1_4",
+      "level": "N1",
+      "phase": 12,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N1 Lição 4 — Pitch Accent (高低アクセント) e Entonação Nativa",
+      "subtitle": "Os 4 padrões tonais do japonês de Tóquio e pares mínimos clássicos (雨 vs 飴 · 箸 vs 橋).",
+      "culture": "O japonês não usa sílaba tônica forte como o português, e sim altura tonal (alto vs. baixo). Ouvir e repetir pares mínimos com o botão Devagar refina a pronúncia rapidamente.",
+      "grammarCard": {
+        "title": "Regra de ouro + Os 4 padrões tonais",
+        "formula": "1ª ≠ 2ª mora · {平板|へいばん} (L-H-H-H) · {頭高|あたまだか} (H-L-L) · {中高|なかだか} (L-H-L) · {尾高|おだか} (L-H + partícula L)",
+        "summary": "A 1ª e a 2ª mora têm sempre tons diferentes, e depois que o tom cai ele nunca sobe de novo dentro da mesma palavra.",
+        "points": [
+          "{平板|へいばん} (Plano): começa baixo, sobe na 2ª mora e segue alto inclusive na partícula (さ-ク-ラ-ガ).",
+          "{頭高|あたまだか} (Alto no início): começa alto e cai já na 2ª mora (ハ-し-が = hashi / palitinhos; ア-め = chuva).",
+          "{中高|なかだか} (Alto no meio): sobe na 2ª e cai antes do fim (こ-コ-ロ-が = coração).",
+          "{尾高|おだか} (Alto no final): cai apenas na partícula seguinte (は-シ-が = ponte)."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n1_heiban",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "{平板|へいばん}",
+          "reading": "へいばん",
+          "meaning": "padrão plano (sobe na 2ª mora e segue alto na partícula)",
+          "formula": "さ-ク-ラ-ガ (さくらが)",
+          "audio": "さくらが"
+        },
+        {
+          "id": "gram:n1_atamadaka",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "{頭高|あたまだか}",
+          "reading": "あたまだか",
+          "meaning": "alto na 1ª mora, cai logo na 2ª",
+          "formula": "ハ-し-が (箸 = hashi)",
+          "audio": "はしが"
+        },
+        {
+          "id": "gram:n1_nakadaka",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "{中高|なかだか}",
+          "reading": "なかだか",
+          "meaning": "sobe na 2ª mora e cai antes do fim da palavra",
+          "formula": "こ-コ-ロ-が (心が)",
+          "audio": "こころが"
+        },
+        {
+          "id": "gram:n1_odaka",
+          "kind": "grammar",
+          "script": "mixed",
+          "text": "{尾高|おだか}",
+          "reading": "おだか",
+          "meaning": "segue alto até o fim e cai na partícula seguinte",
+          "formula": "は-シ-が (橋 = ponte)",
+          "audio": "はしが"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n1_ame_rain",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{雨|あめ}が{降|ふ}る",
+          "reading": "あめがふる",
+          "meaning": "chuva (Atamadaka: A-me — cai na 2ª mora)"
+        },
+        {
+          "id": "vocab:n1_ame_candy",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{飴|あめ}を{食|た}べる",
+          "reading": "あめをたべる",
+          "meaning": "bala / doce (Heiban: a-ME — segue alto)"
+        },
+        {
+          "id": "vocab:n1_hashi_chop",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{箸|はし}で{食|た}べる",
+          "reading": "はしでたべる",
+          "meaning": "palitinhos / hashi (Atamadaka: HA-shi)"
+        },
+        {
+          "id": "vocab:n1_hashi_bridge",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{橋|はし}を{渡|わた}る",
+          "reading": "はしをわたる",
+          "meaning": "ponte (Odaka: ha-SHI-o — cai na partícula)"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n1_4:1",
+          "text": "{雨|あめ}は{頭高|あたまだか}で、{飴|あめ}は{平板|へいばん}です。",
+          "meaning": "Chuva (ame) é Atamadaka, e bala (ame) é Heiban.",
+          "blocks": [
+            "雨は",
+            "頭高で、",
+            "飴は",
+            "平板です。"
+          ],
+          "cloze": {
+            "before": "{雨|あめ}は",
+            "answer": "{頭高|あたまだか}",
+            "after": "で、{飴|あめ}は{平板|へいばん}です。",
+            "hint": "alto no início (A-me)",
+            "distractors": [
+              "{平板|へいばん}",
+              "{中高|なかだか}",
+              "{尾高|おだか}"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_4:2",
+          "text": "{箸|はし}は{頭高|あたまだか}で、{橋|はし}は{尾高|おだか}です。",
+          "meaning": "Hashi (palitinhos) é Atamadaka, e ponte (hashi) é Odaka.",
+          "blocks": [
+            "箸は",
+            "頭高で、",
+            "橋は",
+            "尾高です。"
+          ],
+          "cloze": {
+            "before": "{箸|はし}は{頭高|あたまだか}で、{橋|はし}は",
+            "answer": "{尾高|おだか}",
+            "after": "です。",
+            "hint": "cai na partícula seguinte",
+            "distractors": [
+              "{平板|へいばん}",
+              "{頭高|あたまだか}",
+              "{中高|なかだか}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "n1_5",
+      "level": "N1",
+      "phase": 12,
+      "kind": "grammar",
+      "script": "mixed",
+      "title": "N1 Lição 5 — Debate Cultural, Sinônimos e Fechamento N1",
+      "subtitle": "Expressar teses sofisticadas (〜わけではない・からこそ・のではないでしょうか) e diferenciar sinônimos sutis.",
+      "culture": "No nível N1, consultar definições em dicionário monolíngue (国語辞典) ajuda a sentir a nuance exata entre sinônimos como {見|み}る, {眺|なが}める, {観察|かんさつ}する e {見|み}つめる.",
+      "grammarCard": {
+        "title": "Arquitetura de argumento avançado (Introdução → Virada → Tese)",
+        "formula": "〜とはいえ (concessão) · 〜わけではない (não significa que) · 〜からこそ (justamente porque) · 〜のではないでしょうか (não seria o caso?)",
+        "summary": "Desligue o Furigana no topo para testar leitura avançada real: o debate sobre IA e criatividade integra estruturas de N3, N2 e N1 em uma única linha lógica.",
+        "points": [
+          "{眺|なが}める = contemplar paisagem/horizonte; {観察|かんさつ}する = observar analiticamente; {見|み}つめる = encarar fixamente.",
+          "〜わけではない evita generalizações absolutas ('não quer dizer que...').",
+          "〜からこそ dá foco causal forte ('justamente por causa de X...')."
+        ]
+      },
+      "items": [
+        {
+          "id": "gram:n1_wakedewanai",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜わけではない",
+          "reading": "わけではない",
+          "meaning": "não significa que / não é bem o caso que",
+          "formula": "[Forma simples] + わけではない",
+          "audio": "ふようになったわけではありません"
+        },
+        {
+          "id": "gram:n1_karakoso",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜からこそ",
+          "reading": "からこそ",
+          "meaning": "justamente porque (ênfase na razão principal)",
+          "formula": "[Forma simples] + からこそ",
+          "audio": "かいほうされたからこそ"
+        },
+        {
+          "id": "gram:n1_dewanaideshouka",
+          "kind": "grammar",
+          "script": "hiragana",
+          "text": "〜のではないでしょうか",
+          "reading": "のではないでしょうか",
+          "meaning": "não seria o caso de...? (tese educada em debate)",
+          "formula": "[Forma simples] + のではないでしょうか",
+          "audio": "なりつつあるのではないでしょうか"
+        },
+        {
+          "id": "vocab:n1_nagameru",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{眺|なが}める",
+          "reading": "ながめる",
+          "meaning": "contemplar (paisagem, vista ampla)"
+        },
+        {
+          "id": "vocab:n1_kansatsu",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{観察|かんさつ}する",
+          "reading": "かんさつする",
+          "meaning": "observar cuidadosamente / analisar"
+        },
+        {
+          "id": "vocab:n1_mitsumeru",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{見|み}つめる",
+          "reading": "みつめる",
+          "meaning": "olhar fixamente / encarar"
+        }
+      ],
+      "words": [
+        {
+          "id": "vocab:n1_kouritsuka",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{効率化|こうりつか}",
+          "reading": "こうりつか",
+          "meaning": "aumento de eficiência"
+        },
+        {
+          "id": "vocab:n1_handanryoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{判断力|はんだんりょく}",
+          "reading": "はんだんりょく",
+          "meaning": "capacidade de julgamento"
+        },
+        {
+          "id": "vocab:n1_kyoukanryoku",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{共感力|きょうかんりょく}",
+          "reading": "きょうかんりょく",
+          "meaning": "empatia / capacidade empática"
+        },
+        {
+          "id": "vocab:n1_souzousei",
+          "kind": "vocab",
+          "script": "mixed",
+          "text": "{創造性|そうぞうせい}",
+          "reading": "そうぞうせい",
+          "meaning": "criatividade"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "sent:n1_5:1",
+          "text": "{業務|ぎょうむ}が{効率化|こうりつか}されたとはいえ、{人間|にんげん}の{判断力|はんだんりょく}が{不要|ふよう}になったわけではありません。",
+          "meaning": "Embora o trabalho tenha ficado mais eficiente, não significa que o julgamento humano se tornou desnecessário.",
+          "blocks": [
+            "業務が効率化された",
+            "とはいえ、",
+            "人間の判断力が",
+            "不要になった",
+            "わけではありません。"
+          ],
+          "cloze": {
+            "before": "{業務|ぎょうむ}が{効率化|こうりつか}されたとはいえ、{人間|にんげん}の{判断力|はんだんりょく}が{不要|ふよう}になった",
+            "answer": "わけではありません",
+            "after": "。",
+            "hint": "não significa que",
+            "distractors": [
+              "からこそ",
+              "までもない",
+              "べくもない"
+            ]
+          }
+        },
+        {
+          "id": "sent:n1_5:2",
+          "text": "{単純作業|たんじゅんさぎょう}から{解放|かいほう}されたからこそ、{創造性|そうぞうせい}が{問|と}われる{時代|じだい}になりつつあるのではないでしょうか。",
+          "meaning": "Justamente por sermos liberados de tarefas repetitivas, não estamos entrando em uma era em que a criatividade é exigida?",
+          "blocks": [
+            "単純作業から",
+            "解放されたからこそ、",
+            "創造性が問われる時代に",
+            "なりつつあるのではないでしょうか。"
+          ],
+          "cloze": {
+            "before": "{単純作業|たんじゅんさぎょう}から{解放|かいほう}された",
+            "answer": "からこそ",
+            "after": "、{創造性|そうぞうせい}が{問|と}われる{時代|じだい}になりつつあるのではないでしょうか。",
+            "hint": "justamente porque",
+            "distractors": [
+              "とはいえ",
+              "をよそに",
+              "までもない"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "n1_6",
       "level": "N1",
       "phase": 12,
@@ -18773,7 +19216,7 @@
       "culture": "Essas formas aparecem com frequência em discursos cerimoniais, artigos de opinião e literatura contemporânea japonesa — reconhecê-las muda completamente a fluidez de leitura.",
       "grammarCard": {
         "title": "Nuances de intensidade e inevitabilidade",
-        "formula": "〜ようものなら (se ousar fazer) · 〜てやまない (desejar sem cessar) · 〜ざるを得ない (não ter alternativa senão) · 〜べく (a fim de) · 〜をもって (por meio de / encerrando)",
+        "formula": "〜ようものなら · 〜てやまない · 〜ざるを{得|え}ない · 〜に{耐|た}えない · 〜べく · 〜に{即|そく}して",
         "summary": "Em 〜ざるを得ない, する vira せざるを得ない (exceção clássica!).",
         "points": [
           "{中|ちゅう}{止|し}せざるを{得|え}ない = não há outra saída senão cancelar.",
@@ -18950,8 +19393,8 @@
         "summary": "〜そばから é muito expressivo na fala culta para frustrações repetitivas (ex.: 覚えるそばから忘れる — mal decoro e já esqueço).",
         "points": [
           "{誰|だれ}であれ = seja quem for.",
-          "{覚|おぼ}える{そば|そば}から{忘|わす}れる = esquecer logo após memorizar.",
-          "{早|はや}く{帰|かえ}りたがるきらいがある = há uma certa tendência a."
+          "{覚|おぼ}えるそばから{忘|わす}れる = esquecer logo após memorizar.",
+          "{彼|かれ}は{結論|けつろん}を{急|いそ}ぐきらいがある = ele tende a apressar conclusões."
         ]
       },
       "items": [
