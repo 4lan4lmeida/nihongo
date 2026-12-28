@@ -1,6 +1,13 @@
-# Nihongo v5.2 — PWA de Japonês (N5 ao N1 · 116 lições + 20 leituras + Roleplay + Simulado JLPT)
+# Nihongo v5.3 — PWA de Japonês (N5 ao N1 · 116 lições + 20 leituras + Roleplay + Simulado JLPT + Guias)
 
 Aplicação web 100% estática (HTML/CSS/ES Modules + `data/*.json`, sem bundler obrigatório), offline-first e pensada primeiro para celular, publicada via GitHub Pages.
+
+## Novidades da v5.3 (Refinamento Pedagógico — NHK · Bunkacho · Desvendando)
+- **Progressão e correções gramaticais (`data/course-data.json`):** reordenação sequencial das fases 10–12 (`n3_1..n3_12 → n2_1..n2_10 → n1_1..n1_10`), correção da causativa-passiva em `g19` (`〜させられる`, exceção `す → させられる`), substituição de `gram:yamanote` por `〜かどうか`, alinhamento exato dos kanji em `v6`/`v8`, furigana renderizado corretamente nas notas culturais (`renderRuby`) e fechamento de lacunas essenciais N5–N3 (`が`, `の`, `へ`, `KOSOADO`, `あります/います`, `〜ませんか`, números `6–9` e `一万`, mutações fonéticas `300/600/800/3000/8000`, `い vs. な` + `いい` irregular, `110番 ひゃくとおばん / 119番`, perguntas metalinguísticas, `在留カード / 保険証`, `〜が欲しい`, `かしこまりました`, `〜と思います` e 8 onomatopeias cotidianas em `n3_11`).
+- **Leituras & Roleplay sem viés:** expansão das 7 leituras curtas para 4 frases tokenizadas (incluindo menção explícita a `山手線` em `r_n5_2` e `一期一会` em `r_n1_1`), correção gramatical `問い直さざるを得ない` em `r_n1_4`, embaralhamento das opções de compreensão e das opções de diálogo (preservado ao alternar `Fala Natural ↔ Livro`).
+- **Guias de Referência offline (`js/reference-data.js`) & Dicionário:** aba integrada `Busca Global | Guias de Referência` dentro de `Dicionário & Guias` com 5 guias práticos com áudio (`Partículas pelo uso`, `Pronúncia, Kana & Kanji 80/20`, `Adjetivos & Contadores`, `Onomatopeias` e `Sobrevivência Cívica & Aprendiz Ativo`).
+- **Tabela de conjugação & links cruzados:** exibição de dicas (`entry.hint`) e tabela rápida responsiva colapsável no Treinador de Conjugação, rótulos persistentes nos filtros de Conjugação e Leitura, feedback contextual com tradução em `build`/`cloze` e botões `Praticar em Diálogo Real` / `Ler texto graduado` nas lições temáticas.
+- **Cache offline atualizado:** [sw.js](sw.js) (`nihongo-shell-v10`, incluindo `./js/reference-data.js`).
 
 ## Novidades da v5.2 (Polimento de UX/UI)
 - **Tokens em 3 camadas & contraste (`styles.css`):** primitivos Washi/Sumi + semânticos (`--color-bg*`, `--color-text*`, `--color-border*`) mantendo a identidade japonesa e a proporção 60-30-10 com bordas translúcidas (`rgba`), raios concêntricos (`--radius-out: 24px` / `--radius-in: 12px`) e elevação por tom no modo escuro (sombra apenas em camadas flutuantes).

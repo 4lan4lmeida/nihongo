@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { makeVariantCloze } from '../../js/exercises.js';
-import { toPlain } from '../../js/utils.js';
+import { REFERENCE_GUIDES } from '../../js/reference-data.js';
+import { RUBY_RE, toPlain } from '../../js/utils.js';
 import {
   validateConjugationBank,
   validateCourse,
@@ -85,4 +86,54 @@ test('roleplay-data.json and strokes-offline.json pass validator checks with ful
   const stRes = validateStrokesOffline(strokesOffline, course);
   assert.deepEqual(stRes.errors, []);
   assert.equal(stRes.totalChars, 268);
+});
+
+test('v5.3 invariants: Phase 10-12 order, key canonical IDs, expanded readings, and well-formed REFERENCE_GUIDES', () => {
+  const tailIds = course.lessons.slice(-32).map((l) => l.id);
+  const expectedTail = [
+    ...Array.from({ length: 12 }, (_, i) => `n3_${i + 1}`),
+    ...Array.from({ length: 10 }, (_, i) => `n2_${i + 1}`),
+    ...Array.from({ length: 10 }, (_, i) => `n1_${i + 1}`),
+  ];
+  assert.deepEqual(tailIds, expectedTail);
+
+  const allIds = new Set();
+  for (const lic of course.lessons) {
+    for (const arr of [lic.items, lic.words, lic.sentences]) {
+      for (const entry of arr || []) {
+        if (entry && entry.id) allIds.add(entry.id);
+      }
+    }
+  }
+  const requiredIds = [
+    'gram:part_ga', 'gram:part_no', 'gram:part_e',
+    'vocab:arimasu', 'vocab:imasu',
+    'vocab:num6', 'vocab:num7', 'vocab:num8', 'vocab:num9', 'vocab:num10000',
+    'gram:kadouka', 'vocab:pr2_zairyuucard',
+    'vocab:n3_pekopeko', 'vocab:n3_zukizuki', 'vocab:n3_assari', 'vocab:n3_kotteri',
+    'vocab:b9_suki_na',
+  ];
+  for (const id of requiredIds) {
+    assert.ok(allIds.has(id), `Missing required v5.3 canonical ID: ${id}`);
+  }
+
+  for (const r of readings) {
+    assert.ok(Array.isArray(r.sentences) && r.sentences.length >= 3, `Reading ${r.id} has fewer than 3 sentences`);
+  }
+
+  assert.equal(REFERENCE_GUIDES.length, 5);
+  for (const g of REFERENCE_GUIDES) {
+    assert.ok(g.id && g.title && g.intro, `Invalid guide metadata: ${JSON.stringify(g.id)}`);
+    assert.ok(Array.isArray(g.entries) && g.entries.length > 0, `Empty guide entries: ${g.id}`);
+    for (const entry of g.entries) {
+      for (const field of ['label', 'rule', 'jp', 'reading', 'pt', 'tip']) {
+        if (entry[field] === undefined || entry[field] === null) continue;
+        const stripped = String(entry[field]).replace(RUBY_RE, '$1');
+        assert.ok(
+          !/[{}|]/.test(stripped),
+          `Malformed ruby markup in guide ${g.id} (${entry.label}) field ${field}: ${entry[field]}`
+        );
+      }
+    }
+  }
 });

@@ -16,6 +16,24 @@ let phaseSelectReady = false;
 let lastCtx = null;
 let mapFiltersBound = false;
 
+const LESSON_PRACTICE_LINKS = {
+  b6: { roleplay: 'rp_n5_konbini', read: 'r_n5_1' },
+  v10: { roleplay: 'rp_n5_konbini', read: 'r_n5_1' },
+  v1: { roleplay: 'rp_n5_station', read: 'r_n5_2' },
+  v2: { roleplay: 'rp_n4_ramen', read: 'r_n4_2' },
+  g4: { roleplay: 'rp_n4_ramen', read: 'r_n4_2' },
+  v5: { roleplay: 'rp_n4_pharmacy' },
+  pr2: { roleplay: 'rp_n4_pharmacy' },
+  n3_12: { roleplay: 'rp_n4_pharmacy' },
+  n3_1: { roleplay: 'rp_n3_izakaya', read: 'r_n3_1' },
+  n3_6: { roleplay: 'rp_n3_izakaya', read: 'r_n3_1' },
+  n3_4: { roleplay: 'rp_n3_refusal' },
+  n2_4: { roleplay: 'rp_n2_schedule', read: 'r_n2_1' },
+  n2_5: { roleplay: 'rp_n2_schedule', read: 'r_n2_1' },
+  n2_10: { roleplay: 'rp_n2_hourensou' },
+  n1_5: { roleplay: 'rp_n1_debate', read: 'r_n1_2' },
+};
+
 export function getCurrentLessonContext() {
   return { id: currentLessonId, stage: currentStage };
 }
@@ -341,8 +359,31 @@ function renderLearnStage(ctx, pane, lic) {
   if (lic.culture) {
     const cul = el('div', 'card');
     cul.appendChild(el('h3', null, 'Nota cultural'));
-    cul.appendChild(el('p', 'muted small', lic.culture));
+    const culP = el('p', 'muted small');
+    culP.appendChild(renderRuby(lic.culture, rubyOpts));
+    cul.appendChild(culP);
     pane.appendChild(cul);
+  }
+
+  const links = LESSON_PRACTICE_LINKS[lic.id];
+  if (links && (links.roleplay || links.read)) {
+    const linkCard = el('div', 'card');
+    linkCard.appendChild(el('h3', null, 'Aplicar em situação real'));
+    const lRow = el('div', 'row');
+    if (links.roleplay) {
+      const bRp = el('button', 'secondary', 'Praticar em Diálogo Real');
+      bRp.type = 'button';
+      bRp.addEventListener('click', () => ctx.dispatchAction({ actionType: 'roleplay', payload: { id: links.roleplay } }));
+      lRow.appendChild(bRp);
+    }
+    if (links.read) {
+      const bRd = el('button', 'secondary', 'Ler texto graduado');
+      bRd.type = 'button';
+      bRd.addEventListener('click', () => ctx.dispatchAction({ actionType: 'read', payload: { id: links.read } }));
+      lRow.appendChild(bRd);
+    }
+    linkCard.appendChild(lRow);
+    pane.appendChild(linkCard);
   }
 }
 
@@ -633,7 +674,7 @@ function renderPracticeStage(ctx, pane, lic) {
         const target = q.blocks.join('');
         const ok = built === target;
         bCheck.disabled = true;
-        finishQ(ok, null, ok ? `Perfeito! ${target}` : `Ordem correta: ${target}`);
+        finishQ(ok, null, ok ? `Perfeito! ${target} — ${q.sentence.meaning}` : `Ordem correta: ${target} — ${q.sentence.meaning}`);
         if (ok) speak(target, false);
       });
       actRow.appendChild(makeAudioBtn(q.sentence.text, 'Ouvir', false));
@@ -703,7 +744,7 @@ function renderPracticeStage(ctx, pane, lic) {
               }
               btns.forEach((bx) => { bx.disabled = true; });
               bSwap.disabled = true;
-              finishQ(ok, null, ok ? `Correto! ${toPlain(curS.text)}` : `Resposta correta: ${ansPlain} (${ansRead}).`);
+              finishQ(ok, null, ok ? `Correto! ${toPlain(curS.text)} (${curS.meaning})` : `Resposta correta: ${ansPlain} (${ansRead}). ${curS.meaning}`);
               if (ok) speak(curS.text, false);
             });
             btns.push(b);
@@ -742,7 +783,7 @@ function renderPracticeStage(ctx, pane, lic) {
             inp.disabled = true;
             bCheck.disabled = true;
             bSwap.disabled = true;
-            finishQ(res.ok, null, res.ok ? `Correto! ${toPlain(curS.text)}` : `Resposta correta: ${ansPlain} (${ansRead}).`);
+            finishQ(res.ok, null, res.ok ? `Correto! ${toPlain(curS.text)} (${curS.meaning})` : `Resposta correta: ${ansPlain} (${ansRead}). ${curS.meaning}`);
             if (res.ok) speak(curS.text, false);
           });
           inp.addEventListener('keydown', (ev) => {

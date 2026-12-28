@@ -12,12 +12,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 PORT = 8010
 BASE_URL = f"http://127.0.0.1:{PORT}/index.html"
-SHOT_DIR = Path(
-    os.environ.get(
-        "NIHONGO_SHOT_DIR",
-        "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/0762ee63-2219-4d2b-9ddc-4aa4926156ec/scratch",
-    )
-)
+SHOT_DIR = Path(os.environ.get("NIHONGO_SHOT_DIR", "/tmp/nihongo_shots"))
 
 
 def parse_rgb(css_color: str):
@@ -135,6 +130,22 @@ def run_e2e():
             page.wait_for_selector("#lessons-runner-pane .options button")
             page.wait_for_timeout(220)
             page.screenshot(path=str(SHOT_DIR / "v5_desktop_lesson_dark.png"), full_page=False)
+
+            # Verify culture ruby markup renders cleanly (no raw '{' or '|') in g11
+            page.locator("#lessons-runner-pane button:has-text('←')").first.click()
+            page.wait_for_selector("#map-search")
+            page.locator("#map-search").fill("Passiva de Prejuízo")
+            page.wait_for_timeout(220)
+            page.locator(".lesson-card").first.click()
+            page.wait_for_selector("#lessons-runner-pane:not([hidden])")
+            g11_txt = page.locator("#lessons-runner-pane").text_content()
+            assert "{" not in g11_txt and "}" not in g11_txt, f"Raw ruby braces leaked in g11: {g11_txt[:300]}"
+            cul_txt = page.locator("#lessons-runner-pane .card:has(h3:has-text('Nota cultural')) p").text_content()
+            assert "{" not in cul_txt and "}" not in cul_txt and "|" not in cul_txt, f"Raw ruby markup leaked in g11 culture: {cul_txt}"
+            assert "雨" in cul_txt, f"Expected 雨 in g11 culture note, got: {cul_txt}"
+            page.locator("#lessons-runner-pane button:has-text('←')").first.click()
+            page.wait_for_selector("#map-search")
+            page.locator("#map-search").fill("")
 
             # Practice tab -> Conjugation Trainer (Tap + Wrong explanation + IME + Send to SRS)
             page.locator('#tabs button[data-view="practice"]').click()
@@ -293,6 +304,17 @@ def run_e2e():
             page.wait_for_timeout(300)
             dict_txt = page.locator("#dict-area").text_content()
             assert "コーヒー" in dict_txt, f"Expected コーヒー in dict search for ko-hi-, got: {dict_txt[:200]}"
+            page.locator("#dict-area button:has-text('Guias de Referência')").click()
+            page.wait_for_selector("#ref-guide-select")
+            assert page.locator('label[for="ref-guide-select"]').is_visible(), "Missing persistent label on reference guide select"
+            guides_txt = page.locator("#dict-area").text_content()
+            assert "{" not in guides_txt and "|" not in guides_txt, f"Raw ruby markup leaked in reference guides: {guides_txt[:300]}"
+            page.locator("#ref-guide-select").select_option("civic_survival")
+            page.wait_for_timeout(180)
+            civic_txt = page.locator("#dict-area").text_content()
+            assert "在留" in civic_txt, f"Expected 在留 in civic_survival guide, got: {civic_txt[:300]}"
+            assert "{" not in civic_txt and "|" not in civic_txt, f"Raw ruby markup leaked in civic_survival guide: {civic_txt[:300]}"
+            check_no_overflow(page, "desktop dict guides dark")
 
             # Progress tab + destructive modal (Playbook #15)
             page.locator('#tabs button[data-view="progress"]').click()
@@ -357,6 +379,24 @@ def run_e2e():
 
             # Mobile Offline Stroke Validator light screenshot + zero overflow
             mpage.locator("#tool-roleplay [data-back-hub]").click()
+            mpage.locator('#practice-hub .tool-card[data-tool="conj"]').click()
+            mpage.wait_for_selector("#conj-area details.conj-ref-details > summary")
+            conj_fs = mpage.evaluate("""() => Array.from(document.querySelectorAll('#conj-area .tool-filters select')).map(el => parseFloat(getComputedStyle(el).fontSize))""")
+            assert all(s >= 16.0 for s in conj_fs), f"Expected mobile conj selects >= 16px, got {conj_fs}"
+            mpage.locator("#conj-area details.conj-ref-details > summary").click()
+            mpage.wait_for_timeout(160)
+            check_no_overflow(mpage, "mobile conj table light")
+            mpage.locator("#tool-conj [data-back-hub]").click()
+
+            mpage.locator('#practice-hub .tool-card[data-tool="dict"]').click()
+            mpage.locator("#dict-area button:has-text('Guias de Referência')").click()
+            mpage.wait_for_selector("#ref-guide-select")
+            ref_fs = mpage.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('#ref-guide-select')).fontSize)""")
+            assert ref_fs >= 16.0, f"Expected mobile #ref-guide-select >= 16px, got {ref_fs}"
+            mpage.wait_for_timeout(160)
+            check_no_overflow(mpage, "mobile dict guides light")
+            mpage.locator("#tool-dict [data-back-hub]").click()
+
             mpage.locator('#practice-hub .tool-card[data-tool="write"]').click()
             mpage.locator("#sub-write-trace").click()
             mpage.wait_for_selector("#kvg-overlay path", timeout=5000)
@@ -383,7 +423,7 @@ def run_e2e():
 
         assert not page_errors, f"Uncaught page errors: {page_errors}"
         assert not console_errors, f"Unexpected console errors: {console_errors}"
-        print(f"E2E PASSED! v5.2 Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
+        print(f"E2E PASSED! v5.3 Desktop + Mobile verified, dark primary contrast = {cr_primary:.2f}:1. Screenshots in {SHOT_DIR}")
     finally:
         server.terminate()
         try:

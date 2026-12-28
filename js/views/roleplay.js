@@ -5,7 +5,7 @@ import { makeAudioBtn, speak } from '../audio.js';
 import { buildRoleplaySRSItem, scoreRoleplayChoice, summarizeRoleplayRun } from '../roleplay.js';
 import { normalizeSRSRecord } from '../srs.js';
 import { getState, hydrateCustomItems, logActivity, saveState } from '../state.js';
-import { $, el, getMasteredWordsSet, haptic, kataToHira, normalizeJp, renderRuby, todayISO } from '../utils.js';
+import { $, el, getMasteredWordsSet, haptic, kataToHira, normalizeJp, renderRuby, shuffle, todayISO } from '../utils.js';
 
 let activeSR = null;
 
@@ -60,6 +60,7 @@ export function renderRoleplayTool(ctx, opts = {}) {
     let turnIdx = 0;
     const choices = [];
     let history = [];
+    const shuffledOptionsByTurn = sc.turns.map((t) => shuffle(t.options.slice()));
 
     const paint = () => {
       stopRoleplaySpeech();
@@ -139,6 +140,7 @@ export function renderRoleplayTool(ctx, opts = {}) {
       });
 
       const turn = sc.turns[turnIdx];
+      const turnOpts = shuffledOptionsByTurn[turnIdx] || turn.options;
       const npcLine = turn.npc[register] || turn.npc.natural;
       const otherReg = register === 'natural' ? 'textbook' : 'natural';
       const otherLine = turn.npc[otherReg];
@@ -212,7 +214,7 @@ export function renderRoleplayTool(ctx, opts = {}) {
         speak(opt.plain, false);
       };
 
-      turn.options.forEach((opt) => {
+      turnOpts.forEach((opt) => {
         const b = el('button', 'rp-opt jp');
         b.type = 'button';
         b.appendChild(renderRuby(opt.ruby || opt.plain, rubyOpts));
@@ -246,13 +248,13 @@ export function renderRoleplayTool(ctx, opts = {}) {
           activeSR = null;
           if (!transcripts.length) { srStatus.textContent = 'Não detectei fala japonesa. Tente novamente ou toque em uma opção.'; return; }
           srStatus.textContent = `Você disse: "${transcripts[0]}"`;
-          const matchIdx = turn.options.findIndex((o) =>
+          const matchIdx = turnOpts.findIndex((o) =>
             transcripts.some((tr) => {
               const tn = kataToHira(normalizeJp(tr));
               return tn && (tn === kataToHira(normalizeJp(o.reading)) || tn === kataToHira(normalizeJp(o.plain)));
             })
           );
-          if (matchIdx >= 0 && !answered) selectOpt(turn.options[matchIdx], btns[matchIdx]);
+          if (matchIdx >= 0 && !answered) selectOpt(turnOpts[matchIdx], btns[matchIdx]);
         };
         sr.start();
       });
